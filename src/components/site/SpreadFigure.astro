@@ -1,0 +1,36 @@
+---
+/**
+ * How skills spread: one trainer in the middle, the people they teach around them,
+ * and the people those teach in an outer ring. Drawn with sharp shapes in the brand's colours.
+ */
+interface Props {
+	alt: string;
+}
+
+const { alt } = Astro.props;
+const centre = 200;
+const point = (radius: number, degrees: number) => {
+	const angle = ((degrees - 90) * Math.PI) / 180;
+	return { x: centre + radius * Math.cos(angle), y: centre + radius * Math.sin(angle) };
+};
+const inner = Array.from({ length: 6 }, (_, index) => {
+	const at = index * 60;
+	return {
+		...point(92, at),
+		children: [-17, 0, 17].map((offset) => point(172, at + offset)),
+	};
+});
+const square = (p: { x: number; y: number }, size: number) => ({ x: p.x - size / 2, y: p.y - size / 2, width: size, height: size });
+---
+
+<svg class="fig" viewBox="0 0 400 400" role="img" aria-label={alt}>
+	<g stroke="#013047" stroke-width="1.5" fill="none">
+		{inner.map((node) => <line x1={centre} y1={centre} x2={node.x} y2={node.y} />)}
+	</g>
+	<g stroke="#06547f" stroke-width="1" fill="none" opacity="0.55">
+		{inner.flatMap((node) => node.children.map((child) => <line x1={node.x} y1={node.y} x2={child.x} y2={child.y} />))}
+	</g>
+	<g fill="#17b588">{inner.flatMap((node) => node.children.map((child) => <rect {...square(child, 13)} />))}</g>
+	<g fill="#06547f">{inner.map((node) => <rect {...square(node, 24)} />)}</g>
+	<rect {...square({ x: centre, y: centre }, 46)} fill="#013047" />
+</svg>

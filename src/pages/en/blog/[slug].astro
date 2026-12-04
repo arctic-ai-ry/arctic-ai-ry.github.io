@@ -1,6 +1,5 @@
 ---
-import BlogPost from '../../../components/BlogPost.astro';
-import { ui } from '../../../i18n/ui';
+import BlogArticle from '../../../components/site/BlogArticle.astro';
 import { postSlug, postsByLocale } from '../../../lib/blog';
 
 export async function getStaticPaths() {
@@ -12,4 +11,4 @@ export async function getStaticPaths() {
 }
 ---
 
-<BlogPost copy={ui.en} post={Astro.props.post} />
+<BlogArticle post={Astro.props.post} />

@@ -1,0 +1,35 @@
+---
+/**
+ * The Alliance: Arctic AI in the middle, associates around it, with lines both to Arctic AI
+ * and between the associates.
+ */
+interface Props {
+	alt: string;
+}
+
+const { alt } = Astro.props;
+const cx = 210;
+const cy = 190;
+const nodes = Array.from({ length: 6 }, (_, index) => {
+	const angle = ((index * 60 - 90) * Math.PI) / 180;
+	return { x: cx + 168 * Math.cos(angle), y: cy + 150 * Math.sin(angle) };
+});
+const next = (index: number, step: number) => nodes[(index + step) % nodes.length];
+---
+
+<svg class="fig" viewBox="0 0 420 380" role="img" aria-label={alt}>
+	<g stroke="#17b588" stroke-width="1.5" fill="none">
+		{nodes.map((node, index) => <line x1={node.x} y1={node.y} x2={next(index, 1).x} y2={next(index, 1).y} />)}
+	</g>
+	<g stroke="#06547f" stroke-width="1" fill="none" opacity="0.4">
+		{nodes.map((node, index) => <line x1={node.x} y1={node.y} x2={next(index, 2).x} y2={next(index, 2).y} />)}
+	</g>
+	<g stroke="#013047" stroke-width="1.5" fill="none">
+		{nodes.map((node) => <line x1={cx} y1={cy} x2={node.x} y2={node.y} />)}
+	</g>
+	<rect x={cx - 84} y={cy - 58} width="168" height="116" fill="#fefefe" />
+	<image href="/brand/arctic-ai-logo.svg" x={cx - 66} y={cy - 40} width="132" height="80" />
+	<g fill="#fefefe" stroke="#013047" stroke-width="3">
+		{nodes.map((node) => <rect x={node.x - 15} y={node.y - 15} width="30" height="30" />)}
+	</g>
+</svg>

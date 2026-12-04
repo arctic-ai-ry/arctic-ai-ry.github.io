@@ -1,7 +1,6 @@
 ---
-import Rules from '../../components/Rules.astro';
-import { privacy } from '../../i18n/privacy';
-import { ui } from '../../i18n/ui';
+import Doc from '../../components/site/Doc.astro';
+import { privacy } from '../../i18n/site/privacy';
 ---
 
-<Rules copy={ui.en} rules={privacy.en} officialPath="tietosuoja" />
+<Doc route="privacy" browserTitle={privacy.en.browserTitle} doc={privacy.en} />

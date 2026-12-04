@@ -1,0 +1,30 @@
+---
+/**
+ * The button, from a link in the page text. A link whose address is not known yet
+ * (an empty href) is drawn switched off, so a missing address is seen and not clicked.
+ */
+import Button from '../Button.astro';
+import { siteText } from '../../i18n/site/common';
+import type { Link } from '../../i18n/site/types';
+import { linkTarget } from '../../lib/site';
+
+interface Props {
+	link: Link;
+}
+
+const { link } = Astro.props;
+const t = siteText(Astro.currentLocale);
+const { href, external } = linkTarget(link);
+---
+
+{
+	href ? (
+		<Button href={href} arrow newTabLabel={external ? t.newTab : undefined}>
+			{link.label}
+		</Button>
+	) : (
+		<span class="arcai-btn" aria-disabled="true">
+			<span class="arcai-btn__label">{link.label}</span>
+		</span>
+	)
+}

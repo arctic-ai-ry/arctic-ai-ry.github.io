@@ -20,6 +20,8 @@ export default defineConfig({
     '/en/palvelut': '/en/services',
     '/en/blogi': '/en/blog',
     '/en/blogi/[slug]': '/en/blog/[slug]',
+    // The media page became part of Contact and media.
+    '/en/media': '/en/contact',
   },
   i18n: {
     defaultLocale: 'fi',

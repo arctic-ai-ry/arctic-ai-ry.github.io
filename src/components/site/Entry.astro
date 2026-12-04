@@ -1,0 +1,65 @@
+---
+/**
+ * One item of a group, drawn as a card (pane), an open column or a row.
+ * An item with exactly one link is itself the link; with several links, or none, it is a plain block.
+ */
+import DateBox from './DateBox.astro';
+import Go from './Go.astro';
+import Status from './Status.astro';
+import { siteText } from '../../i18n/site/common';
+import type { Card } from '../../i18n/site/types';
+import { linkTarget } from '../../lib/site';
+
+interface Props {
+	card: Card;
+	variant: 'pane' | 'col' | 'row';
+	/** Some card in the group has a date, so every title leaves room for one. */
+	dated?: boolean;
+}
+
+const { card, variant, dated = false } = Astro.props;
+const t = siteText(Astro.currentLocale);
+const extra = card.links ?? [];
+const all = card.link ? [card.link, ...extra] : extra;
+const target = card.link && extra.length === 0 ? linkTarget(card.link) : null;
+const Tag = target ? 'a' : 'div';
+---
+
+<Tag
+	class:list={[variant === 'pane' && 'pane', target && 'linkbox']}
+	id={card.id}
+	href={target?.href}
+	target={target?.external ? '_blank' : undefined}
+	rel={target?.external ? 'noopener' : undefined}
+>
+	{variant !== 'row' && card.status && <Status status={card.status} />}
+	{
+		variant === 'pane' ? (
+			<div class:list={['ev-top', dated && 'ev-top--row']}>
+				{card.date && <DateBox date={card.date} />}
+				<h3 class="h3">{card.title}</h3>
+			</div>
+		) : (
+			<h3 class:list={[variant === 'row' && 'h3']}>{card.title}</h3>
+		)
+	}
+	{
+		variant === 'row' ? (
+			<div class="grid gap-2">
+				{card.text?.map((paragraph) => (
+					<p>{paragraph}</p>
+				))}
+			</div>
+		) : (
+			card.text?.map((paragraph) => <p>{paragraph}</p>)
+		)
+	}
+	{
+		all.length > 0 && (
+			<div class:list={[variant === 'row' ? 'golinks' : 'pane__foot']}>
+				{target ? <Go link={all[0]} as="span" /> : all.map((link) => <Go link={link} />)}
+			</div>
+		)
+	}
+	{target?.external && <span class="sr-only"> {t.newTab}</span>}
+</Tag>

@@ -1,0 +1,321 @@
+---
+/**
+ * The layout of the new pages: header with sub-menus, the aurora fixed behind the window,
+ * and the four-column footer. The Finnish pages still use Layout.astro until they are rebuilt.
+ */
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import { Icon } from 'astro-icon/components';
+import AuroraBackground from '../components/AuroraBackground.astro';
+import Button from '../components/Button.astro';
+import CookieBanner from '../components/site/CookieBanner.astro';
+import { iconNames } from '../components/site/icons';
+import { cookieBannerOn, siteText } from '../i18n/site/common';
+import { parentOf, routes, type RouteKey } from '../i18n/site/routes';
+import { facebookUrl, githubUrl, linkedinUrl } from '../i18n/ui';
+import { finnishUrl, linkTarget, routeUrl } from '../lib/site';
+import '../styles/site.css';
+
+interface Props {
+	/** The browser title, in full. */
+	title: string;
+	description: string;
+	route?: RouteKey;
+	/** The part of the address after the page name, for pages such as a blog post. */
+	rest?: string;
+	noindex?: boolean;
+}
+
+const { title, description, route, rest, noindex = false } = Astro.props;
+const t = siteText(Astro.currentLocale);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const current = route ? (parentOf[route] ?? route) : undefined;
+/* The menu item the visitor is under, when it has sub-pages. */
+const section = t.menu.find((item) => item.to === current && item.sub);
+const finnishPath = route ? (routes[route] as { fi?: string }).fi : undefined;
+const fiHref = route ? finnishUrl(route, rest) : finnishUrl('home');
+const home = routeUrl('home');
+const joinUrl = routeUrl('membership');
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<!-- "only light" asks browsers not to repaint the page dark on their own (forced dark mode). -->
+		<meta name="color-scheme" content="only light" />
+		<meta name="theme-color" content="#fefefe" />
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="canonical" href={canonical} />
+		{noindex && <meta name="robots" content="noindex" />}
+		{
+			finnishPath !== undefined && (
+				<>
+					<link rel="alternate" hreflang="en" href={canonical} />
+					<link
+						rel="alternate"
+						hreflang="fi"
+						href={getAbsoluteLocaleUrl('fi', [finnishPath, rest].filter(Boolean).join('/') || undefined)}
+					/>
+				</>
+			)
+		}
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content={t.ogLocale} />
+		<meta property="og:site_name" content={t.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<title>{title}</title>
+		<script is:inline>
+			document.documentElement.classList.add('js');
+		</script>
+		<script
+			type="application/ld+json"
+			set:html={JSON.stringify({
+				'@context': 'https://schema.org',
+				'@type': 'Organization',
+				name: t.name,
+				legalName: t.name,
+				url: 'https://arcai.fi',
+				logo: 'https://arcai.fi/brand/arctic-ai-logo.svg',
+				identifier: '3663885-8',
+				email: t.footer.email,
+				inLanguage: t.htmlLang,
+				address: { '@type': 'PostalAddress', addressLocality: 'Oulu', addressCountry: 'FI' },
+				sameAs: [githubUrl, linkedinUrl, facebookUrl],
+			})}
+		/>
+	</head>
+	<body class="site">
+		<AuroraBackground />
+		<a class="skip-link" href="#sisalto">{t.skip}</a>
+		<div class="relative z-10 flex min-h-screen flex-col">
+			<header class="sticky top-0 z-30 bg-white/95">
+				<div class="arcai-gradient-line" aria-hidden="true"></div>
+				<div class="wrap flex items-center justify-between gap-x-6 py-2.5">
+					<a href={home} class="shrink-0" aria-label={`${t.name}: ${t.homeLabel}`}>
+						<img src="/brand/arctic-ai-logo.svg" alt="" width="1381" height="830" class="h-12 w-auto" />
+					</a>
+					<nav class="max-lg:hidden" aria-label={t.navLabel}>
+						<!-- Every item is a plain link to its own page. Sub-pages are in the section row under the header. -->
+						<ul class="hdr-nav">
+							{
+								t.menu.map((item) => (
+									<li>
+										<a
+											class="menu-link"
+											href={routeUrl(item.to)}
+											aria-current={current === item.to ? (route === item.to ? 'page' : 'true') : undefined}
+											data-section={section?.to === item.to ? '' : undefined}
+										>
+											{item.label}
+										</a>
+									</li>
+								))
+							}
+						</ul>
+					</nav>
+					<div class="flex items-center gap-x-5">
+						<Button href={joinUrl} class="max-sm:hidden">{t.join.label}</Button>
+						<nav aria-label={t.languageLabel}>
+							<ul class="flex gap-3 font-medium">
+								<li><a class="menu-link" href={fiHref} hreflang="fi" lang="fi">FI</a></li>
+								<li>
+									<a class="menu-link" href={route ? Astro.url.pathname : home} hreflang="en" lang="en" aria-current="true">EN</a>
+								</li>
+							</ul>
+						</nav>
+						<details class="site-menu lg:hidden">
+							<summary>
+								<span class="site-menu__icon" aria-hidden="true"></span>
+								{t.menuLabel}
+							</summary>
+							<nav class="site-menu__panel" aria-label={t.navLabel}>
+								<ul class="wrap">
+									{
+										t.menu.map((item) => (
+											<>
+												<li>
+													<a href={routeUrl(item.to)} aria-current={route === item.to ? 'page' : undefined}>
+														{item.label}
+													</a>
+												</li>
+												{item.sub?.map((sub) => (
+													<li>
+														<a class="is-sub" href={routeUrl(sub.to)} aria-current={route === sub.to ? 'page' : undefined}>
+															{sub.label}
+														</a>
+													</li>
+												))}
+											</>
+										))
+									}
+								</ul>
+								<div class="wrap grid pt-5 sm:hidden">
+									<Button href={joinUrl}>{t.join.label}</Button>
+								</div>
+							</nav>
+						</details>
+					</div>
+				</div>
+				<div class="h-px bg-navy/12" aria-hidden="true"></div>
+			</header>
+			{
+				section?.sub && (
+					/* The section row: the pages of the section the visitor is in, the section's own page first. */
+					<nav class="subnav" aria-label={section.label}>
+						<ul>
+							{[{ label: section.label, to: section.to }, ...section.sub].map((item) => (
+								<li>
+									<a class="menu-link" href={routeUrl(item.to)} aria-current={route === item.to ? 'page' : undefined}>
+										{item.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+				)
+			}
+			<script is:inline>
+						/* The section row starts directly under its item in the main menu, so the same word sits
+						   under the one that was clicked. Where the main menu is folded away (small screens),
+						   the row starts at the left edge of the page instead. Runs before the first paint. */
+						(() => {
+							const row = document.querySelector('.subnav');
+							const parent = document.querySelector('.hdr-nav [data-section]');
+							const list = row && row.querySelector('ul');
+							if (!row || !parent || !list) return;
+							const place = () => {
+								row.style.removeProperty('--sub-x');
+								const box = parent.getBoundingClientRect();
+								if (!box.width) return;
+								const edge = parseFloat(getComputedStyle(list).paddingRight) || 0;
+								let x = box.left;
+								row.style.setProperty('--sub-x', `${x}px`);
+								/* Keep the whole row on the page: slide it left if its last item would pass the right edge. */
+								const over = list.lastElementChild.getBoundingClientRect().right - (document.documentElement.clientWidth - edge);
+								if (over > 0) {
+									x = Math.max(edge, x - over);
+									row.style.setProperty('--sub-x', `${x}px`);
+								}
+							};
+							place();
+							window.addEventListener('resize', place);
+							window.addEventListener('load', place);
+							if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+						})();
+			</script>
+			<main id="sisalto" class="flex-1">
+				<slot />
+			</main>
+			<footer class="ftr">
+				<div class="wrap ftr__grid">
+					<div>
+						<a href={home} class="inline-block">
+							<img src="/brand/arctic-ai-logo.svg" alt="" width="1381" height="830" class="h-auto w-36" loading="lazy" />
+						</a>
+						<p class="mt-4! font-semibold text-navy">{t.name}</p>
+						<p>{t.footer.businessId}</p>
+						<p>{t.footer.tagline}</p>
+					</div>
+					<div>
+						<h2>{t.footer.contact}</h2>
+						<p><a class="footer-link" href={`mailto:${t.footer.email}`}>{t.footer.email}</a></p>
+					</div>
+					<div>
+						<h2>{t.footer.channels}</h2>
+						<ul>
+							{
+								t.footer.channelLinks.map((link) => (
+									<li>
+										<a class="footer-link" href={link.href} target="_blank" rel="noopener">
+											{link.icon && <Icon name={iconNames[link.icon]} aria-hidden="true" />}
+											{link.label}
+											<span class="sr-only"> {t.newTab}</span>
+										</a>
+									</li>
+								))
+							}
+						</ul>
+					</div>
+					<div>
+						<h2>{t.footer.links}</h2>
+						<ul>
+							{
+								t.footer.pageLinks.map((link) => (
+									<li>
+										<a class="footer-link" href={linkTarget(link).href}>{link.label}</a>
+									</li>
+								))
+							}
+							{
+								cookieBannerOn && (
+									<li>
+										<button class="footer-link cursor-pointer" type="button" data-cookie-settings>
+											{t.footer.cookieSettings}
+										</button>
+									</li>
+								)
+							}
+						</ul>
+					</div>
+				</div>
+			</footer>
+		</div>
+		{cookieBannerOn && <CookieBanner />}
+		<script>
+			/* Bands and other marked pieces arrive once, when they scroll into view.
+			   A band arrives as soon as its edge shows. Its rows wait until they are well inside the screen, so their ticking is seen. */
+			const arriveOnce = (selector: string, rootMargin: string) => {
+				const marked = document.querySelectorAll(selector);
+				if (!('IntersectionObserver' in window)) {
+					marked.forEach((item) => item.classList.add('is-in'));
+					return;
+				}
+				const observer = new IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (!entry.isIntersecting) continue;
+							entry.target.classList.add('is-in');
+							observer.unobserve(entry.target);
+						}
+					},
+					{ rootMargin },
+				);
+				marked.forEach((item) => observer.observe(item));
+			};
+			arriveOnce('[data-inview]', '0px');
+			arriveOnce('[data-inview-rows]', '0px 0px -15% 0px');
+
+			/* The green band's slanted end follows the band's own height. */
+			if ('ResizeObserver' in window) {
+				document.querySelectorAll<HTMLElement>('.gband').forEach((band) => {
+					new ResizeObserver(() => band.style.setProperty('--h', `${band.offsetHeight}px`)).observe(band);
+				});
+			}
+
+			/* The small-screen menu closes after a choice, on Escape, and on a click outside it. */
+			const menu = document.querySelector<HTMLDetailsElement>('.site-menu');
+			if (menu) {
+				menu.addEventListener('click', (event) => {
+					if (event.target instanceof Element && event.target.closest('a')) menu.open = false;
+				});
+				document.addEventListener('keydown', (event) => {
+					if (event.key === 'Escape' && menu.open) {
+						menu.open = false;
+						menu.querySelector('summary')?.focus();
+					}
+				});
+				document.addEventListener('click', (event) => {
+					if (menu.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+				});
+			}
+		</script>
+	</body>
+</html>

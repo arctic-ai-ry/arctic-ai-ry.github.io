@@ -1,0 +1,24 @@
+---
+/** A partner's logo, linked to the partner. Until the logo file is in public/, the name stands in its place. */
+import { siteText } from '../../i18n/site/common';
+import { partnerLogos } from '../../i18n/site/links';
+import type { LogoKey } from '../../i18n/site/types';
+
+interface Props {
+	name: LogoKey;
+}
+
+const partner = partnerLogos[Astro.props.name];
+const t = siteText(Astro.currentLocale);
+---
+
+<a class="logo-slot" href={partner.url} target="_blank" rel="noopener">
+	{
+		partner.file ? (
+			<img src={partner.file} alt={partner.name} width={partner.width} height={partner.height} loading="lazy" />
+		) : (
+			partner.name
+		)
+	}
+	<span class="sr-only"> {t.newTab}</span>
+</a>

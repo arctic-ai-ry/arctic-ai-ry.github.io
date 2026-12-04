@@ -1,0 +1,33 @@
+---
+/**
+ * The page title: Archivo 900 at width 125%, uppercase, ending in the check-mark.
+ * Lines are broken by meaning, so the caller gives them one by one, and the size follows the longest line.
+ * `sub` is the rest of a long title, set in Familjen Grotesk under it.
+ */
+interface Props {
+	lines: string[];
+	sub?: string;
+	/** The whole title as one sentence, for screen readers. */
+	label?: string;
+	max?: string;
+}
+
+const { lines, sub, label, max = '5.5rem' } = Astro.props;
+/* The check-mark takes about one letter's width on the last line. */
+const chars = Math.max(...lines.map((line, index) => line.length + (index === lines.length - 1 ? 1.1 : 0)), 6);
+---
+
+<div class="title-box">
+	<h1 aria-label={label}>
+		<span class="arcai-title title-fit block" style={`--chars:${chars};--title-max:${max};--lines:${lines.length}`}>
+			{
+				lines.map((line, index) => (
+					<span style={`--line:${index}`}>
+						{line}{index === lines.length - 1 && <img class="arcai-tick" src="/brand/check-mark.svg" alt="" width="129" height="138" />}
+					</span>
+				))
+			}
+		</span>
+		{sub && <span class="title-sub">{sub}</span>}
+	</h1>
+</div>

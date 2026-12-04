@@ -1,0 +1,132 @@
+---
+/** A plain text page with numbered sections and a table of contents: the rules and the privacy notice. */
+import Title from './Title.astro';
+import type { DocBlock, DocItem } from '../../i18n/site/privacy';
+import type { RouteKey } from '../../i18n/site/routes';
+import Site from '../../layouts/Site.astro';
+import { finnishUrl } from '../../lib/site';
+
+interface Props {
+	route: RouteKey;
+	browserTitle: string;
+	doc: {
+		title: string;
+		description: string;
+		eyebrow?: string;
+		intro: string;
+		/** A note that the Finnish text is the original, followed by a link to it. */
+		notice?: string;
+		officialLabel?: string;
+		contentsLabel: string;
+		sections: { title: string; blocks: DocBlock[] }[];
+	};
+}
+
+const { route, browserTitle, doc } = Astro.props;
+
+function parts(title: string) {
+	const match = /^(\d+)\.\s+([\s\S]+)$/.exec(title);
+	return match ? { number: match[1], name: match[2] } : { number: '', name: title };
+}
+
+const entry = (item: DocItem) => (typeof item === 'string' ? { text: item } : item);
+---
+
+<Site title={browserTitle} description={doc.description} route={route}>
+	<article>
+		<section class="hero">
+			<div class="wrap">
+				<div class="hero__in">
+					<Title lines={[doc.title]} />
+					{doc.eyebrow && <p class="hero__status font-semibold text-blue">{doc.eyebrow}</p>}
+					<p class="lead hero__body">{doc.intro}</p>
+					{
+						doc.notice && (
+							<p class="quote mt-6 max-w-2xl text-base! font-normal!">
+								{doc.notice}{' '}
+								<a class="link link--inline" href={finnishUrl(route)} hreflang="fi" lang="fi">
+									{doc.officialLabel}
+								</a>
+							</p>
+						)
+					}
+				</div>
+			</div>
+		</section>
+		<div class="wrap rail sect">
+			<nav class="self-start lg:sticky lg:top-28" aria-label={doc.contentsLabel}>
+				<h2 class="font-semibold text-blue">{doc.contentsLabel}</h2>
+				<ol class="mt-3 border-t border-navy/25">
+					{
+						doc.sections.map((section, index) => {
+							const { number, name } = parts(section.title);
+							return (
+								<li class="border-b border-navy/12">
+									<a
+										class="row-link grid grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-2 py-2.5 text-[0.9375rem]"
+										href={`#s-${index + 1}`}
+									>
+										<span class="font-semibold text-blue tabular-nums">{number}</span>
+										<span class="row-link__title text-pretty">{name}</span>
+									</a>
+								</li>
+							);
+						})
+					}
+				</ol>
+			</nav>
+			<div class="max-w-2xl">
+				{
+					doc.sections.map((section, index) => {
+						const { number, name } = parts(section.title);
+						return (
+							<section id={`s-${index + 1}`} class="border-t border-navy/12 py-10 first:border-t-0 first:pt-0">
+								<h2 class="grid grid-cols-[2.25rem_minmax(0,1fr)] items-baseline gap-3 text-2xl font-bold tracking-tight">
+									<span class="text-blue tabular-nums">{number}</span>
+									<span class="text-pretty">{name}</span>
+								</h2>
+								<div class="mt-5 space-y-4 pl-[calc(2.25rem+0.75rem)] leading-relaxed text-pretty text-navy/85">
+									{section.blocks.map((block) =>
+										block.type === 'p' ? (
+											<p>
+												{block.text}
+												{block.email && (
+													<>
+														{' '}
+														<a class="link link--inline" href={`mailto:${block.email}`}>
+															{block.email}
+														</a>
+													</>
+												)}
+											</p>
+										) : (
+											<ul class="dashes grid gap-3">
+												{block.items.map((item) => {
+													const row = entry(item);
+													return (
+														<li>
+															{row.lead && <strong class="text-navy">{row.lead}</strong>} {row.text}
+															{row.lines && (
+																<ul class="dashes mt-2 grid gap-1">
+																	{row.lines.map((line) => (
+																		<li>{line}</li>
+																	))}
+																</ul>
+															)}
+															{row.tail && <span class="mt-2 block">{row.tail}</span>}
+														</li>
+													);
+												})}
+											</ul>
+										),
+									)}
+								</div>
+							</section>
+						);
+					})
+				}
+			</div>
+		</div>
+	</article>
+	<div class="sect"></div>
+</Site>

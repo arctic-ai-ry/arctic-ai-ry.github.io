@@ -1,0 +1,152 @@
+---
+/** Draws the pieces a block of text is made of: paragraphs, lists, links, steps, tables and so on. */
+import Btn from './Btn.astro';
+import Go from './Go.astro';
+import LogoSlot from './LogoSlot.astro';
+import Status from './Status.astro';
+import type { Bit } from '../../i18n/site/types';
+
+interface Props {
+	bits: Bit[];
+	class?: string;
+}
+
+const { bits, class: className } = Astro.props;
+---
+
+<div class:list={['bits', className]}>
+	{
+		bits.map((bit) => {
+			if (typeof bit === 'string') return <p class="text-pretty">{bit}</p>;
+			if ('lead' in bit) return <p class="lead">{bit.lead}</p>;
+			if ('strong' in bit) return <p class="font-semibold">{bit.strong}</p>;
+			if ('b' in bit)
+				return (
+					<p class="text-pretty">
+						<strong>{bit.b}</strong> {bit.t}
+					</p>
+				);
+			if ('sub' in bit) return <h3 class="h3 bits__sub">{bit.sub}</h3>;
+			if ('list' in bit)
+				return (
+					<ul class:list={[bit.plain ? 'dashes' : 'checks', 'grid gap-y-3', bit.cols === 2 && 'gap-x-10 sm:grid-cols-2']}>
+						{bit.list.map((item) => (
+							<li>
+								{typeof item === 'string' ? (
+									item
+								) : Array.isArray(item) ? (
+									<>
+										<strong>{item[0]}</strong> {item[1]}
+									</>
+								) : (
+									<>
+										{item.text} <Go link={item.link} />
+									</>
+								)}
+							</li>
+						))}
+					</ul>
+				);
+			if ('links' in bit)
+				return (
+					<p class="golinks">
+						{bit.links.map((link) => (
+							<Go link={link} />
+						))}
+					</p>
+				);
+			if ('button' in bit)
+				return (
+					<p class="bits__btn">
+						<Btn link={bit.button} />
+					</p>
+				);
+			if ('steps' in bit)
+				return (
+					<ol class="steps">
+						{bit.steps.map((step) => (
+							<li>{step}</li>
+						))}
+					</ol>
+				);
+			if ('table' in bit)
+				return (
+					<div class="tbl-wrap">
+						<table class:list={['tbl', !bit.table.head && 'tbl--facts']}>
+							{bit.table.head && (
+								<thead>
+									<tr>
+										{bit.table.head.map((cell) => (cell ? <th scope="col">{cell}</th> : <td />))}
+									</tr>
+								</thead>
+							)}
+							<tbody>
+								{bit.table.rows.map((row) => (
+									<tr>
+										{row.map((cell, index) =>
+											index === 0 ? <th scope="row">{cell}</th> : <td class:list={[/^€\d/.test(cell) && 'num']}>{cell}</td>,
+										)}
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+				);
+			if ('note' in bit) return <p class="note">{bit.note}</p>;
+			if ('status' in bit)
+				return (
+					<p>
+						<Status status={bit.status} />
+					</p>
+				);
+			if ('legend' in bit)
+				return (
+					<ul class="legend">
+						{bit.legend.map(([status, text]) => (
+							<li>
+								<Status status={status} />
+								<span>{text}</span>
+							</li>
+						))}
+					</ul>
+				);
+			if ('logos' in bit)
+				return (
+					<div class="logos">
+						{bit.logos.map((name) => (
+							<LogoSlot name={name} />
+						))}
+					</div>
+				);
+			if ('timeline' in bit)
+				return (
+					<ol class="tline">
+						{bit.timeline.map(([when, what]) => (
+							<li>
+								<b>{when}</b>
+								{what}
+							</li>
+						))}
+					</ol>
+				);
+			if ('quote' in bit) return <p class="quote">{bit.quote}</p>;
+			if ('email' in bit)
+				return (
+					<p>
+						<a class="link biglink" href={`mailto:${bit.email}`}>
+							{bit.email}
+						</a>
+					</p>
+				);
+			if ('mail' in bit)
+				return (
+					<p>
+						{bit.mail[0]}{' '}
+						<a class="link link--inline" href={`mailto:${bit.mail[1]}`}>
+							{bit.mail[1]}
+						</a>
+					</p>
+				);
+		})
+	}
+</div>

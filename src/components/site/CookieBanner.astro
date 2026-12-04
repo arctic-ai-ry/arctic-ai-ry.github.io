@@ -1,0 +1,48 @@
+---
+/**
+ * The cookie consent banner. It is shown until the visitor chooses, and "Cookie settings" in the footer
+ * reopens it. The choice is kept in the browser. Switched on in common.ts, together with Google Analytics:
+ * the analytics script should load only when the stored choice is "yes" (it can listen for "arcai:consent").
+ */
+import { siteText } from '../../i18n/site/common';
+import { routeUrl } from '../../lib/site';
+
+const t = siteText(Astro.currentLocale).cookies;
+---
+
+<div class="cookie" id="cookie-banner" role="region" aria-label={t.heading} hidden>
+	<div class="wrap cookie__in">
+		<div>
+			<h2 class="h3">{t.heading}</h2>
+			<p class="mt-1 max-w-3xl">
+				{t.text}
+				<a class="link link--inline" href={routeUrl('privacy')}>{t.privacy.label}</a>
+			</p>
+		</div>
+		<div class="cookie__btns">
+			<button class="arcai-btn" type="button" data-consent="yes"><span class="arcai-btn__label">{t.accept}</span></button>
+			<button class="arcai-btn" type="button" data-consent="no"><span class="arcai-btn__label">{t.decline}</span></button>
+		</div>
+	</div>
+</div>
+
+<script>
+	const KEY = 'arcai-consent';
+	const banner = document.getElementById('cookie-banner');
+	if (banner) {
+		if (!localStorage.getItem(KEY)) banner.hidden = false;
+		banner.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((button) => {
+			button.addEventListener('click', () => {
+				const choice = button.dataset.consent ?? 'no';
+				localStorage.setItem(KEY, choice);
+				banner.hidden = true;
+				document.dispatchEvent(new CustomEvent('arcai:consent', { detail: choice }));
+			});
+		});
+		document.querySelectorAll('[data-cookie-settings]').forEach((button) => {
+			button.addEventListener('click', () => {
+				banner.hidden = false;
+			});
+		});
+	}
+</script>

@@ -1,0 +1,376 @@
+---
+/**
+ * Draws a page from its list of sections. Each kind of section is drawn the same way on every page,
+ * which is what keeps the pages looking like one site.
+ */
+import Bits from './Bits.astro';
+import Btn from './Btn.astro';
+import Entry from './Entry.astro';
+import Go from './Go.astro';
+import Hero from './Hero.astro';
+import SpreadFigure from './SpreadFigure.astro';
+import Status from './Status.astro';
+import type { Section } from '../../i18n/site/types';
+import { shownSections } from '../../lib/site';
+
+interface Props {
+	sections: Section[];
+}
+
+const sections = shownSections(Astro.props.sections);
+const last = sections[sections.length - 1];
+const initials = (name: string) => {
+	const parts = name.split(' ');
+	return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+};
+---
+
+{
+	sections.map((s) => {
+		switch (s.kind) {
+			case 'hero':
+				return <Hero section={s} />;
+
+			case 'green':
+				return (
+					<section class="sect" id={s.id}>
+						<div class="gband">
+							<h2 class="h2">{s.heading}</h2>
+							<Bits bits={s.body} />
+						</div>
+					</section>
+				);
+
+			case 'navy': {
+				const withText = s.ticks?.some((tick) => Array.isArray(tick));
+				return (
+					<section class="sect" id={s.id} data-inview={s.ticks ? '' : undefined}>
+						<div class="band arcai-on-navy">
+							<div class:list={['wrap navy', s.ticks && (withText ? 'navy--rows' : 'navy--split')]}>
+								<div>
+									<h2 class="h2">{s.heading}</h2>
+									{s.body && <Bits bits={s.body} />}
+									{s.actions && (
+										<div class="actions">
+											<Btn link={s.actions[0]} />
+											{s.actions.slice(1).map((link) => (
+												<Go link={link} />
+											))}
+										</div>
+									)}
+								</div>
+								{s.ticks && (
+									<ul class="navy__ticks" data-inview-rows>
+										{s.ticks.map((tick, index) => (
+											<li class="tick-item" style={`--i:${index}`}>
+												<p class:list={['tick-title flex items-start gap-[0.4em]', !withText && 'tick-title--side']}>
+													<span class="tickbox -mt-[0.09em]" aria-hidden="true" />
+													<span class="min-w-0">{Array.isArray(tick) ? tick[0] : tick}</span>
+												</p>
+												{Array.isArray(tick) && <p class="tick-body">{tick[1]}</p>}
+											</li>
+										))}
+									</ul>
+								)}
+							</div>
+						</div>
+					</section>
+				);
+			}
+
+			case 'cards':
+				return (
+					<section class="sect" id={s.id}>
+						{(s.heading || s.status) && (
+							<div class="wrap sect-head">
+								<h2 class="h2">{s.heading ?? <Status status={s.status!} />}</h2>
+							</div>
+						)}
+						<div class="wrap cards">
+							{s.cards.map((card) => (
+								<Entry card={card} variant="pane" dated={s.cards.some((other) => other.date)} />
+							))}
+						</div>
+						{s.more && (
+							<div class="wrap sect-foot">
+								<Go link={s.more} />
+							</div>
+						)}
+					</section>
+				);
+
+			case 'cols':
+				return (
+					<section class="sect" id={s.id}>
+						{s.heading && (
+							<div class="wrap sect-head">
+								<h2 class="h2">{s.heading}</h2>
+							</div>
+						)}
+						<div class="wrap">
+							<div class:list={['cols', s.items.length === 3 && 'cols--3']} style={`--n:${s.items.length}`}>
+								{s.items.map((card) => (
+									<Entry card={card} variant="col" />
+								))}
+							</div>
+						</div>
+					</section>
+				);
+
+			case 'rows':
+				return (
+					<section class="sect" id={s.id}>
+						{(s.heading || s.status) && (
+							<div class="wrap sect-head">
+								<h2 class="h2">{s.heading ?? <Status status={s.status!} />}</h2>
+							</div>
+						)}
+						<div class="wrap">
+							<ul class="rows">
+								{s.items.map((card) => (
+									<li>
+										<Entry card={card} variant="row" />
+									</li>
+								))}
+							</ul>
+						</div>
+					</section>
+				);
+
+			case 'block':
+				return s.layout === 'wide' ? (
+					<section class="sect" id={s.id}>
+						<div class="wrap">
+							<div class="sect-head">
+								<h2 class="h2">{s.heading}</h2>
+							</div>
+							<Bits bits={s.body} />
+						</div>
+					</section>
+				) : (
+					<section class="sect" id={s.id}>
+						<div class:list={['wrap', s.layout === 'stack' ? 'stack' : 'rail']}>
+							<h2 class:list={[s.quiet ? 'h3' : 'h2']}>{s.heading}</h2>
+							<div class:list={['measure', s.quiet && 'quiet-block']}>
+								<Bits bits={s.body} />
+							</div>
+						</div>
+					</section>
+				);
+
+			case 'split':
+				return (
+					<section class="sect" id={s.id}>
+						<div class="wrap">
+							{s.heading && (
+								<div class="sect-head">
+									<h2 class="h2">{s.heading}</h2>
+								</div>
+							)}
+							<div class="split">
+								{s.blocks.map((block) => (
+									<div id={block.id}>
+										{s.heading ? <h3>{block.heading}</h3> : <h2>{block.heading}</h2>}
+										<Bits bits={block.body} />
+									</div>
+								))}
+							</div>
+							{s.after && <Bits bits={s.after} class="split__after" />}
+						</div>
+					</section>
+				);
+
+			case 'figure':
+				return s.figure === 'spread' ? (
+					<section class="sect" id={s.id}>
+						<div class="wrap fig-split">
+							<div>
+								<h2 class="h2">{s.heading}</h2>
+								<Bits bits={s.body} class="mt-6 measure" />
+							</div>
+							<SpreadFigure alt={s.alt} />
+						</div>
+					</section>
+				) : (
+					<section class="sect" id={s.id}>
+						<div class="wrap">
+							<h2 class="h2">{s.heading}</h2>
+							<div class="week" role="img" aria-label={s.alt}>
+								<div class="week__partner" style="grid-row:1">
+									{s.labels?.[0]}
+								</div>
+								<div class="week__main" style="grid-row:2">
+									{s.labels?.[1]}
+								</div>
+								<div class="week__hack" style="grid-row:3">
+									{s.labels?.[2]}
+								</div>
+								{Array.from({ length: 7 }, () => (
+									<div class="week__day" style="grid-row:4" />
+								))}
+							</div>
+							<Bits bits={s.body} class="measure" />
+						</div>
+					</section>
+				);
+
+			case 'levels':
+				return (
+					<section class="sect" id={s.id}>
+						<div class="wrap">
+							<div class="sect-head">
+								<h2 class="h2">{s.heading}</h2>
+							</div>
+							<div class="levels-table tbl-wrap">
+								<table class="tbl">
+									<thead>
+										<tr>
+											<td />
+											{s.names.map((name) => (
+												<th scope="col">{name}</th>
+											))}
+										</tr>
+									</thead>
+									<tbody>
+										{s.rows.map((row, index) => (
+											<tr class:list={[index === 0 && 'is-price']}>
+												<th scope="row">{row.label}</th>
+												{row.values.map((value) => (
+													<td>{value}</td>
+												))}
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</div>
+							<div class="levels-cards">
+								{s.names.map((name, level) => (
+									<div class="pane">
+										<h3 class="h3">{name}</h3>
+										<dl>
+											{s.rows.map((row) => (
+												<div>
+													<dt>{row.label}</dt>
+													<dd>{row.values[level]}</dd>
+												</div>
+											))}
+										</dl>
+									</div>
+								))}
+							</div>
+							{s.after && <Bits bits={s.after} class="mt-8 measure" />}
+						</div>
+					</section>
+				);
+
+			case 'schedule':
+				return (
+					<section class="sect" id={s.id}>
+						<div class="wrap rail">
+							<h2 class="h2">{s.heading}</h2>
+							<div>
+								<ol class="sched">
+									{s.rows.map((row) => (
+										<li>
+											<time>{row.time}</time>
+											<p class:list={[row.who && 'is-talk']}>{row.who && <strong>{row.who}</strong>}{row.text}</p>
+										</li>
+									))}
+								</ol>
+								{s.button && (
+									<p class="mt-8">
+										<Btn link={s.button} />
+									</p>
+								)}
+							</div>
+						</div>
+					</section>
+				);
+
+			case 'board':
+				return (
+					<section class="sect" id={s.id}>
+						<div class="wrap">
+							<div class="sect-head">
+								<h2 class="h2">{s.heading}</h2>
+							</div>
+							<ul class="board">
+								{s.people.map((person) => (
+									<li>
+										<div class="avatar" aria-hidden="true">
+											{initials(person.name)}
+										</div>
+										<b>{person.name}</b>
+										{person.role && <span class="note">{person.role}</span>}
+									</li>
+								))}
+							</ul>
+						</div>
+					</section>
+				);
+
+			case 'contacts':
+				return (
+					<section class="sect" id={s.id}>
+						<div class="wrap">
+							<ul class="cards">
+								{s.cards.map((card) => (
+									<li class="pane">
+										<h2 class="h3">{card.title}</h2>
+										<a class="link" href={`mailto:${card.email}`}>
+											{card.email}
+										</a>
+									</li>
+								))}
+							</ul>
+							<div class="quiet-block mt-8">
+								<h2 class="font-semibold text-navy">{s.postal.title}</h2>
+								{s.postal.lines.map((line) => (
+									<p>{line}</p>
+								))}
+							</div>
+							{s.links && (
+								<p class="golinks mt-8">
+									{s.links.map((link) => (
+										<Go link={link} />
+									))}
+								</p>
+							)}
+						</div>
+					</section>
+				);
+
+			case 'downloads':
+				return (
+					<section class="sect" id={s.id}>
+						<div class="wrap">
+							<div class="sect-head">
+								<h2 class="h2">{s.heading}</h2>
+							</div>
+							<p class="lead measure">{s.lead}</p>
+							<ul class="cards mt-8">
+								{s.items.map((item) => (
+									<li>
+										<div class:list={['dl-ground', item.ground !== 'white' && `dl-ground--${item.ground}`]}>
+											<img src={item.svg} alt={item.alt} loading="lazy" />
+										</div>
+										<h3 class="h3 mt-4">{item.title}</h3>
+										<p class="mt-1 text-navy/72">{item.text}</p>
+										<p class="golinks mt-3">
+											<a class="link link--inline" href={item.svg} download>
+												SVG
+											</a>
+											<a class="link link--inline" href={item.png} download>
+												PNG
+											</a>
+										</p>
+									</li>
+								))}
+							</ul>
+						</div>
+					</section>
+				);
+		}
+	})
+}
+{last?.kind !== 'navy' && <div class="sect" />}

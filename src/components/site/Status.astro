@@ -1,0 +1,15 @@
+---
+/** A status label: a five-step meter in the gradient line's colours, and the word. */
+import { siteText } from '../../i18n/site/common';
+import type { Status } from '../../i18n/site/types';
+
+interface Props {
+	status: Status;
+}
+
+const { status } = Astro.props;
+const steps: Record<Status, number> = { running: 5, starting: 4, prep: 3, planned: 2, blueprint: 1 };
+const label = siteText(Astro.currentLocale).status[status];
+---
+
+<span class="status"><i style={`--v:${steps[status]}`} aria-hidden="true"></i>{label}</span>

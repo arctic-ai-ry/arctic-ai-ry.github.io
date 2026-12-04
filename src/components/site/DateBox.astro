@@ -1,0 +1,17 @@
+---
+/** A date in an outlined box. The check-mark on its corner says the date is confirmed. */
+import type { DateBlock } from '../../i18n/site/types';
+
+interface Props {
+	date: DateBlock;
+	big?: boolean;
+}
+
+const { date, big = false } = Astro.props;
+---
+
+<time class:list={['date', big && 'date--big']} datetime={date.iso}>
+	<b>{date.day}</b>
+	<span>{date.month}</span>
+	<img src="/brand/check-mark.svg" alt="" width="129" height="138" />
+</time>

@@ -1,0 +1,16 @@
+---
+/** A whole page of the new site: the layout around the page's sections. */
+import Sections from './Sections.astro';
+import type { Page } from '../../i18n/site/types';
+import Site from '../../layouts/Site.astro';
+
+interface Props {
+	page: Page;
+}
+
+const { page } = Astro.props;
+---
+
+<Site title={page.title} description={page.description} route={page.route}>
+	<Sections sections={page.sections} />
+</Site>

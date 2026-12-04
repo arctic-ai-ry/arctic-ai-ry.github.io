@@ -1,0 +1,63 @@
+---
+/** One blog post, in the new layout. */
+import { render, type CollectionEntry } from 'astro:content';
+import Go from './Go.astro';
+import PostLabels from './PostLabels.astro';
+import { blog } from '../../i18n/site/blog';
+import Site from '../../layouts/Site.astro';
+import { formatPostDate, postSlug } from '../../lib/blog';
+
+interface Props {
+	post: CollectionEntry<'blogi'>;
+}
+
+const { post } = Astro.props;
+const t = blog.en;
+const { Content } = await render(post);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const author =
+	post.data.kind === 'partner'
+		? { '@type': 'Organization', name: post.data.partner, ...(post.data.partnerUrl ? { url: post.data.partnerUrl } : {}) }
+		: post.data.kind === 'visitor'
+			? { '@type': 'Person', name: post.data.writer }
+			: { '@type': 'Organization', name: 'Arctic AI Association ry', url: 'https://arcai.fi' };
+---
+
+<Site title={`${post.data.title} – Arctic AI Association`} description={post.data.description} route="blog" rest={postSlug(post)}>
+	<article>
+		<div class="mx-auto max-w-3xl px-(--gutter) pt-14 pb-20 lg:pt-20 lg:pb-28">
+			<p class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9375rem]">
+				<PostLabels post={post} />
+				<span class="text-navy/72">
+					{t.published}{' '}
+					<time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate, 'en')}</time>
+				</span>
+			</p>
+			<h1 class="mt-5 text-[clamp(2.2rem,5vw,3.5rem)] leading-[1.05] font-bold tracking-tight text-balance">
+				{post.data.title}
+			</h1>
+			<p class="lead mt-6 max-w-2xl">{post.data.description}</p>
+			<div class="prose prose-arcai mt-12 max-w-none border-t border-navy/25 pt-10">
+				<Content />
+			</div>
+			<p class="mt-12">
+				<Go link={{ label: t.name, to: 'blog' }} />
+			</p>
+		</div>
+	</article>
+	<script
+		type="application/ld+json"
+		set:html={JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'BlogPosting',
+			headline: post.data.title,
+			datePublished: post.data.pubDate.toISOString().slice(0, 10),
+			description: post.data.description,
+			inLanguage: 'en',
+			url: canonical,
+			mainEntityOfPage: canonical,
+			author,
+			publisher: { '@type': 'Organization', name: 'Arctic AI Association ry', url: 'https://arcai.fi' },
+		})}
+	/>
+</Site>

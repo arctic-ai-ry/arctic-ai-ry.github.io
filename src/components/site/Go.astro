@@ -1,0 +1,35 @@
+---
+/**
+ * The arrow link: a label followed by the brand arrow. `as="span"` draws the same thing inside
+ * a card or row that is itself the link.
+ */
+import { Icon } from 'astro-icon/components';
+import { iconNames } from './icons';
+import { siteText } from '../../i18n/site/common';
+import type { Link } from '../../i18n/site/types';
+import { linkTarget } from '../../lib/site';
+
+interface Props {
+	link: Link;
+	as?: 'a' | 'span';
+}
+
+const { link, as = 'a' } = Astro.props;
+const t = siteText(Astro.currentLocale);
+const { href, external } = linkTarget(link);
+---
+
+{
+	as === 'span' || !href ? (
+		<span class="go">
+			{link.icon && <Icon name={iconNames[link.icon]} aria-hidden="true" />}
+			{link.label}
+		</span>
+	) : (
+		<a class="go" href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+			{link.icon && <Icon name={iconNames[link.icon]} aria-hidden="true" />}
+			{link.label}
+			{external && <span class="sr-only"> {t.newTab}</span>}
+		</a>
+	)
+}

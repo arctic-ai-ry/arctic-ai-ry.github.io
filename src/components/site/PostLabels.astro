@@ -1,0 +1,19 @@
+---
+/** The labels of a blog post: who wrote it, and GenAI when the text is mostly AI-generated. */
+import type { CollectionEntry } from 'astro:content';
+import { blog } from '../../i18n/site/blog';
+
+interface Props {
+	post: CollectionEntry<'blogi'>;
+}
+
+const { post } = Astro.props;
+const t = blog.en;
+const by = post.data.kind === 'partner' ? post.data.partner : post.data.kind === 'visitor' ? post.data.writer : '';
+---
+
+<span class="tags">
+	<span class="tag">{t.labels[post.data.kind]}</span>
+	{post.data.genai && <span class="tag tag--quiet">{t.labels.genai}</span>}
+	{by && <span class="font-semibold text-blue">{by}</span>}
+</span>

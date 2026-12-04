@@ -1,0 +1,69 @@
+---
+/** The opening of a page: the title, an optional status or date, a short text and the main action. */
+import AllianceFigure from './AllianceFigure.astro';
+import Bits from './Bits.astro';
+import Btn from './Btn.astro';
+import DateBox from './DateBox.astro';
+import Go from './Go.astro';
+import Status from './Status.astro';
+import Title from './Title.astro';
+import type { Section } from '../../i18n/site/types';
+
+interface Props {
+	section: Extract<Section, { kind: 'hero' }>;
+}
+
+const s = Astro.props.section;
+const [main, ...others] = s.actions ?? [];
+---
+
+<section class="hero">
+	<div class:list={['wrap', s.figure && 'hero--fig']}>
+		<div class="hero__in">
+			<Title lines={s.title} sub={s.sub} label={s.label} />
+			{
+				s.status && (
+					<p class="hero__status">
+						<Status status={s.status} />
+					</p>
+				)
+			}
+			{s.body && <Bits bits={s.body} class="hero__body" />}
+			{
+				(s.date || s.facts) && (
+					<div class="hero__when">
+						{s.date && <DateBox date={s.date} big />}
+						{s.facts && (
+							<ul>
+								{s.facts.map((fact) => (
+									<li>{fact}</li>
+								))}
+							</ul>
+						)}
+					</div>
+				)
+			}
+			{s.after && <Bits bits={s.after} class="hero__body" />}
+			{
+				main && (
+					<div class="actions">
+						<Btn link={main} />
+						{others.map((link) => (
+							<Go link={link} />
+						))}
+					</div>
+				)
+			}
+			{
+				s.links && (
+					<p class="golinks hero__links">
+						{s.links.map((link) => (
+							<Go link={link} />
+						))}
+					</p>
+				)
+			}
+		</div>
+		{s.figure === 'alliance' && <AllianceFigure alt={s.figureAlt ?? ''} />}
+	</div>
+</section>
