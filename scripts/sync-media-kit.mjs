@@ -4,7 +4,8 @@
 // it is told there, in guidelines/14-media-kit.md. The site shows the same document as a page in both languages
 // (/fi/mediapaketti/ and /en/media-kit/), drawn by src/components/site/MediaKitView.astro from the copies in
 // src/media-kit/. The copies keep the design system's own folders, so the links between them work as they are.
-// One thing is left out of the copy: the media contact's phone number, which is for the PDF only.
+// The media contact's phone number stands on the kit's closing page, here as in the PDF. That is the one place
+// on the site where it may be: it is never written on the site's ordinary pages.
 //
 // After the kit has changed in the design system:
 //   node scripts/sync-media-kit.mjs <path to the design system repo>
@@ -42,18 +43,5 @@ for (const file of [...files, ...[...assets].sort()]) {
 	fs.mkdirSync(path.dirname(path.join(to, file)), { recursive: true });
 	fs.copyFileSync(source, path.join(to, file));
 	console.log('copied ' + file);
-}
-
-/* The media contact's phone number is for the press material only (the PDF): it is never on the website, and so
-   not in this repo either. The list line that holds it is left out of the copy; the site's build stops if a phone
-   number is still there (src/lib/mediaKit.ts). */
-const copy = path.join(to, kit);
-const text = fs.readFileSync(copy, 'utf8');
-const withoutPhone = text
-	.replace(/[ \t]*<li>\s*(?:<b>)?\s*\+\d[\d\s]{6,}\d\s*(?:<\/b>)?\s*<\/li>\r?\n?/g, '')
-	.replace(/[ \t]*<ul class="closing__lines">\s*<\/ul>\r?\n?/g, '');
-if (withoutPhone !== text) {
-	fs.writeFileSync(copy, withoutPhone);
-	console.log('left out of the copy: the phone number on the closing page');
 }
 console.log(`\n${files.length + assets.size} files in src/media-kit. Now build the site and look at /fi/mediapaketti/ and /en/media-kit/.`);

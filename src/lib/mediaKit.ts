@@ -50,18 +50,6 @@ export function mediaKitParts(file: string, locale: SiteLocale, assetUrl: (path:
 	const whole = /<body[^>]*>([\s\S]*)<\/body>/.exec(file)?.[1];
 	if (style === undefined || whole === undefined) throw new Error('Media kit: the file has no <style> or no <body>.');
 	const scripts = [...whole.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((hit) => hit[1]);
-	const body = withoutPhone(whole.replace(/<script[\s\S]*?<\/script>/g, ''));
+	const body = whole.replace(/<script[\s\S]*?<\/script>/g, '');
 	return { style: local(style), body: local(oneLanguage(body, locale)), script: local(scripts.join('\n')) };
-}
-
-/**
- * The media contact's phone number is for the press material only (the PDF): it is never on the website.
- * scripts/sync-media-kit.mjs leaves it out of the copy. This stops the build if a phone number is there all the same.
- */
-function withoutPhone(html: string) {
-	const found = /\+\d{2,3}[\s\d]{7,}/.exec(html.replace(/<[^>]*>/g, ' '));
-	if (found) {
-		throw new Error(`Media kit: the phone number "${found[0].trim()}" would be shown on the website. scripts/sync-media-kit.mjs should have left it out.`);
-	}
-	return html;
 }
