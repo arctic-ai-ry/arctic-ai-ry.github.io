@@ -58,7 +58,12 @@ export const contact: { en: Page; fi: Page } = {
 							],
 						},
 					},
-					{ links: [{ label: 'The board', to: 'about', hash: 'board' }] },
+					{
+						links: [
+							{ label: 'Media kit', to: 'mediaKit' },
+							{ label: 'The board', to: 'about', hash: 'board' },
+						],
+					},
 				],
 			},
 			{
@@ -155,7 +160,12 @@ export const contact: { en: Page; fi: Page } = {
 							],
 						},
 					},
-					{ links: [{ label: 'Hallitus', to: 'about', hash: 'hallitus' }] },
+					{
+						links: [
+							{ label: 'Mediapaketti', to: 'mediaKit' },
+							{ label: 'Hallitus', to: 'about', hash: 'hallitus' },
+						],
+					},
 				],
 			},
 			{

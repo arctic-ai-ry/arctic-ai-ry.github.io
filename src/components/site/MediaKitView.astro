@@ -1,0 +1,199 @@
+---
+/**
+ * The media kit as a page of the site, in the language of the address: /fi/mediapaketti/ and /en/media-kit/.
+ *
+ * It is the same A4 document that makes the PDF, shown page by page. The document and its styles come from the
+ * design system as copies in src/media-kit/ (scripts/sync-media-kit.mjs brings them), so this page does not use
+ * the site's layout or styles: nothing here may move a line of the document. What this file adds is the head of
+ * a web page, the site's own fonts, a strip above the document (logo, the way back, print, language), and a
+ * scale that fits the pages to a narrow window. One thing is left out: the media contact's phone number, which
+ * is for the PDF only (the sync script takes it out of the copy).
+ */
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import '@fontsource-variable/familjen-grotesk';
+import '@fontsource-variable/archivo/wdth.css';
+import arcai from '../../media-kit/components/arcai.css?inline';
+import brochure from '../../media-kit/components/brochure.css?inline';
+import net from '../../media-kit/templates/media-kit/alliance-net.js?raw';
+import file from '../../media-kit/templates/media-kit/media-kit.html?raw';
+import tokens from '../../media-kit/tokens/tokens.css?inline';
+import { mediaKit } from '../../i18n/site/media-kit';
+import { mediaKitParts } from '../../lib/mediaKit';
+import { pageLocale, routePath, routeUrl } from '../../lib/site';
+
+/* The design system's pictures, each as a file of its own: their addresses are also written into a script. */
+const pictures = import.meta.glob<string>('../../media-kit/assets/**/*', {
+	eager: true,
+	query: '?url&no-inline',
+	import: 'default',
+});
+const locale = pageLocale(Astro);
+const t = mediaKit[locale];
+const kit = mediaKitParts(file, locale, (path) => {
+	const url = pictures[`../../media-kit/assets/${path}`];
+	if (!url) throw new Error(`Media kit: assets/${path} is not in src/media-kit. Run scripts/sync-media-kit.mjs.`);
+	return url;
+});
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const languages = ['fi', 'en'] as const;
+---
+
+<!doctype html>
+<html lang={locale} data-lang={locale}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="color-scheme" content="only light" />
+		<meta name="theme-color" content="#fefefe" />
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="canonical" href={canonical} />
+		{languages.map((code) => <link rel="alternate" hreflang={code} href={getAbsoluteLocaleUrl(code, routePath('mediaKit', code))} />)}
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={t.description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={t.title} />
+		<meta property="og:description" content={t.description} />
+		<meta property="og:url" content={canonical} />
+		<title>{t.title}</title>
+		<!-- The document's styles, in the order the design system's file loads them. -->
+		<style is:inline set:html={[tokens, arcai, brochure, kit.style].join('\n')}></style>
+		<style is:inline>
+			/* The site ships the two typefaces itself; the design system's files name the Google Fonts families. */
+			:root {
+				--arcai-font-text: 'Familjen Grotesk Variable', 'Familjen Grotesk', 'Segoe UI', Arial, sans-serif;
+				--arcai-font-display: 'Archivo Variable', 'Archivo', 'Arial Black', sans-serif;
+			}
+			/* Phones must not enlarge the text of a page that is laid out to the millimetre. */
+			html {
+				background: var(--arcai-white);
+				-webkit-text-size-adjust: 100%;
+				text-size-adjust: 100%;
+			}
+			body {
+				min-height: 100vh;
+				background: rgb(1 48 71 / 0.1);
+			}
+			/* The pages are A4. In a window narrower than a page they are scaled down to its width. */
+			.page {
+				zoom: var(--kit-zoom, 1);
+			}
+			.kitbar {
+				margin-bottom: 8mm;
+				background: var(--arcai-white);
+				color: var(--arcai-navy);
+				font: 600 1rem/1.3 var(--arcai-font-text);
+			}
+			.kitbar__in {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 0.6rem 1.5rem;
+				box-sizing: border-box;
+				max-width: 210mm;
+				margin: 0 auto;
+				padding: 0.8rem 1rem;
+			}
+			.kitbar__logo img {
+				display: block;
+				width: 7.5rem;
+				height: auto;
+			}
+			.kitbar ul {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.4rem 1.5rem;
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+			.kitbar ul ul {
+				gap: 0.75rem;
+			}
+			.kitbar a,
+			.kitbar button {
+				padding: 0;
+				border: 0;
+				background: none;
+				color: inherit;
+				font: inherit;
+				text-decoration: none;
+				cursor: pointer;
+			}
+			.kitbar a:hover,
+			.kitbar button:hover {
+				color: var(--arcai-blue);
+			}
+			.kitbar a[aria-current] {
+				text-decoration: underline;
+				text-decoration-thickness: 2px;
+				text-underline-offset: 0.3em;
+			}
+			.kitbar :focus-visible {
+				outline: 2px solid var(--arcai-blue);
+				outline-offset: 3px;
+			}
+			@media (max-width: 40rem) {
+				.kitbar {
+					font-size: 0.9375rem;
+				}
+				.kitbar__logo img {
+					width: 5.5rem;
+				}
+			}
+			@media print {
+				.kitbar {
+					display: none;
+				}
+				body {
+					background: none;
+				}
+				.page {
+					zoom: 1;
+				}
+			}
+		</style>
+		<script is:inline>
+			/* 793.7 px is the width of an A4 page (210 mm). */
+			(function () {
+				var root = document.documentElement;
+				function fit() {
+					root.style.setProperty('--kit-zoom', Math.min(1, root.clientWidth / 793.7).toFixed(4));
+				}
+				fit();
+				addEventListener('resize', fit);
+			})();
+		</script>
+	</head>
+	<body>
+		<header class="kitbar">
+			<div class="arcai-gradient-line" aria-hidden="true"></div>
+			<div class="kitbar__in">
+				<a class="kitbar__logo" href={routeUrl('home', locale)}><img src="/brand/arctic-ai-logo.svg" alt="Arctic AI" width="1381" height="830" /></a>
+				<ul>
+					<li><a href={routeUrl('contact', locale)}>{t.back}</a></li>
+					<li><button type="button" onclick="window.print()">{t.print}</button></li>
+					<li>
+						<!-- No lang attribute on these links: the document's styles hide everything marked with the other language. -->
+						<ul aria-label={t.language}>
+							{
+								languages.map((code) => (
+									<li>
+										<a class="menu-link" href={routeUrl('mediaKit', code)} hreflang={code} aria-current={code === locale ? 'true' : undefined}>{code.toUpperCase()}</a>
+									</li>
+								))
+							}
+						</ul>
+					</li>
+				</ul>
+			</div>
+		</header>
+		<Fragment set:html={kit.body} />
+		<script is:inline set:html={net}></script>
+		<script is:inline set:html={kit.script}></script>
+	</body>
+</html>

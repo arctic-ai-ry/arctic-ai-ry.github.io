@@ -15,6 +15,7 @@ export const routes = {
 	volunteer: { en: 'volunteers', fi: 'vapaaehtoiset' },
 	about: { en: 'about', fi: 'tietoa-meista' },
 	contact: { en: 'contact', fi: 'yhteystiedot' },
+	mediaKit: { en: 'media-kit', fi: 'mediapaketti' },
 	blog: { en: 'blog', fi: 'blogi' },
 	rules: { en: 'rules', fi: 'saannot' },
 	privacy: { en: 'privacy', fi: 'tietosuoja' },
