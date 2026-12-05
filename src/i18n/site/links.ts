@@ -10,23 +10,26 @@ const shared = {
 	night1Tickets: 'https://holvi.com/shop/arcticai/product/26f5ae64a183cf4b47c4ee1eaa71f23a/',
 	/** Arctic AI Week 2028 interest form. */
 	week2028: '',
-	/** Arctic AI Pulse survey. */
-	pulse: '',
 };
 
 /**
- * Addresses outside the site, in one place. The membership and volunteer forms differ by language.
+ * Addresses outside the site, in one place. The membership and volunteer forms and the
+ * Arctic AI Pulse survey differ by language.
  * If one of the shared addresses gets a Finnish version of its own, give it under `fi` after `...shared`.
  */
 export const forms = {
 	en: {
 		membership: ui.en.membershipFormUrl,
 		volunteer: ui.en.volunteerFormUrl,
+		/** Arctic AI Pulse survey, English form. */
+		pulse: 'https://forms.gle/DHx5REmsQDRxi1Zd9',
 		...shared,
 	},
 	fi: {
 		membership: ui.fi.membershipFormUrl,
 		volunteer: ui.fi.volunteerFormUrl,
+		/** Arctic AI Pulse survey, Finnish form. */
+		pulse: 'https://forms.gle/kLPpPFHrMAyECZ5UA',
 		...shared,
 	},
 };

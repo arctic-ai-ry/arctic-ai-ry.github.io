@@ -121,9 +121,8 @@ export const whatWeDo: { en: Page; fi: Page } = {
 				],
 			},
 			{
-				/* Shown only while the survey is open: take `hidden` away and give the survey's address in links.ts. */
+				/* The survey is open all year; its addresses are in links.ts. To take the band away, add `hidden: true`. */
 				kind: 'green',
-				hidden: true,
 				heading: 'Arctic AI Pulse',
 				body: [
 					'Our anonymous survey for everyone: tell us what you need and where AI gets difficult. We will do our best to collect data, help where we can, and convey the message to our Alliance and the decision-makers to make things better!',
@@ -253,9 +252,8 @@ export const whatWeDo: { en: Page; fi: Page } = {
 				],
 			},
 			{
-				/* Shown only while the survey is open: take `hidden` away and give the survey's address in links.ts. */
+				/* The survey is open all year; its addresses are in links.ts. To take the band away, add `hidden: true`. */
 				kind: 'green',
-				hidden: true,
 				heading: 'Arctic AI Pulse',
 				body: [
 					'Nimetön kyselymme kaikille: kerro meille, mitä tarvitset ja missä tekoäly tuntuu vaikealta. Teemme parhaamme kerätäksemme tietoa, auttaaksemme siellä missä voimme ja viedäksemme viestin eteenpäin allianssillemme ja päättäjille, jotta asiat saadaan paremmiksi!',
