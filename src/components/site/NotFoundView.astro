@@ -1,0 +1,44 @@
+---
+/**
+ * Page not found, in the language of the address it is built at.
+ * GitHub Pages shows /404.html for every address that does not exist, in either language, and that file
+ * is Finnish. With `english`, a visitor who was on the English pages is sent on to the English version.
+ */
+import Go from './Go.astro';
+import Title from './Title.astro';
+import { siteText } from '../../i18n/site/common';
+import Site from '../../layouts/Site.astro';
+import { pageLocale } from '../../lib/site';
+
+interface Props {
+	/** The address of the English version of this page. */
+	english?: string;
+}
+
+const { english } = Astro.props;
+const t = siteText(pageLocale(Astro)).notFound;
+---
+
+<Site title={t.browserTitle} description={t.text} noindex>
+	<Fragment slot="head">
+		{
+			english && (
+				<script is:inline define:vars={{ english }}>
+					if (location.pathname.startsWith('/en/') && location.pathname !== english) location.replace(english);
+				</script>
+			)
+		}
+	</Fragment>
+	<section class="hero">
+		<div class="wrap">
+			<div class="hero__in">
+				<Title lines={t.title} />
+				<p class="lead hero__body">{t.text}</p>
+				<p class="golinks hero__links">
+					{t.links.map((link) => <Go link={link} />)}
+				</p>
+			</div>
+		</div>
+	</section>
+	<div class="sect"></div>
+</Site>

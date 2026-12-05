@@ -1,5 +1,10 @@
 ---
-/** The opening of a page: the title, an optional status or date, a short text and the main action. */
+/**
+ * The opening of a page: the title, an optional status or date, a short text and the main action.
+ * With the logo (Home), the title runs across the top in the size it has on the other pages, and the
+ * opening is exactly as wide as the title. Under the title's left end hang the tagline, text and buttons;
+ * under its right end, the logo with the association's name.
+ */
 import AllianceFigure from './AllianceFigure.astro';
 import Bits from './Bits.astro';
 import Btn from './Btn.astro';
@@ -7,6 +12,8 @@ import DateBox from './DateBox.astro';
 import Go from './Go.astro';
 import Status from './Status.astro';
 import Title from './Title.astro';
+import { titleWidth } from './titleWidth';
+import { siteText } from '../../i18n/site/common';
 import type { Section } from '../../i18n/site/types';
 
 interface Props {
@@ -14,56 +21,72 @@ interface Props {
 }
 
 const s = Astro.props.section;
+const t = siteText(Astro.currentLocale);
+const logo = s.figure === 'logo';
 const [main, ...others] = s.actions ?? [];
 ---
 
 <section class="hero">
-	<div class:list={['wrap', s.figure && 'hero--fig']}>
-		<div class="hero__in">
-			<Title lines={s.title} sub={s.sub} label={s.label} />
+	<div class:list={['wrap', s.figure === 'alliance' && 'hero--fig', logo && 'hero--logo']}>
+		<div class="hero__in" style={logo ? `--title-em:${titleWidth(s.title)}` : undefined}>
+			{/* With the logo the tagline leaves the title and opens the text column, so the logo can sit beside it.
+			    On a narrow screen the title then takes the whole width. */}
+			<Title lines={s.title} sub={logo ? undefined : s.sub} label={logo ? undefined : s.label} fill={logo} lang={s.titleLang} />
+			<div class="hero__text">
+				{logo && s.sub && <p class="title-sub" lang={s.titleLang}>{s.sub}</p>}
+				{
+					s.status && (
+						<p class="hero__status">
+							<Status status={s.status} />
+						</p>
+					)
+				}
+				{s.body && <Bits bits={s.body} class="hero__body" />}
+				{
+					(s.date || s.facts) && (
+						<div class="hero__when">
+							{s.date && <DateBox date={s.date} big />}
+							{s.facts && (
+								<ul>
+									{s.facts.map((fact) => (
+										<li>{fact}</li>
+									))}
+								</ul>
+							)}
+						</div>
+					)
+				}
+				{s.after && <Bits bits={s.after} class="hero__body" />}
+				{
+					main && (
+						<div class="actions">
+							<Btn link={main} />
+							{others.map((link) => (
+								<Go link={link} />
+							))}
+						</div>
+					)
+				}
+				{
+					s.links && (
+						<p class="golinks hero__links">
+							{s.links.map((link) => (
+								<Go link={link} />
+							))}
+						</p>
+					)
+				}
+			</div>
 			{
-				s.status && (
-					<p class="hero__status">
-						<Status status={s.status} />
-					</p>
-				)
-			}
-			{s.body && <Bits bits={s.body} class="hero__body" />}
-			{
-				(s.date || s.facts) && (
-					<div class="hero__when">
-						{s.date && <DateBox date={s.date} big />}
-						{s.facts && (
-							<ul>
-								{s.facts.map((fact) => (
-									<li>{fact}</li>
-								))}
-							</ul>
-						)}
+				logo && (
+					/* The name is written out under it, so the logo itself is decoration. */
+					<div class="hero__brand">
+						<img class="hero__logo" src="/brand/arctic-ai-logo.svg" alt="" width="1381" height="830" />
+						<p class="hero__name">{t.name}</p>
 					</div>
-				)
-			}
-			{s.after && <Bits bits={s.after} class="hero__body" />}
-			{
-				main && (
-					<div class="actions">
-						<Btn link={main} />
-						{others.map((link) => (
-							<Go link={link} />
-						))}
-					</div>
-				)
-			}
-			{
-				s.links && (
-					<p class="golinks hero__links">
-						{s.links.map((link) => (
-							<Go link={link} />
-						))}
-					</p>
 				)
 			}
 		</div>
-		{s.figure === 'alliance' && <AllianceFigure alt={s.figureAlt ?? ''} />}
+		{s.figure === 'alliance' && <AllianceFigure alt={s.figureAlt ?? ''} labels={s.figureLabels ?? []} />}
 	</div>
 </section>

@@ -1,35 +1,350 @@
 ---
 /**
- * The Alliance: Arctic AI in the middle, associates around it, with lines both to Arctic AI
- * and between the associates.
+ * The Alliance as a small graph. Our logo is the hub. Around it sit the kinds of organisation we are
+ * looking for, each a labelled dot on a dashed link to the logo. The small dots are single organisations:
+ * a small dot between two groups belongs to both, which is how the groups are linked with each other,
+ * and a ring is a place nobody has taken yet.
+ *
+ * The figure answers the pointer: the group nearest to it comes forward and its link to the logo turns
+ * solid, and the groups it is linked to answer a little. Left alone, the groups take turns.
+ * Everything is placed by hand; nothing sits on a circle or a grid.
  */
 interface Props {
 	alt: string;
+	/** The groups, each as its lines of text. There are seven places. */
+	labels: string[][];
+	/** Whether the groups take turns coming forward while nobody points at the figure. */
+	turns?: boolean;
 }
 
-const { alt } = Astro.props;
-const cx = 210;
-const cy = 190;
-const nodes = Array.from({ length: 6 }, (_, index) => {
-	const angle = ((index * 60 - 90) * Math.PI) / 180;
-	return { x: cx + 168 * Math.cos(angle), y: cy + 150 * Math.sin(angle) };
+type Point = { x: number; y: number };
+type Side = 'above' | 'below' | 'left' | 'right';
+
+const { alt, labels, turns = true } = Astro.props;
+const hub: Point = { x: 240, y: 240 };
+/* The logo keeps its own proportions, 1381 × 830. */
+const logo = { width: 126, height: (126 * 830) / 1381 };
+/* The logo stands without a frame, so the links stop at one distance from its own outline:
+   its outermost points, as fractions of its box, clockwise from the left tip of the symbol. */
+const outline: Point[] = [
+	[0.007, 0.765],
+	[0.129, 0.406],
+	[0.291, 0.232],
+	[0.737, 0.053],
+	[0.993, 0.012],
+	[0.988, 0.22],
+	[0.938, 0.988],
+	[0.116, 0.988],
+].map(([x, y]) => ({ x: hub.x + (x - 0.5) * logo.width, y: hub.y + (y - 0.5) * logo.height }));
+const air = 11;
+/* Every line also stops a little short of the dots it joins. */
+const gap = 5;
+const lineHeight = 18;
+/* The colours of the gradient line run across the whole figure, from lower left to upper right;
+   every dot takes the colour of the spot it sits on. */
+const ramp = { x1: 70, y1: 430, x2: 420, y2: 60 };
+
+/* Where each group sits, in the order of the labels, and on which side of the dot its label goes. */
+const places: (Point & { r: number; label: Side })[] = [
+	{ x: 338, y: 98, r: 11, label: 'above' },
+	{ x: 160, y: 104, r: 9, label: 'above' },
+	{ x: 102, y: 200, r: 9.5, label: 'left' },
+	{ x: 104, y: 340, r: 8, label: 'left' },
+	{ x: 206, y: 402, r: 8.5, label: 'below' },
+	{ x: 384, y: 222, r: 8, label: 'right' },
+	{ x: 344, y: 352, r: 9.5, label: 'below' },
+];
+/* Single organisations. `of` names the groups a dot is linked to; two groups make it a tie between them.
+   `after` hangs the dot from another small dot instead of from its group. `open` draws it as a ring. */
+const bits: (Point & { r: number; of: number[]; after?: number; open?: boolean })[] = [
+	{ x: 252, y: 138, r: 4, of: [1, 0] },
+	{ x: 352, y: 164, r: 4, of: [0, 5] },
+	{ x: 270, y: 346, r: 4, of: [6, 4] },
+	{ x: 130, y: 270, r: 4, of: [3, 2] },
+	{ x: 402, y: 122, r: 3.5, of: [0] },
+	{ x: 440, y: 98, r: 3, of: [0], after: 4, open: true },
+	{ x: 430, y: 178, r: 3.5, of: [5], open: true },
+	{ x: 418, y: 332, r: 3.5, of: [6] },
+	{ x: 148, y: 400, r: 3.5, of: [4], open: true },
+	{ x: 80, y: 392, r: 3.5, of: [3] },
+	{ x: 62, y: 148, r: 3.5, of: [2] },
+	{ x: 92, y: 110, r: 3.5, of: [1], open: true },
+];
+/* Groups linked straight to each other. */
+const pairs: [number, number][] = [
+	[4, 3],
+	[2, 1],
+	[5, 6],
+];
+/* A thin white rim that follows the logo's own shapes, so the aurora passing behind the figure never drowns it:
+   how far it reaches out from the shapes, how soft its edge is, and how solid it is. */
+const rim = { reach: 2.5, soft: 2, strength: 0.85 };
+
+const count = Math.min(labels.length, places.length);
+const drawn = (group: number) => group < count;
+const round = (value: number) => Math.round(value * 100) / 100;
+
+/* A line from one dot to another that stops short of both. */
+const between = (a: Point, ra: number, b: Point, rb: number) => {
+	const length = Math.hypot(b.x - a.x, b.y - a.y);
+	const dx = (b.x - a.x) / length;
+	const dy = (b.y - a.y) / length;
+	return {
+		x1: round(a.x + dx * (ra + gap)),
+		y1: round(a.y + dy * (ra + gap)),
+		x2: round(b.x - dx * (rb + gap)),
+		y2: round(b.y - dy * (rb + gap)),
+	};
+};
+/* How far from the middle of the logo its outline lies, in one direction. */
+const reach = (dx: number, dy: number) =>
+	outline.reduce((far, a, n) => {
+		const b = outline[(n + 1) % outline.length];
+		const ex = b.x - a.x;
+		const ey = b.y - a.y;
+		const across = dx * ey - dy * ex;
+		if (!across) return far;
+		const out = ((a.x - hub.x) * ey - (a.y - hub.y) * ex) / across;
+		const on = ((a.x - hub.x) * dy - (a.y - hub.y) * dx) / across;
+		return out > 0 && on >= 0 && on <= 1 ? Math.max(far, out) : far;
+	}, 0);
+/* A line from just outside the logo to a dot. */
+const fromHub = (p: Point, r: number) => {
+	const length = Math.hypot(p.x - hub.x, p.y - hub.y);
+	const dx = (p.x - hub.x) / length;
+	const dy = (p.y - hub.y) / length;
+	const edge = reach(dx, dy) + air;
+	return {
+		x1: round(hub.x + dx * edge),
+		y1: round(hub.y + dy * edge),
+		x2: round(p.x - dx * (r + gap)),
+		y2: round(p.y - dy * (r + gap)),
+	};
+};
+/* How far along the colours a spot is: 0 at the lower left, 1 at the upper right. */
+const along = (p: Point) => {
+	const vx = ramp.x2 - ramp.x1;
+	const vy = ramp.y2 - ramp.y1;
+	return ((p.x - ramp.x1) * vx + (p.y - ramp.y1) * vy) / (vx * vx + vy * vy);
+};
+const labelAt = (place: (typeof places)[number], lines: number) => {
+	const tall = (lines - 1) * lineHeight;
+	switch (place.label) {
+		case 'above':
+			return { x: place.x, y: place.y - place.r - 10 - tall, anchor: 'middle' };
+		case 'below':
+			return { x: place.x, y: place.y + place.r + 21, anchor: 'middle' };
+		case 'left':
+			return { x: place.x - place.r - 10, y: place.y + 5.5 - tall / 2, anchor: 'end' };
+		default:
+			return { x: place.x + place.r + 10, y: place.y + 5.5 - tall / 2, anchor: 'start' };
+	}
+};
+
+const ties = [
+	...bits
+		.filter((bit) => bit.of.length === 2 && bit.of.every(drawn))
+		.map((bit) => ({
+			of: bit.of,
+			lines: bit.of.map((group) => between(places[group], places[group].r, bit, bit.r)),
+			dot: bit,
+		})),
+	...pairs
+		.filter((pair) => pair.every(drawn))
+		.map(([a, b]) => ({ of: [a, b], lines: [between(places[a], places[a].r, places[b], places[b].r)], dot: undefined })),
+];
+/* The groups arrive from the lower left to the upper right, the way the colours run. */
+const arrival = places
+	.slice(0, count)
+	.map((place, index) => ({ index, at: along(place) }))
+	.sort((a, b) => a.at - b.at)
+	.map((entry) => entry.index);
+/* They take turns clockwise, starting from the top. */
+const order = places
+	.slice(0, count)
+	.map((place, index) => ({ index, angle: (Math.atan2(place.x - hub.x, hub.y - place.y) + 2 * Math.PI) % (2 * Math.PI) }))
+	.sort((a, b) => a.angle - b.angle)
+	.map((entry) => entry.index);
+
+const groups = places.slice(0, count).map((place, index) => {
+	const lines = labels[index];
+	const own = bits.filter((bit) => bit.of.length === 1 && bit.of[0] === index);
+	return {
+		place,
+		lines,
+		label: labelAt(place, lines.length),
+		link: fromHub(place, place.r),
+		twigs: own.map((bit) => {
+			const parent = bit.after === undefined ? { ...place } : bits[bit.after];
+			return between(parent, parent.r, bit, bit.r);
+		}),
+		dots: own,
+		/* Before it arrives, a group waits a little nearer the logo. */
+		dx: round((hub.x - place.x) * 0.08),
+		dy: round((hub.y - place.y) * 0.08),
+		turn: arrival.indexOf(index),
+		linked: [...new Set(ties.filter((tie) => tie.of.includes(index)).flatMap((tie) => tie.of))].filter((other) => other !== index),
+	};
 });
-const next = (index: number, step: number) => nodes[(index + step) % nodes.length];
 ---
 
-<svg class="fig" viewBox="0 0 420 380" role="img" aria-label={alt}>
-	<g stroke="#17b588" stroke-width="1.5" fill="none">
-		{nodes.map((node, index) => <line x1={node.x} y1={node.y} x2={next(index, 1).x} y2={next(index, 1).y} />)}
+<svg class="fig net" viewBox="0 0 480 470" role="img" aria-label={alt} data-order={order.join(' ')} data-turns={turns ? '' : undefined}>
+	<defs>
+		<linearGradient id="net-ramp" gradientUnits="userSpaceOnUse" {...ramp}>
+			<stop offset="0" stop-color="#06547f"></stop>
+			<stop offset="0.45" stop-color="#17b588"></stop>
+			<stop offset="0.82" stop-color="#1efd6e"></stop>
+		</linearGradient>
+		<filter id="net-rim" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+			<feMorphology in="SourceAlpha" operator="dilate" radius={rim.reach}></feMorphology>
+			<feGaussianBlur stdDeviation={rim.soft} result="shape"></feGaussianBlur>
+			<feFlood flood-color="#fefefe" flood-opacity={rim.strength}></feFlood>
+			<feComposite in2="shape" operator="in" result="rim"></feComposite>
+			<feMerge>
+				<feMergeNode in="rim"></feMergeNode>
+				<feMergeNode in="SourceGraphic"></feMergeNode>
+			</feMerge>
+		</filter>
+	</defs>
+	<g class="net__ties">
+		{
+			ties.map((tie) => (
+				<g class="net__tie" data-of={tie.of.join(' ')}>
+					{tie.lines.map((line) => (
+						<line {...line} />
+					))}
+					{tie.dot && <circle class="net__bit" cx={tie.dot.x} cy={tie.dot.y} r={tie.dot.r} />}
+				</g>
+			))
+		}
 	</g>
-	<g stroke="#06547f" stroke-width="1" fill="none" opacity="0.4">
-		{nodes.map((node, index) => <line x1={node.x} y1={node.y} x2={next(index, 2).x} y2={next(index, 2).y} />)}
-	</g>
-	<g stroke="#013047" stroke-width="1.5" fill="none">
-		{nodes.map((node) => <line x1={cx} y1={cy} x2={node.x} y2={node.y} />)}
-	</g>
-	<rect x={cx - 84} y={cy - 58} width="168" height="116" fill="#fefefe" />
-	<image href="/brand/arctic-ai-logo.svg" x={cx - 66} y={cy - 40} width="132" height="80" />
-	<g fill="#fefefe" stroke="#013047" stroke-width="3">
-		{nodes.map((node) => <rect x={node.x - 15} y={node.y - 15} width="30" height="30" />)}
-	</g>
+	{
+		groups.map((group) => (
+			<g
+				class="net__group"
+				style={`--i:${group.turn};--dx:${group.dx};--dy:${group.dy}`}
+				data-at={`${group.place.x} ${group.place.y}`}
+				data-linked={group.linked.join(' ')}
+			>
+				<line class="net__link" {...group.link} />
+				{group.twigs.map((line) => (
+					<line class="net__twig" {...line} />
+				))}
+				{group.dots.map((dot) => (
+					<circle class:list={['net__bit', dot.open && 'net__bit--open']} cx={dot.x} cy={dot.y} r={dot.r} />
+				))}
+				<circle class="net__dot" cx={group.place.x} cy={group.place.y} r={group.place.r} />
+				<text class="net__label" x={group.label.x} y={round(group.label.y)} text-anchor={group.label.anchor}>
+					{group.lines.map((line, n) => (
+						<tspan x={group.label.x} dy={n ? `${lineHeight / 16}em` : 0}>
+							{line}
+						</tspan>
+					))}
+				</text>
+			</g>
+		))
+	}
+	<image
+		href="/brand/arctic-ai-logo.svg"
+		x={round(hub.x - logo.width / 2)}
+		y={round(hub.y - logo.height / 2)}
+		width={logo.width}
+		height={round(logo.height)}
+		filter="url(#net-rim)"
+	></image>
 </svg>
+
+<script>
+	const quiet = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	document.querySelectorAll<SVGSVGElement>('svg.net').forEach((figure) => {
+		const groups = [...figure.querySelectorAll<SVGGElement>('.net__group')];
+		const ties = [...figure.querySelectorAll<SVGGElement>('.net__tie')];
+		const numbers = (text: string | undefined) => (text ?? '').split(' ').filter(Boolean).map(Number);
+		const spots = groups.map((group) => numbers(group.dataset.at));
+		const linked = groups.map((group) => numbers(group.dataset.linked));
+		const tied = ties.map((tie) => numbers(tie.dataset.of));
+		const order = numbers(figure.dataset.order);
+		const takesTurns = 'turns' in figure.dataset;
+
+		/* Bring one group forward, or none with -1. */
+		let front = -1;
+		const show = (index: number) => {
+			if (index === front) return;
+			front = index;
+			groups.forEach((group, n) => {
+				group.classList.toggle('is-on', n === index);
+				group.classList.toggle('is-near', index >= 0 && linked[index].includes(n));
+			});
+			ties.forEach((tie, n) => tie.classList.toggle('is-on', tied[n].includes(index)));
+		};
+
+		/* The group whose dot is nearest to the pointer, measured in the figure's own units. */
+		const nearest = (event: PointerEvent) => {
+			const matrix = figure.getScreenCTM();
+			if (!matrix) return -1;
+			const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+			let best = -1;
+			let least = Infinity;
+			spots.forEach(([x, y], n) => {
+				const distance = Math.hypot(at.x - x, at.y - y);
+				if (distance < least) {
+					least = distance;
+					best = n;
+				}
+			});
+			return best;
+		};
+
+		/* Taking turns: only while the figure is on screen, nobody is pointing at it, and motion is welcome. */
+		let timer = 0;
+		let seen = false;
+		let pointing = false;
+		const rest = () => window.clearTimeout(timer);
+		const turn = (wait: number) => {
+			rest();
+			if (!takesTurns || !seen || pointing || quiet.matches || document.hidden || !order.length) return;
+			timer = window.setTimeout(() => {
+				show(order[(order.indexOf(front) + 1) % order.length]);
+				turn(2800);
+			}, wait);
+		};
+
+		figure.addEventListener('pointermove', (event) => {
+			if (event.pointerType === 'touch') return;
+			pointing = true;
+			rest();
+			show(nearest(event));
+		});
+		figure.addEventListener('pointerleave', (event) => {
+			if (event.pointerType === 'touch') return;
+			pointing = false;
+			show(-1);
+			turn(1400);
+		});
+		/* A finger has no hover: a touch brings the nearest group forward, and the turns go on from there. */
+		figure.addEventListener('pointerdown', (event) => {
+			if (event.pointerType !== 'touch') return;
+			show(nearest(event));
+			turn(4200);
+		});
+
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(
+				([entry]) => {
+					const first = !seen && front === -1;
+					seen = entry.isIntersecting;
+					/* The first turn waits until the figure has arrived. */
+					if (seen) turn(first ? 2600 : 1400);
+					else rest();
+				},
+				{ threshold: 0.4 },
+			).observe(figure);
+		}
+		document.addEventListener('visibilitychange', () => turn(1400));
+		quiet.addEventListener('change', () => {
+			if (quiet.matches) show(-1);
+			turn(1400);
+		});
+	});
+</script>

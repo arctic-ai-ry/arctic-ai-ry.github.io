@@ -1,0 +1,31 @@
+---
+/**
+ * A small framed label under an event's programme: a few words, then Kohtaa's horizontal logo,
+ * drawn the way kohtaa.com draws it: a dark rounded square with a white K in Inter Black, then
+ * "Kohtaa" in Source Serif 4 Semibold. The words before the logo are in the same serif.
+ * The whole label links to kohtaa.com. The fonts are loaded only on pages that show the label.
+ */
+import '@fontsource/source-serif-4/500.css';
+import '@fontsource/source-serif-4/600.css';
+import '@fontsource/inter/900.css';
+import { siteText } from '../../i18n/site/common';
+import { partnerLogos } from '../../i18n/site/links';
+
+interface Props {
+	/** The words before the logo, such as "Networking by". */
+	label: string;
+}
+
+const { label } = Astro.props;
+const t = siteText(Astro.currentLocale);
+const kohtaa = partnerLogos.kohtaa;
+---
+
+<a class="nlabel" href={kohtaa.url} target="_blank" rel="noopener">
+	<span class="nlabel__by">{label}</span>
+	<span class="nlabel__logo">
+		<span class="nlabel__mark" aria-hidden="true">K</span>
+		<span class="nlabel__name">Kohtaa</span>
+	</span>
+	<span class="sr-only"> {t.newTab}</span>
+</a>

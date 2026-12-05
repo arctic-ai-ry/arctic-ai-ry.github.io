@@ -4,10 +4,11 @@ import Title from './Title.astro';
 import { siteText } from '../../i18n/site/common';
 import Site from '../../layouts/Site.astro';
 import { postSlug, postsByLocale } from '../../lib/blog';
-import { postUrl, routeUrl } from '../../lib/site';
+import { pageLocale, postUrl, routeUrl } from '../../lib/site';
 
-const t = siteText(Astro.currentLocale).siteMap;
-const posts = await postsByLocale('en');
+const locale = pageLocale(Astro);
+const t = siteText(locale).siteMap;
+const posts = await postsByLocale(locale);
 ---
 
 <Site title={t.browserTitle} description={t.description} route="siteMap">
@@ -21,14 +22,14 @@ const posts = await postsByLocale('en');
 			{
 				t.pages.map((page) => (
 					<li>
-						<a class="go" href={routeUrl(page.to)}>
+						<a class="go" href={routeUrl(page.to, locale)}>
 							{page.label}
 						</a>
 						{(page.sub || (page.to === 'blog' && posts.length > 0)) && (
 							<ul>
 								{page.sub?.map((sub) => (
 									<li>
-										<a class="footer-link" href={routeUrl(sub.to)}>
+										<a class="footer-link" href={routeUrl(sub.to, locale)}>
 											{sub.label}
 										</a>
 									</li>
@@ -36,7 +37,7 @@ const posts = await postsByLocale('en');
 								{page.to === 'blog' &&
 									posts.map((post) => (
 										<li>
-											<a class="footer-link" href={postUrl(postSlug(post))}>
+											<a class="footer-link" href={postUrl(postSlug(post), locale)}>
 												{post.data.title}
 											</a>
 										</li>

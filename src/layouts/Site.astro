@@ -1,18 +1,18 @@
 ---
 /**
- * The layout of the new pages: header with sub-menus, the aurora fixed behind the window,
- * and the four-column footer. The Finnish pages still use Layout.astro until they are rebuilt.
+ * The layout of the pages in both languages: header with sub-menus, the aurora fixed behind the window,
+ * and the four-column footer. The language comes from the page's address.
  */
-import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
 import { Icon } from 'astro-icon/components';
 import AuroraBackground from '../components/AuroraBackground.astro';
 import Button from '../components/Button.astro';
 import CookieBanner from '../components/site/CookieBanner.astro';
 import { iconNames } from '../components/site/icons';
 import { cookieBannerOn, siteText } from '../i18n/site/common';
-import { parentOf, routes, type RouteKey } from '../i18n/site/routes';
+import { parentOf, type RouteKey } from '../i18n/site/routes';
 import { facebookUrl, githubUrl, linkedinUrl } from '../i18n/ui';
-import { finnishUrl, linkTarget, routeUrl } from '../lib/site';
+import { linkTarget, pageLocale, routePath, routeUrl } from '../lib/site';
 import '../styles/site.css';
 
 interface Props {
@@ -26,15 +26,18 @@ interface Props {
 }
 
 const { title, description, route, rest, noindex = false } = Astro.props;
-const t = siteText(Astro.currentLocale);
+const locale = pageLocale(Astro);
+const other = locale === 'fi' ? 'en' : 'fi';
+const t = siteText(locale);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const current = route ? (parentOf[route] ?? route) : undefined;
 /* The menu item the visitor is under, when it has sub-pages. */
 const section = t.menu.find((item) => item.to === current && item.sub);
-const finnishPath = route ? (routes[route] as { fi?: string }).fi : undefined;
-const fiHref = route ? finnishUrl(route, rest) : finnishUrl('home');
-const home = routeUrl('home');
-const joinUrl = routeUrl('membership');
+/* The same page in the other language. A page with no address of its own (page not found) leads to the front page. */
+const otherPath = (route && routePath(route, other, rest)) || undefined;
+const home = routeUrl('home', locale);
+const joinUrl = routeUrl('membership', locale);
+const languageHref = { [locale]: route ? Astro.url.pathname : home, [other]: getRelativeLocaleUrl(other, otherPath) };
 ---
 
 <!doctype html>
@@ -52,17 +55,14 @@ const joinUrl = routeUrl('membership');
 		<link rel="canonical" href={canonical} />
 		{noindex && <meta name="robots" content="noindex" />}
 		{
-			finnishPath !== undefined && (
+			route && (
 				<>
-					<link rel="alternate" hreflang="en" href={canonical} />
-					<link
-						rel="alternate"
-						hreflang="fi"
-						href={getAbsoluteLocaleUrl('fi', [finnishPath, rest].filter(Boolean).join('/') || undefined)}
-					/>
+					<link rel="alternate" hreflang="en" href={locale === 'en' ? canonical : getAbsoluteLocaleUrl('en', otherPath)} />
+					<link rel="alternate" hreflang="fi" href={locale === 'fi' ? canonical : getAbsoluteLocaleUrl('fi', otherPath)} />
 				</>
 			)
 		}
+		<slot name="head" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<meta property="og:type" content="website" />
@@ -110,7 +110,7 @@ const joinUrl = routeUrl('membership');
 									<li>
 										<a
 											class="menu-link"
-											href={routeUrl(item.to)}
+											href={routeUrl(item.to, locale)}
 											aria-current={current === item.to ? (route === item.to ? 'page' : 'true') : undefined}
 											data-section={section?.to === item.to ? '' : undefined}
 										>
@@ -125,10 +125,13 @@ const joinUrl = routeUrl('membership');
 						<Button href={joinUrl} class="max-sm:hidden">{t.join.label}</Button>
 						<nav aria-label={t.languageLabel}>
 							<ul class="flex gap-3 font-medium">
-								<li><a class="menu-link" href={fiHref} hreflang="fi" lang="fi">FI</a></li>
-								<li>
-									<a class="menu-link" href={route ? Astro.url.pathname : home} hreflang="en" lang="en" aria-current="true">EN</a>
-								</li>
+								{
+									(['fi', 'en'] as const).map((code) => (
+										<li>
+											<a class="menu-link" href={languageHref[code]} hreflang={code} lang={code} aria-current={code === locale ? 'true' : undefined}>{code.toUpperCase()}</a>
+										</li>
+									))
+								}
 							</ul>
 						</nav>
 						<details class="site-menu lg:hidden">
@@ -142,13 +145,13 @@ const joinUrl = routeUrl('membership');
 										t.menu.map((item) => (
 											<>
 												<li>
-													<a href={routeUrl(item.to)} aria-current={route === item.to ? 'page' : undefined}>
+													<a href={routeUrl(item.to, locale)} aria-current={route === item.to ? 'page' : undefined}>
 														{item.label}
 													</a>
 												</li>
 												{item.sub?.map((sub) => (
 													<li>
-														<a class="is-sub" href={routeUrl(sub.to)} aria-current={route === sub.to ? 'page' : undefined}>
+														<a class="is-sub" href={routeUrl(sub.to, locale)} aria-current={route === sub.to ? 'page' : undefined}>
 															{sub.label}
 														</a>
 													</li>
@@ -165,23 +168,24 @@ const joinUrl = routeUrl('membership');
 					</div>
 				</div>
 				<div class="h-px bg-navy/12" aria-hidden="true"></div>
+				{
+					section?.sub && (
+						/* The section row: the pages of the section the visitor is in, the section's own page first.
+						   It is part of the header, so it stays in view under the main menu while the page scrolls. */
+						<nav class="subnav" aria-label={section.label}>
+							<ul>
+								{[{ label: section.label, to: section.to }, ...section.sub].map((item) => (
+									<li>
+										<a class="menu-link" href={routeUrl(item.to, locale)} aria-current={route === item.to ? 'page' : undefined}>
+											{item.label}
+										</a>
+									</li>
+								))}
+							</ul>
+						</nav>
+					)
+				}
 			</header>
-			{
-				section?.sub && (
-					/* The section row: the pages of the section the visitor is in, the section's own page first. */
-					<nav class="subnav" aria-label={section.label}>
-						<ul>
-							{[{ label: section.label, to: section.to }, ...section.sub].map((item) => (
-								<li>
-									<a class="menu-link" href={routeUrl(item.to)} aria-current={route === item.to ? 'page' : undefined}>
-										{item.label}
-									</a>
-								</li>
-							))}
-						</ul>
-					</nav>
-				)
-			}
 			<script is:inline>
 						/* The section row starts directly under its item in the main menu, so the same word sits
 						   under the one that was clicked. Where the main menu is folded away (small screens),
@@ -222,7 +226,8 @@ const joinUrl = routeUrl('membership');
 						</a>
 						<p class="mt-4! font-semibold text-navy">{t.name}</p>
 						<p>{t.footer.businessId}</p>
-						<p>{t.footer.tagline}</p>
+						{/* The tagline is in English in both languages. */}
+						<p lang={locale === 'en' ? undefined : 'en'}>{t.footer.tagline}</p>
 					</div>
 					<div>
 						<h2>{t.footer.contact}</h2>
@@ -250,7 +255,7 @@ const joinUrl = routeUrl('membership');
 							{
 								t.footer.pageLinks.map((link) => (
 									<li>
-										<a class="footer-link" href={linkTarget(link).href}>{link.label}</a>
+										<a class="footer-link" href={linkTarget(link, locale).href}>{link.label}</a>
 									</li>
 								))
 							}
@@ -292,6 +297,17 @@ const joinUrl = routeUrl('membership');
 			};
 			arriveOnce('[data-inview]', '0px');
 			arriveOnce('[data-inview-rows]', '0px 0px -15% 0px');
+
+			/* The green band takes its turn after the page title: it is watched only once the title has
+			   finished arriving and a short pause has passed. Without motion there is nothing to wait for. */
+			const titleMotion = document.querySelector('.title-fit')?.getAnimations({ subtree: true }) ?? [];
+			Promise.race([
+				Promise.all(titleMotion.map((motion) => motion.finished)),
+				/* Never hold the band back for long, even if the title's motion is paused. */
+				new Promise((resolve) => setTimeout(resolve, 3000)),
+			])
+				.catch(() => undefined)
+				.then(() => setTimeout(() => arriveOnce('[data-inview-late]', '0px 0px -15% 0px'), titleMotion.length ? 500 : 0));
 
 			/* The green band's slanted end follows the band's own height. */
 			if ('ResizeObserver' in window) {

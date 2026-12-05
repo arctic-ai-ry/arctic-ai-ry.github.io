@@ -1,11 +1,15 @@
-import { forms, whatsapp } from './links';
+import { forms, whatsapp, whatsappFi } from './links';
 import type { DateBlock, Link, Page } from './types';
 
 const night1Date: DateBlock = { day: '27', month: 'Jan 2027', iso: '2027-01-27' };
 const ticket: Link = { label: 'Get your ticket', href: forms.en.night1Tickets };
 const interested: Link = { label: 'Tell us you are interested', href: forms.en.week2028 };
+/* The date box shows the day and a short month, as on the English pages: 27 / tammi 2027. */
+const night1DateFi: DateBlock = { day: '27', month: 'tammi 2027', iso: '2027-01-27' };
+const ticketFi: Link = { label: 'Hanki lippusi', href: forms.fi.night1Tickets };
+const interestedFi: Link = { label: 'Kerro kiinnostuksestasi', href: forms.fi.week2028 };
 
-export const events: { en: Page } = {
+export const events: { en: Page; fi: Page } = {
 	en: {
 		route: 'events',
 		title: 'Events – Arctic AI Association',
@@ -26,6 +30,7 @@ export const events: { en: Page } = {
 				cards: [
 					{
 						title: 'Arctic AI Night #1 – First Light',
+						status: 'starting',
 						date: night1Date,
 						text: [
 							'Wed 27 January 2027, 17:30–21:00, The56Lounge. Talks and networking.',
@@ -88,9 +93,92 @@ export const events: { en: Page } = {
 			},
 		],
 	},
+	fi: {
+		route: 'events',
+		title: 'Tapahtumat – Arctic AI Association',
+		description:
+			'Arctic AI Night, kuukausittainen AI-Lounge ja AI-lounaat. Tulossa: AI-Lounge 20. tammikuuta ja Arctic AI Night #1 27. tammikuuta 2027.',
+		sections: [
+			{
+				kind: 'hero',
+				title: ['Tapahtumat'],
+				body: [
+					{
+						lead: 'Järjestämme säännöllisiä tapaamisia ja puheenvuoroiltoja sekä suunnittelemme suurempia tapahtumia. Suurin osa niistä on avoimia kaikille.',
+					},
+				],
+			},
+			{
+				kind: 'cards',
+				cards: [
+					{
+						title: 'Arctic AI Night #1 – First Light',
+						status: 'starting',
+						date: night1DateFi,
+						text: [
+							'Ke 27. tammikuuta 2027, klo 17.30–21.00, The56Lounge. Puheenvuoroja ja verkostoitumista.',
+							'Arctic AI Night on avointen tapahtumiemme sarja. Jokainen tapahtuma saa oman numeron ja teeman.',
+						],
+						link: { label: 'Ohjelma ja liput', to: 'night1' },
+					},
+					{
+						title: 'Arctic AI Week 2028',
+						status: 'blueprint',
+						text: [
+							'Viikon mittainen tapahtumakokonaisuus Oulussa ja eri puolilla Pohjoismaita keväällä 2028. Etsimme ihmisiä ja organisaatioita rakentamaan sitä kanssamme.',
+						],
+						link: { label: 'Arctic AI Week 2028', to: 'week2028' },
+					},
+				],
+			},
+			{
+				kind: 'split',
+				heading: 'Säännölliset tapaamiset',
+				blocks: [
+					{
+						heading: 'AI-Lounge',
+						id: 'ai-lounge',
+						body: [
+							"Avoin ilta joka kuukauden toiseksi viimeisenä keskiviikkona klo 19.00 Hemingway's Oulussa. Ensimmäinen järjestetään ke 20. tammikuuta 2027. Juhlapyhien aikaan päivä voi muuttua.",
+							'Avoin kaikille ja maksuton. Paikalla on aina joku Arctic AI:lta juttelemassa.',
+						],
+					},
+					{
+						heading: 'AI-lounas',
+						id: 'ai-lounas',
+						body: [
+							'Tapaamme lounaan merkeissä ja keskustelemme tekoälystä. Avoin kaikille. Jokainen maksaa oman lounaansa.',
+							'Ajankohdat sovitaan WhatsApp-yhteisössämme.',
+							{ links: [whatsappFi] },
+						],
+					},
+				],
+			},
+			{
+				kind: 'block',
+				id: 'liput',
+				heading: 'Liput ja jäsenhinnat',
+				body: [
+					'Jäsenet saavat jäsenhinnan maksullisiin tapahtumiin. Liput myydään Holvin kautta, ja linkki löytyy kunkin tapahtuman omalta sivulta.',
+					'Jos organisaatiosi on jäsen tai Node-, Hub- tai Core-kumppani, organisaatiosi yhteyshenkilöllä on koodi, jolla saat jäsenhinnat.',
+					{
+						links: [
+							{ label: 'Jäsenyys', to: 'membership' },
+							{ label: 'Kumppanit', to: 'partners' },
+						],
+					},
+				],
+			},
+			{
+				kind: 'block',
+				heading: 'Myöhemmin vuonna 2027',
+				body: ['Suunnittelemme tapahtumaa keväälle tai syksylle 2027. Se lisätään tälle sivulle, kun ajankohta on lyöty lukkoon.'],
+			},
+		],
+	},
 };
 
-export const night1: { en: Page } = {
+export const night1: { en: Page; fi: Page } = {
 	en: {
 		route: 'night1',
 		title: 'Arctic AI Night #1 – First Light, 27 January 2027',
@@ -127,20 +215,12 @@ export const night1: { en: Page } = {
 					{ time: '21:00', text: 'The evening ends' },
 				],
 				button: ticket,
+				networking: 'Networking by',
 			},
 			{
 				kind: 'block',
 				heading: 'Venue',
 				body: ['The evening is held at The56Lounge, our community partner.', 'Isokatu 56, Oulu', { logos: ['the56'] }],
-			},
-			{
-				kind: 'block',
-				heading: 'Networking by Kohtaa',
-				body: [
-					'The first and the last half hour of the evening are for networking, face to face. Kohtaa is an app that helps you find the people you want to meet there.',
-					'Kohtaa.com is our community partner.',
-					{ logos: ['kohtaa'] },
-				],
 			},
 			{
 				kind: 'block',
@@ -157,14 +237,73 @@ export const night1: { en: Page } = {
 			},
 		],
 	},
+	fi: {
+		route: 'night1',
+		title: 'Arctic AI Night #1 – First Light, 27. tammikuuta 2027',
+		description:
+			'Puheenvuorojen ja verkostoitumisen ilta The56Loungessa ke 27. tammikuuta 2027 klo 17.30–21.00. Jäsenille maksuton, muille 10 €.',
+		sections: [
+			{
+				kind: 'hero',
+				title: ['Arctic AI', 'Night #1'],
+				sub: 'First Light',
+				label: 'Arctic AI Night #1 – First Light',
+				titleLang: 'en',
+				body: [{ lead: 'Ensimmäinen avoin tapahtumamme: ilta täynnä puheenvuoroja ja verkostoitumista.' }],
+				date: night1DateFi,
+				facts: ['Ke 27. tammikuuta 2027, klo 17.30–21.00', 'The56Lounge', 'Jäsenille maksuton, muille 10 €'],
+				after: ['Jokainen tarvitsee lipun, myös jäsenet. Liput hankitaan Holvin kautta.'],
+				actions: [ticketFi],
+				links: [
+					{ label: 'Jäsenhinnat organisaation henkilöstölle', to: 'events', hash: 'liput' },
+					{ label: 'Liity jäseneksi', to: 'membership' },
+				],
+			},
+			{
+				kind: 'schedule',
+				heading: 'Ohjelma',
+				rows: [
+					{ time: '17.30', text: 'Ovet aukeavat, verkostoitumista' },
+					{ time: '18.00', who: 'Karoliina Kemppainen', text: ', Traficom. Otsikko ja kuvaus julkaistaan pian.' },
+					{ time: '18.30', who: 'Sirkku Tahvanainen', text: '. Otsikko ja kuvaus julkaistaan pian.' },
+					{ time: '18.50', text: 'Lyhyt tauko' },
+					{ time: '19.00', who: 'Janne Ikola', text: ', Verstos. Otsikko ja kuvaus julkaistaan pian.' },
+					{ time: '19.45', text: 'Lyhyt tauko' },
+					{ time: '20.00', who: 'Vahvistetaan myöhemmin', text: '' },
+					{ time: '20.30', text: 'Verkostoitumista' },
+					{ time: '21.00', text: 'Ilta päättyy' },
+				],
+				button: ticketFi,
+				networking: 'Verkostoitumisen mahdollistaa',
+			},
+			{
+				kind: 'block',
+				heading: 'Tapahtumapaikka',
+				body: ['Ilta järjestetään yhteisökumppanimme The56Loungen tiloissa.', 'Isokatu 56, Oulu', { logos: ['the56'] }],
+			},
+			{
+				kind: 'block',
+				heading: 'Mitä seuraavaksi',
+				body: [
+					"AI-Lounge kokoontuu joka kuukausi Hemingway's Oulussa. Seuraava Arctic AI Night julkaistaan Tapahtumat-sivulla.",
+					{
+						links: [
+							{ label: 'AI-Lounge', to: 'events', hash: 'ai-lounge' },
+							{ label: 'Kaikki tapahtumat', to: 'events' },
+						],
+					},
+				],
+			},
+		],
+	},
 };
 
-export const week2028: { en: Page } = {
+export const week2028: { en: Page; fi: Page } = {
 	en: {
 		route: 'week2028',
 		title: 'Arctic AI Week 2028 – Arctic AI Association',
 		description:
-			'We are dreaming of organising the largest AI event in the Nordic countries: a week of events in Oulu and around the Nordics in spring 2028. Tell us if you want to build it.',
+			'Our dream is to organise the largest AI event in the Nordic countries: a week of events in Oulu and around the Nordics in spring 2028. Tell us if you want to build it.',
 		sections: [
 			{
 				kind: 'hero',
@@ -172,7 +311,7 @@ export const week2028: { en: Page } = {
 				status: 'blueprint',
 				body: [
 					{
-						lead: 'We are dreaming of organising the largest AI event in the Nordics: a week of events in Oulu and partner cities around the Nordics in spring 2028.',
+						lead: 'Our dream is to organise the largest AI event in the Nordics: a week of events in Oulu and partner cities around the Nordics in spring 2028.',
 					},
 					'We are looking for the people and organisations who would wish to build it with us!',
 				],
@@ -184,7 +323,7 @@ export const week2028: { en: Page } = {
 				heading: 'What the week looks like',
 				alt: 'The week as a timeline. Partner events on the first days, the large event with the hackathon at the end.',
 				/* The three words inside the figure. */
-				labels: ['Partner events', 'The large event', 'Hackathon'],
+				labels: ['Partner events', 'Arctic AI Oulu Main Expo', 'Hackathon'],
 				body: [
 					'Partner events run through the week. The week ends in a large event over several days at a large venue in Oulu, with a hackathon.',
 					'It is for companies, professionals and the general public; everyone interested to learn about AI or building with it.',
@@ -197,7 +336,7 @@ export const week2028: { en: Page } = {
 					{
 						list: [
 							'A big hackathon with a partner challenges and a public challenge: how do we bring AI closer to young people and older people?',
-							'A programme for people who are not technical, with every session marked by Aurora-score expressing the technical level (Glow -> Arc -> Corona -> Solar Storm)',
+							'Program also for non-technical people, with every session marked by Aurora-score expressing the technical level (Glow -> Arc -> Corona -> Solar Storm)',
 							'A company expo with an AI talent and recruiting theme',
 							'Walk-in teaching sessions, panels and talks',
 							'Workshops for children',
@@ -225,28 +364,122 @@ export const week2028: { en: Page } = {
 							'Funding',
 							'Work, services or a discount in kind',
 							'An offer for the visitors',
-							'A hackathon challenge with prize money',
+							'A hackathon challenge with prize offering',
 						],
 					},
-					'An organisation that takes part may call itself an organiser, supporter or partner of the week in its own channels.',
 					'Our annual Core partners have the priority right to the event partner packages.',
 					{ links: [{ label: 'Annual partner levels', to: 'partners', hash: 'levels' }] },
-				],
-			},
-			{
-				kind: 'block',
-				heading: 'Networking by Kohtaa',
-				body: [
-					'Networking at the week happens face to face. Kohtaa is an app that helps you find the people you want to meet there.',
-					'Kohtaa.com is our community partner.',
-					{ logos: ['kohtaa'] },
+					'Making the week happen takes a big crew of volunteers. Roles related to Arctic AI Week 2028 are already opening now.',
+					{ links: [{ label: 'Volunteer with us', to: 'volunteer' }] },
 				],
 			},
 			{
 				kind: 'navy',
 				heading: 'Tell us you are interested',
-				body: [{ lead: 'Fill in the form and we will be in touch as the plans move on.' }],
+				body: [
+					{
+						mail: [
+							'Fill in our interest form as it opens shortly or contact',
+							'puheenjohtaja@arcai.fi',
+							', and we will get back to you!',
+						],
+						big: true,
+					},
+				],
 				actions: [interested],
+			},
+		],
+	},
+	fi: {
+		route: 'week2028',
+		title: 'Arctic AI Week 2028 – Arctic AI Association',
+		description:
+			'Unelmamme on järjestää Pohjoismaiden suurin tekoälytapahtuma: viikon mittainen tapahtumakokonaisuus Oulussa ja eri puolilla Pohjoismaita keväällä 2028. Kerro meille, jos haluat olla mukana rakentamassa sitä.',
+		sections: [
+			{
+				kind: 'hero',
+				title: ['Arctic AI', 'Week 2028'],
+				titleLang: 'en',
+				status: 'blueprint',
+				body: [
+					{
+						lead: 'Unelmamme on järjestää Pohjoismaiden suurin tekoälytapahtuma: viikon mittainen tapahtumakokonaisuus Oulussa ja kumppanikaupungeissa eri puolilla Pohjoismaita keväällä 2028.',
+					},
+					'Etsimme ihmisiä ja organisaatioita, jotka haluaisivat rakentaa sitä kanssamme!',
+				],
+				actions: [interestedFi],
+			},
+			{
+				kind: 'figure',
+				figure: 'week',
+				heading: 'Miltä viikko näyttää',
+				alt: 'Viikko aikajanana. Kumppanitapahtumat ensimmäisinä päivinä, suurtapahtuma ja hackathon viikon lopussa.',
+				/* The three words inside the figure. */
+				labels: ['Kumppanitapahtumat', 'Arctic AI Oulu Main Expo', 'Hackathon'],
+				body: [
+					'Kumppanitapahtumat pyörivät läpi viikon. Viikko huipentuu useamman päivän mittaiseen suurtapahtumaan suuressa tapahtumapaikassa Oulussa, johon sisältyy myös hackathon.',
+					'Tapahtuma on tarkoitettu yrityksille, ammattilaisille ja suurelle yleisölle – kaikille, jotka ovat kiinnostuneita oppimaan tekoälystä tai rakentamaan sen avulla.',
+				],
+			},
+			{
+				kind: 'block',
+				heading: 'Ideoita pöydällä',
+				body: [
+					{
+						list: [
+							'Suuri hackathon, jossa on kumppanihaasteita sekä julkinen haaste: miten tuomme tekoälyn lähemmäs nuoria ja ikäihmisiä?',
+							'Ohjelmaa myös ei-teknisille osallistujille – jokainen puheenvuoro ja sessio on merkitty teknistä tasoa kuvaavalla Aurora-scorella (Glow -> Arc -> Corona -> Solar Storm)',
+							'Yritysmessut tekoälyosaajien ja rekrytoinnin teemalla',
+							'Matalan kynnyksen walk-in-opetustuokioita, paneeleja ja puheenvuoroja',
+							'Työpajoja lapsille',
+							'Kevyempää iltaohjelmaa',
+						],
+					},
+				],
+			},
+			{
+				kind: 'block',
+				heading: 'Missä mennään suunnittelussa',
+				body: [
+					/* "Luonnos" is the status label of this page (Blueprint). */
+					'Meillä on vasta luonnos. Lopullinen päätös tehdään, kun mukana on riittävästi järjestäjiä, rahoittajia ja sponsoreita. Tähtäämme kevääseen 2028; tarkkoja päivämääriä ja tapahtumapaikkaa ei ole vielä lyöty lukkoon.',
+				],
+			},
+			{
+				kind: 'block',
+				heading: 'Tapoja osallistua',
+				body: [
+					'Organisaatio voi tuoda mukaan:',
+					{
+						list: [
+							'Oman tapahtuman tai ohjelmanumeron viikolle',
+							'Messuosaston suurtapahtumaan',
+							'Rahoitusta',
+							'Työpanosta, palveluita tai alennuksia ei-rahallisena tukena',
+							'Tarjouksen kävijöille',
+							'Hackathon-haasteen palkintoineen',
+						],
+					},
+					'Vuotuisilla Core-kumppaneillamme on etuoikeus tapahtuman kumppanipaketteihin.',
+					{ links: [{ label: 'Vuotuiset kumppanitasot', to: 'partners', hash: 'tasot' }] },
+					'Viikon toteuttaminen vaatii suuren joukon vapaaehtoisia. Arctic AI Week 2028:aan liittyviä rooleja avataan jo nyt.',
+					{ links: [{ label: 'Tule vapaaehtoiseksi', to: 'volunteer' }] },
+				],
+			},
+			{
+				kind: 'navy',
+				heading: 'Kerro kiinnostuksestasi',
+				body: [
+					{
+						mail: [
+							'Täytä kiinnostuslomakkeemme sen avautuessa pian tai ota yhteyttä osoitteeseen',
+							'puheenjohtaja@arcai.fi',
+							', niin palaamme asiaan!',
+						],
+						big: true,
+					},
+				],
+				actions: [interestedFi],
 			},
 		],
 	},

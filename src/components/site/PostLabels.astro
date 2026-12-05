@@ -1,14 +1,14 @@
 ---
 /** The labels of a blog post: who wrote it, and GenAI when the text is mostly AI-generated. */
 import type { CollectionEntry } from 'astro:content';
-import { blog } from '../../i18n/site/blog';
+import { blogText } from '../../i18n/site/blog';
 
 interface Props {
 	post: CollectionEntry<'blogi'>;
 }
 
 const { post } = Astro.props;
-const t = blog.en;
+const t = blogText(Astro.currentLocale);
 const by = post.data.kind === 'partner' ? post.data.partner : post.data.kind === 'visitor' ? post.data.writer : '';
 ---
 

@@ -1,5 +1,5 @@
 import { ui } from '../ui';
-import { discord, facebook, github, linkedin, whatsapp } from './links';
+import { discord, discordFi, facebook, github, linkedin, whatsapp, whatsappFi } from './links';
 import type { RouteKey } from './routes';
 import type { Link, Status } from './types';
 
@@ -9,7 +9,7 @@ export interface MenuItem {
 	sub?: { label: string; to: RouteKey }[];
 }
 
-/** Text that is on every page: menu, footer, cookie banner, page not found, status labels. */
+/** Text that is on every page, in both languages: menu, footer, cookie banner, page not found, status labels. */
 export const site = {
 	en: {
 		locale: 'en' as const,
@@ -106,15 +106,117 @@ export const site = {
 			planned: 'Planned',
 			blueprint: 'Blueprint',
 		} as Record<Status, string>,
+		/* The button beside a large email address. */
+		copyMail: { label: 'Copy address', done: 'Copied' },
+	},
+	fi: {
+		locale: 'fi' as const,
+		htmlLang: 'fi',
+		ogLocale: 'fi_FI',
+		name: 'Arctic AI Association ry',
+		skip: ui.fi.skip,
+		navLabel: ui.fi.navLabel,
+		menuLabel: ui.fi.menuLabel,
+		languageLabel: ui.fi.languageLabel,
+		homeLabel: ui.fi.homeLabel,
+		newTab: ui.fi.opensInNewTab,
+		menu: [
+			{ label: 'Mitä teemme', to: 'whatWeDo', sub: [{ label: 'Arktista Älyä', to: 'intelligence' }] },
+			{
+				label: 'Tapahtumat',
+				to: 'events',
+				sub: [
+					{ label: 'Arctic AI Night #1 – First Light', to: 'night1' },
+					{ label: 'Arctic AI Week 2028', to: 'week2028' },
+				],
+			},
+			{ label: 'Allianssi', to: 'alliance' },
+			{ label: 'Kumppanit', to: 'partners' },
+			{ label: 'Vapaaehtoiseksi', to: 'volunteer' },
+			{ label: 'Tietoa meistä', to: 'about' },
+			{ label: 'Blogi', to: 'blog' },
+		] as MenuItem[],
+		join: { label: 'Liity jäseneksi', to: 'membership' } as Link,
+		footer: {
+			businessId: 'Y-tunnus 3663885-8',
+			/* The tagline stays in English on the Finnish pages. */
+			tagline: 'Arctic intelligence – Connecting people and ideas.',
+			contact: 'Yhteystiedot',
+			email: 'info@arcai.fi',
+			channels: 'Kanavat',
+			channelLinks: [discordFi, whatsappFi, linkedin, facebook, github],
+			links: 'Linkit',
+			pageLinks: [
+				{ label: 'Yhteystiedot ja media', to: 'contact' },
+				{ label: 'Säännöt', to: 'rules' },
+				{ label: 'Tietosuoja', to: 'privacy' },
+				{ label: 'Sivukartta', to: 'siteMap' },
+			] as Link[],
+			cookieSettings: 'Evästeasetukset',
+		},
+		cookies: {
+			heading: 'Evästeet',
+			text: 'Haluaisimme käyttää Google Analyticsia nähdäksemme, miten tätä sivustoa käytetään. Se asettaa evästeitä vain, jos annat suostumuksesi, eikä mitään mitata ennen sitä.',
+			accept: 'Hyväksy',
+			decline: 'Hylkää',
+			privacy: { label: 'Tietosuoja', to: 'privacy' } as Link,
+		},
+		notFound: {
+			browserTitle: 'Sivua ei löytynyt – Arctic AI Association',
+			title: ['Sivua', 'ei löytynyt'],
+			text: 'Etsimääsi sivua ei ole olemassa tai se on siirretty.',
+			links: [
+				{ label: 'Etusivu', to: 'home' },
+				{ label: 'Tapahtumat', to: 'events' },
+				{ label: 'Sivukartta', to: 'siteMap' },
+			] as Link[],
+		},
+		/* The site map: every page by its name, sub-pages under their parent. */
+		siteMap: {
+			browserTitle: 'Sivukartta – Arctic AI Association',
+			description: 'Kaikki Arctic AI Associationin verkkosivuston sivut yhdessä paikassa.',
+			title: ['Sivukartta'],
+			pages: [
+				{ label: 'Etusivu', to: 'home' },
+				{ label: 'Mitä teemme', to: 'whatWeDo', sub: [{ label: 'Arktista Älyä', to: 'intelligence' }] },
+				{
+					label: 'Tapahtumat',
+					to: 'events',
+					sub: [
+						{ label: 'Arctic AI Night #1 – First Light', to: 'night1' },
+						{ label: 'Arctic AI Week 2028', to: 'week2028' },
+					],
+				},
+				{ label: 'Arctic AI Alliance', to: 'alliance' },
+				{ label: 'Kumppanit', to: 'partners' },
+				{ label: 'Jäsenyys', to: 'membership' },
+				{ label: 'Vapaaehtoiseksi', to: 'volunteer' },
+				{ label: 'Tietoa meistä', to: 'about' },
+				{ label: 'Yhteystiedot ja media', to: 'contact' },
+				{ label: 'Blogi', to: 'blog' },
+				{ label: 'Säännöt', to: 'rules' },
+				{ label: 'Tietosuoja', to: 'privacy' },
+			] as MenuItem[],
+		},
+		/* "Luonnos" is the Finnish for Blueprint, so that it cannot be mixed up with "Suunnitteilla" (Planned). */
+		status: {
+			running: 'Käynnissä',
+			starting: 'Alkamassa',
+			prep: 'Valmisteilla',
+			planned: 'Suunnitteilla',
+			blueprint: 'Luonnos',
+		} as Record<Status, string>,
+		/* The button beside a large email address. */
+		copyMail: { label: 'Kopioi osoite', done: 'Kopioitu' },
 	},
 };
 
 /** The cookie consent banner is built but stays off until Google Analytics is added. */
 export const cookieBannerOn = false;
 
-export type SiteText = (typeof site)['en'];
+export type SiteText = Omit<(typeof site)['en'], 'locale'> & { locale: 'en' | 'fi' };
 
-/** The site-wide text for a language. Only English exists so far. */
-export function siteText(_locale?: string): SiteText {
-	return site.en;
+/** The site-wide text for a language. Anything that is not English is Finnish, the site's own language. */
+export function siteText(locale?: string): SiteText {
+	return locale === 'en' ? site.en : site.fi;
 }

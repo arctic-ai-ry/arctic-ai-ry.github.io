@@ -7,7 +7,7 @@ import { Icon } from 'astro-icon/components';
 import { iconNames } from './icons';
 import { siteText } from '../../i18n/site/common';
 import type { Link } from '../../i18n/site/types';
-import { linkTarget } from '../../lib/site';
+import { linkTarget, pageLocale } from '../../lib/site';
 
 interface Props {
 	link: Link;
@@ -16,7 +16,7 @@ interface Props {
 
 const { link, as = 'a' } = Astro.props;
 const t = siteText(Astro.currentLocale);
-const { href, external } = linkTarget(link);
+const { href, external } = linkTarget(link, pageLocale(Astro));
 ---
 
 {

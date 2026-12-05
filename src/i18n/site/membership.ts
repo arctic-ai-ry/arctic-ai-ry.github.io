@@ -1,14 +1,16 @@
-import { discord, forms, whatsapp } from './links';
+import { discord, discordFi, forms, whatsapp, whatsappFi } from './links';
 import type { Link, Page } from './types';
 
 const apply: Link = { label: 'Apply for membership', href: forms.en.membership };
+/* The Finnish membership form. */
+const applyFi: Link = { label: 'Hae jäsenyyttä', href: forms.fi.membership };
 
-export const membership: { en: Page } = {
+export const membership: { en: Page; fi: Page } = {
 	en: {
 		route: 'membership',
 		title: 'Membership – Arctic AI Association',
 		description:
-			'Join Arctic AI as a person or an organisation. Fees from €10. Apply by 31 March 2027 to become a founding member.',
+			'Join Arctic AI as a person or an organisation. Fees from €10. Apply by 31 March 2027 to become a Founding Member.',
 		sections: [
 			{
 				kind: 'hero',
@@ -24,10 +26,11 @@ export const membership: { en: Page } = {
 			{
 				kind: 'green',
 				until: '2027-03-31',
-				heading: 'Be one of the first. Join by 31 March and keep the title for good.',
+				heading: 'Join now, and become a Founding Member',
 				body: [
-					'Send your application by 31 March 2027 and you will become a founding member. This applies to people and organisations alike.',
-					{ links: [apply] },
+					{ lead: 'Be one of the first. Join by 31 March and keep the "Founding Member" title for good.' },
+					'Send your application by 31 March 2027 and you will become a Founding Member. This applies to people and organisations alike.',
+					{ links: [{ label: 'Become a Founding Member', href: forms.en.membership }] },
 				],
 			},
 			{
@@ -124,6 +127,132 @@ export const membership: { en: Page } = {
 				body: [
 					'Come to an open event, or join our Discord or WhatsApp community first. Both are open to everyone.',
 					{ links: [{ label: 'Events', to: 'events' }, discord, whatsapp] },
+				],
+			},
+		],
+	},
+	fi: {
+		route: 'membership',
+		title: 'Jäsenyys – Arctic AI Association',
+		description:
+			'Liity Arctic AI:n jäseneksi henkilönä tai organisaationa. Jäsenmaksut alkaen 10 €. Hae 31.3.2027 mennessä ja saat Perustajajäsen-tittelin.',
+		sections: [
+			{
+				kind: 'hero',
+				title: ['Liity', 'jäseneksi'],
+				body: [
+					{
+						lead: 'Jokainen, joka hyväksyy tarkoituksemme ja sääntömme, voi liittyä henkilönä tai organisaationa. Et tarvitse aiempaa kokemusta tekoälystä.',
+					},
+					'Jäsenenä pääset vaikuttamaan siihen, mitä teemme. Hakulomakkeessa kysytään toiveitasi, ja varsinaisella jäsenellä on äänioikeus. Jokainen jäsen vahvistaa myös rahoitushakemuksiamme – ja rahoituksen avulla pystymme toteuttamaan jäsentemme toiveet.',
+				],
+				actions: [applyFi],
+			},
+			{
+				kind: 'green',
+				until: '2027-03-31',
+				heading: 'Liity nyt ja ryhdy perustajajäseneksi',
+				body: [
+					{ lead: 'Ole ensimmäisten joukossa. Liity 31. maaliskuuta mennessä ja saat "Perustajajäsen"-tittelin pysyvästi.' },
+					'Lähetä hakemuksesi 31.3.2027 mennessä, niin sinusta tulee perustajajäsen. Tämä koskee niin henkilöitä kuin organisaatioitakin.',
+					{ links: [{ label: 'Ryhdy perustajajäseneksi', href: forms.fi.membership }] },
+				],
+			},
+			{
+				kind: 'split',
+				blocks: [
+					{
+						heading: 'Yksityishenkilöille',
+						body: [
+							{
+								list: [
+									'Äänioikeus ja mahdollisuus vaikuttaa yhdistyksen toimintaan',
+									'Jäsenhinnat tapahtumiin',
+									'Avoimet materiaalit, jotka tehdään ensisijaisesti jäsenten tarpeisiin',
+									'Verkosto ympäri pohjoista',
+									'Kumppaniemme tarjoamat edut',
+								],
+							},
+							'Suunnitteilla vuodelle 2027: vain jäsenille suunnattuja tapahtumia ja matchmaking.',
+						],
+					},
+					{
+						heading: 'Yrityksille, julkiselle sektorille ja voittoa tavoittelemattomille organisaatioille',
+						body: [
+							{
+								list: [
+									'Samat edut kuin henkilöjäsenille',
+									'Jäsenhinnat tapahtumiin kolmelle henkilöllenne (pienten yritysten taso) tai kymmenelle (suuremmat yritykset ja muut organisaatiot). Yhteyshenkilönne saa koodin jaettavaksi heille Holvi-ostoja varten.',
+									'Verkostoituminen muiden yritysten, ammattilaisten, allianssijäsenten, opiskelijoiden ja tutkijoiden kanssa',
+									'Paikka löytää osaamista ja tarjota omaanne',
+								],
+							},
+							'Suunnitteilla vuodelle 2027: listaus Jäsenten tekoälypalveluissa, räätälöityjä yhteiskoulutuksia ja matchmaking.',
+						],
+					},
+				],
+				after: [
+					'Jos etsitte näkyvyyttä, puheenvuoroja ja yhteisiä iltoja, tutustukaa Kumppanit-sivuun. Jos haluatte kytkeä organisaationne meihin ilman jäsenyyttä, tutustukaa Arctic AI Allianceen.',
+					{
+						links: [
+							{ label: 'Kumppanit', to: 'partners' },
+							{ label: 'Arctic AI Alliance', to: 'alliance' },
+						],
+					},
+				],
+			},
+			{
+				kind: 'block',
+				layout: 'wide',
+				heading: 'Jäsenmaksut 31.12.2027 saakka',
+				body: [
+					{
+						table: {
+							head: ['Jäsen', 'Maksu', 'Äänioikeus'],
+							/* "Kannattajajäsen" is the word the association's rules use for a supporting member. */
+							rows: [
+								['Henkilöjäsen', '20 €', 'Kyllä'],
+								['Opiskelija tai eläkeläinen', '10 €', 'Kyllä'],
+								['Yritys, liikevaihto enintään 1 milj. €', '50 €', 'Kyllä'],
+								['Yritys, liikevaihto yli 1 milj. €', '200 €', 'Kyllä'],
+								['Muu yleishyödyllinen toimija: koulut, kunnat, tutkimuslaitokset, yhdistykset', '200 €', 'Kyllä'],
+								['Kannattajajäsen, yksityishenkilö', '20 €', 'Ei'],
+								['Kannattajajäsen, organisaatio', '200 €', 'Ei'],
+							],
+						},
+					},
+					'Kannattajajäsen saa kutsut ja jäsenhinnat tapahtumiin, ja hänellä on läsnäolo- ja puheoikeus kokouksissa, mutta ei äänioikeutta.',
+				],
+			},
+			{
+				kind: 'block',
+				layout: 'wide',
+				heading: 'Näin liittyminen toimii',
+				body: [
+					{
+						steps: [
+							'Täytä jäsenhakemus.',
+							'Hallitus käsittelee hakemukset noin kerran kuukaudessa.',
+							'Saat päätöksen ja maksuohjeet sähköpostitse.',
+							'Jäsenyytesi alkaa, kun maksu on maksettu.',
+						],
+					},
+					{ button: applyFi },
+				],
+			},
+			{
+				kind: 'block',
+				heading: 'Jäsenyydestä kertominen',
+				body: [
+					'Olet lämpimästi tervetullut kertomaan jäsenyydestäsi LinkedInissä, muussa sosiaalisessa mediassa ja omilla verkkosivuillasi. Henkilöjäsen kertoo jäsenyydestä yksityishenkilönä; yritys- tai organisaatiojäsen kertoo omasta jäsenyydestään.',
+				],
+			},
+			{
+				kind: 'block',
+				heading: 'Etkö ole vielä valmis liittymään?',
+				body: [
+					'Tule ensin avoimeen tapahtumaan tai liity Discordiimme tai WhatsApp-yhteisöömme. Molemmat ovat avoimia kaikille.',
+					{ links: [{ label: 'Tapahtumat', to: 'events' }, discordFi, whatsappFi] },
 				],
 			},
 		],

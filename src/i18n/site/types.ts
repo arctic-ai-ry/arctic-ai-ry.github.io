@@ -38,7 +38,8 @@ export type Bit =
 	| { timeline: [string, string][] }
 	| { quote: string }
 	| { email: string }
-	| { mail: [string, string] };
+	/* Text, an email address as a link, and optional text after it; big = the size of a lead. */
+	| { mail: [string, string] | [string, string, string]; big?: boolean };
 
 export interface DateBlock {
 	day: string;
@@ -73,6 +74,8 @@ export type Section = Base &
 				sub?: string;
 				/** The whole title as one sentence, for screen readers, when it is split into title and sub. */
 				label?: string;
+				/** The language of the title and sub, when it is not the page's own: the tagline is English on the Finnish Home too. */
+				titleLang?: string;
 				status?: Status;
 				body?: Bit[];
 				date?: DateBlock;
@@ -80,12 +83,26 @@ export type Section = Base &
 				after?: Bit[];
 				actions?: Link[];
 				links?: Link[];
-				figure?: 'alliance';
+				/** `logo`: the large logo beside the title, with the association's official name under it. */
+				figure?: 'alliance' | 'logo';
 				/** What the figure shows, for screen readers. */
 				figureAlt?: string;
+				/** The words drawn in the Alliance figure: one entry per group, each as its lines. */
+				figureLabels?: string[][];
 		  }
 		| { kind: 'green'; heading: string; body: Bit[] }
-		| { kind: 'navy'; heading: string; body?: Bit[]; ticks?: (string | [string, string])[]; actions?: Link[] }
+		/* email: the address large beside the heading, with a button that copies it. after: text under the ticks.
+		   smallTicks: tick titles a size down, for longer titles. */
+		| {
+				kind: 'navy';
+				heading: string;
+				body?: Bit[];
+				ticks?: (string | [string, string])[];
+				smallTicks?: boolean;
+				after?: Bit[];
+				actions?: Link[];
+				email?: string;
+		  }
 		| { kind: 'cards'; heading?: string; status?: Status; cards: Card[]; more?: Link }
 		| { kind: 'cols'; heading?: string; items: Card[] }
 		| { kind: 'rows'; heading?: string; status?: Status; items: Card[] }
@@ -104,6 +121,8 @@ export type Section = Base &
 				heading: string;
 				rows: { time: string; who?: string; text: string }[];
 				button?: Link;
+				/** The words before Kohtaa's logo in the small label under the programme, such as "Networking by". */
+				networking?: string;
 		  }
 		| { kind: 'board'; heading: string; people: { name: string; role?: string }[] }
 		| {

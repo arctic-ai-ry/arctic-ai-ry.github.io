@@ -1,36 +1,121 @@
 ---
 /**
- * How skills spread: one trainer in the middle, the people they teach around them,
- * and the people those teach in an outer ring. Drawn with sharp shapes in the brand's colours.
+ * How skills spread: our logo in the middle, arrows out to the people who teach, and from each of them
+ * arrows on to the people they teach in an outer ring. Each person is drawn as the "user" silhouette:
+ * a round head over rounded shoulders. Every arrow points outwards and stops just short of the person it points at.
  */
 interface Props {
 	alt: string;
 }
 
+type Point = { x: number; y: number };
+
 const { alt } = Astro.props;
-const centre = 200;
-const point = (radius: number, degrees: number) => {
+const centre: Point = { x: 200, y: 200 };
+/* The logo keeps its own proportions, 1381 × 830. */
+const logo = { width: 96, height: (96 * 830) / 1381 };
+/* The people: those who teach in the inner ring, the people they teach in the outer ring. */
+const innerSize = 28;
+const outerSize = 16;
+const gap = 4;
+
+const point = (radius: number, degrees: number): Point => {
 	const angle = ((degrees - 90) * Math.PI) / 180;
-	return { x: centre + radius * Math.cos(angle), y: centre + radius * Math.sin(angle) };
+	return { x: centre.x + radius * Math.cos(angle), y: centre.y + radius * Math.sin(angle) };
 };
 const inner = Array.from({ length: 6 }, (_, index) => {
 	const at = index * 60;
 	return {
-		...point(92, at),
-		children: [-17, 0, 17].map((offset) => point(172, at + offset)),
+		...point(108, at),
+		children: [-17, 0, 17].map((offset) => point(176, at + offset)),
 	};
 });
-const square = (p: { x: number; y: number }, size: number) => ({ x: p.x - size / 2, y: p.y - size / 2, width: size, height: size });
+const round = (value: number) => Math.round(value * 100) / 100;
+
+/* The silhouette is drawn on a 24-unit grid: the head a circle, the shoulders half an ellipse.
+   It covers x 2–22 and y 1–24 of that grid, and is centred on its point by that area. */
+const person = (p: Point, size: number) => {
+	const k = size / 24;
+	const x = p.x - 12 * k;
+	const y = p.y - 12.5 * k;
+	return {
+		head: { cx: round(x + 12 * k), cy: round(y + 6.5 * k), r: round(5.5 * k) },
+		body: `M${round(x + 2 * k)} ${round(y + 24 * k)}A${round(10 * k)} ${round(10 * k)} 0 0 1 ${round(x + 22 * k)} ${round(y + 24 * k)}Z`,
+	};
+};
+/* Half the width and half the height of a person, for where the arrows stop. */
+const reach = (size: number): [number, number] => [(10 * size) / 24, (11.5 * size) / 24];
+
+/* How far from a box's centre its edge lies, along a direction. */
+const edge = ([halfWidth, halfHeight]: [number, number], dx: number, dy: number) =>
+	Math.min(dx ? halfWidth / Math.abs(dx) : Infinity, dy ? halfHeight / Math.abs(dy) : Infinity);
+
+/* An arrow from the edge of one box to just short of the edge of another: the shaft, and the head as a triangle. */
+const arrow = (from: Point, fromHalf: [number, number], to: Point, toHalf: [number, number], head: { length: number; half: number }) => {
+	const length = Math.hypot(to.x - from.x, to.y - from.y);
+	const dx = (to.x - from.x) / length;
+	const dy = (to.y - from.y) / length;
+	const startAt = edge(fromHalf, dx, dy) + gap;
+	const tipAt = length - edge(toHalf, dx, dy) - gap;
+	const along = (distance: number) => ({ x: from.x + dx * distance, y: from.y + dy * distance });
+	const start = along(startAt);
+	const tip = along(tipAt);
+	/* The shaft runs a little into the head, so no light shows between them. */
+	const shaftEnd = along(tipAt - head.length + 1);
+	const base = along(tipAt - head.length);
+	return {
+		x1: round(start.x),
+		y1: round(start.y),
+		x2: round(shaftEnd.x),
+		y2: round(shaftEnd.y),
+		head: [tip, { x: base.x - dy * head.half, y: base.y + dx * head.half }, { x: base.x + dy * head.half, y: base.y - dx * head.half }]
+			.map((corner) => `${round(corner.x)},${round(corner.y)}`)
+			.join(' '),
+	};
+};
+
+const toTeachers = inner.map((node) => arrow(centre, [logo.width / 2, logo.height / 2], node, reach(innerSize), { length: 9, half: 5 }));
+const toLearners = inner.flatMap((node) =>
+	node.children.map((child) => arrow(node, reach(innerSize), child, reach(outerSize), { length: 7, half: 4 })),
+);
+const teachers = inner.map((node) => person(node, innerSize));
+const learners = inner.flatMap((node) => node.children.map((child) => person(child, outerSize)));
 ---
 
 <svg class="fig" viewBox="0 0 400 400" role="img" aria-label={alt}>
-	<g stroke="#013047" stroke-width="1.5" fill="none">
-		{inner.map((node) => <line x1={centre} y1={centre} x2={node.x} y2={node.y} />)}
-	</g>
 	<g stroke="#06547f" stroke-width="1" fill="none" opacity="0.55">
-		{inner.flatMap((node) => node.children.map((child) => <line x1={node.x} y1={node.y} x2={child.x} y2={child.y} />))}
+		{toLearners.map((line) => <line x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} />)}
 	</g>
-	<g fill="#17b588">{inner.flatMap((node) => node.children.map((child) => <rect {...square(child, 13)} />))}</g>
-	<g fill="#06547f">{inner.map((node) => <rect {...square(node, 24)} />)}</g>
-	<rect {...square({ x: centre, y: centre }, 46)} fill="#013047" />
+	<g fill="#06547f" opacity="0.55">{toLearners.map((line) => <polygon points={line.head} />)}</g>
+	<g stroke="#013047" stroke-width="1.5" fill="none">
+		{toTeachers.map((line) => <line x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} />)}
+	</g>
+	<g fill="#013047">{toTeachers.map((line) => <polygon points={line.head} />)}</g>
+	<g fill="#17b588">
+		{
+			learners.map((one) => (
+				<>
+					<circle {...one.head} />
+					<path d={one.body} />
+				</>
+			))
+		}
+	</g>
+	<g fill="#06547f">
+		{
+			teachers.map((one) => (
+				<>
+					<circle {...one.head} />
+					<path d={one.body} />
+				</>
+			))
+		}
+	</g>
+	<image
+		href="/brand/arctic-ai-logo.svg"
+		x={round(centre.x - logo.width / 2)}
+		y={round(centre.y - logo.height / 2)}
+		width={logo.width}
+		height={round(logo.height)}
+	/>
 </svg>

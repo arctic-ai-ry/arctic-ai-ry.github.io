@@ -8,8 +8,10 @@ import Btn from './Btn.astro';
 import Entry from './Entry.astro';
 import Go from './Go.astro';
 import Hero from './Hero.astro';
+import MailBlock from './MailBlock.astro';
 import SpreadFigure from './SpreadFigure.astro';
 import Status from './Status.astro';
+import NetworkingLabel from './NetworkingLabel.astro';
 import type { Section } from '../../i18n/site/types';
 import { shownSections } from '../../lib/site';
 
@@ -19,6 +21,31 @@ interface Props {
 
 const sections = shownSections(Astro.props.sections);
 const last = sections[sections.length - 1];
+/* Partner events of different sizes in the week figure, each as [columns, rows] in a grid of half days.
+   Across the whole week (14 across, 2 high), after the first one that carries the name: */
+const weekEvents = [
+	['5 / 7', '1'],
+	['5 / 6', '2'],
+	['6 / 9', '2'],
+	['7 / 9', '1'],
+	['9 / 12', '1 / 3'],
+	['12 / 13', '1 / 3'],
+	['13 / 15', '1'],
+	['13 / 14', '2'],
+	['14 / 15', '2'],
+];
+/* On the days before the main expo (8 across, 3 high): */
+const earlyEvents = [
+	['1 / 4', '1'],
+	['4 / 6', '1 / 3'],
+	['6 / 7', '1'],
+	['7 / 9', '1 / 4'],
+	['1 / 2', '2 / 4'],
+	['2 / 4', '2'],
+	['6 / 7', '2 / 4'],
+	['2 / 3', '3'],
+	['3 / 6', '3'],
+];
 const initials = (name: string) => {
 	const parts = name.split(' ');
 	return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
@@ -33,10 +60,13 @@ const initials = (name: string) => {
 
 			case 'green':
 				return (
-					<section class="sect" id={s.id}>
-						<div class="gband">
-							<h2 class="h2">{s.heading}</h2>
-							<Bits bits={s.body} />
+					<section class="sect sect--green" id={s.id}>
+						{/* The wrapper is watched, not the band: the band starts outside the screen and slides in. */}
+						<div data-inview-late>
+							<div class="gband">
+								<h2 class="h2">{s.heading}</h2>
+								<Bits bits={s.body} />
+							</div>
 						</div>
 					</section>
 				);
@@ -46,7 +76,14 @@ const initials = (name: string) => {
 				return (
 					<section class="sect" id={s.id} data-inview={s.ticks ? '' : undefined}>
 						<div class="band arcai-on-navy">
-							<div class:list={['wrap navy', s.ticks && (withText ? 'navy--rows' : 'navy--split')]}>
+							<div
+							class:list={[
+								'wrap navy',
+								s.ticks && (withText ? 'navy--rows' : 'navy--split'),
+								s.smallTicks && 'navy--small',
+								s.email && 'navy--split navy--mail',
+							]}
+						>
 								<div>
 									<h2 class="h2">{s.heading}</h2>
 									{s.body && <Bits bits={s.body} />}
@@ -72,6 +109,8 @@ const initials = (name: string) => {
 										))}
 									</ul>
 								)}
+								{s.after && <Bits bits={s.after} class="navy__after" />}
+								{s.email && <MailBlock email={s.email} />}
 							</div>
 						</div>
 					</section>
@@ -86,7 +125,7 @@ const initials = (name: string) => {
 								<h2 class="h2">{s.heading ?? <Status status={s.status!} />}</h2>
 							</div>
 						)}
-						<div class="wrap cards">
+						<div class="wrap cards cards--even">
 							{s.cards.map((card) => (
 								<Entry card={card} variant="pane" dated={s.cards.some((other) => other.date)} />
 							))}
@@ -126,7 +165,7 @@ const initials = (name: string) => {
 							</div>
 						)}
 						<div class="wrap">
-							<ul class="rows">
+							<ul class="rows rows--even">
 								{s.items.map((card) => (
 									<li>
 										<Entry card={card} variant="row" />
@@ -196,17 +235,25 @@ const initials = (name: string) => {
 						<div class="wrap">
 							<h2 class="h2">{s.heading}</h2>
 							<div class="week" role="img" aria-label={s.alt}>
-								<div class="week__partner" style="grid-row:1">
-									{s.labels?.[0]}
+								<div class="week__top" style="grid-row:1">
+									<div class="week__partner">{s.labels?.[0]}</div>
+									{weekEvents.map(([cols, rows]) => (
+										<span style={`grid-column:${cols};grid-row:${rows}`} />
+									))}
+								</div>
+								<div class="week__more" style="grid-row:2">
+									{earlyEvents.map(([cols, rows]) => (
+										<span style={`grid-column:${cols};grid-row:${rows}`} />
+									))}
 								</div>
 								<div class="week__main" style="grid-row:2">
 									{s.labels?.[1]}
 								</div>
-								<div class="week__hack" style="grid-row:3">
+								<div class="week__hack" style="grid-row:2">
 									{s.labels?.[2]}
 								</div>
 								{Array.from({ length: 7 }, () => (
-									<div class="week__day" style="grid-row:4" />
+									<div class="week__day" style="grid-row:3" />
 								))}
 							</div>
 							<Bits bits={s.body} class="measure" />
@@ -277,10 +324,11 @@ const initials = (name: string) => {
 										</li>
 									))}
 								</ol>
-								{s.button && (
-									<p class="mt-8">
-										<Btn link={s.button} />
-									</p>
+								{(s.button || s.networking) && (
+									<div class="sched-foot">
+										{s.button && <Btn link={s.button} />}
+										{s.networking && <NetworkingLabel label={s.networking} />}
+									</div>
 								)}
 							</div>
 						</div>

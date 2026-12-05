@@ -5,7 +5,7 @@
  * the analytics script should load only when the stored choice is "yes" (it can listen for "arcai:consent").
  */
 import { siteText } from '../../i18n/site/common';
-import { routeUrl } from '../../lib/site';
+import { pageLocale, routeUrl } from '../../lib/site';
 
 const t = siteText(Astro.currentLocale).cookies;
 ---
@@ -16,7 +16,7 @@ const t = siteText(Astro.currentLocale).cookies;
 			<h2 class="h3">{t.heading}</h2>
 			<p class="mt-1 max-w-3xl">
 				{t.text}
-				<a class="link link--inline" href={routeUrl('privacy')}>{t.privacy.label}</a>
+				<a class="link link--inline" href={routeUrl('privacy', pageLocale(Astro))}>{t.privacy.label}</a>
 			</p>
 		</div>
 		<div class="cookie__btns">

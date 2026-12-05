@@ -8,7 +8,7 @@ export interface DocSection {
 	blocks: DocBlock[];
 }
 
-/** The privacy notice, as rewritten for the new site. */
+/** The privacy notice, as rewritten for the new site. The Finnish one is translated from the English. */
 export const privacy = {
 	en: {
 		browserTitle: 'Privacy – Arctic AI Association',
@@ -206,6 +206,205 @@ export const privacy = {
 					{
 						type: 'p',
 						text: 'Send requests about your personal data in writing to the contact person named in section 1.',
+					},
+				],
+			},
+		] as DocSection[],
+	},
+	fi: {
+		browserTitle: 'Tietosuoja – Arctic AI Association',
+		description:
+			'Miten Arctic AI Association ry käsittelee henkilötietoja: jäsenyys, tapahtumat, vapaaehtoistoiminta, lomakkeet, maksut ja verkkosivuston analytiikka.',
+		title: 'Tietosuoja',
+		/* The date of the latest update, shown under the heading. */
+		eyebrow: 'Laadittu 2.11.2026, päivitetty 8.12.2026',
+		intro:
+			'Arctic AI Association ry:n tietosuoja- ja rekisteriseloste, laadittu EU:n yleisen tietosuoja-asetuksen (GDPR) ja yhdistyslain (503/1989) mukaisesti.',
+		contentsLabel: 'Sisällys',
+		sections: [
+			{
+				title: '1. Rekisterinpitäjä',
+				blocks: [
+					{ type: 'p', text: 'Arctic AI Association ry. Y-tunnus 3663885-8. Kotipaikka Oulu.' },
+					{
+						type: 'p',
+						text: 'Tietosuoja-asioiden yhteyshenkilö on hallituksen puheenjohtaja Elina Heikkinen:',
+						email: 'info@arcai.fi',
+					},
+				],
+			},
+			{
+				title: '2. Rekisterin nimi',
+				blocks: [{ type: 'p', text: 'Arctic AI Association ry:n jäsen-, tapahtuma-, sidosryhmä- ja vapaaehtoisrekisteri.' }],
+			},
+			{
+				title: '3. Henkilötietojen käsittelyn tarkoitus ja oikeusperuste',
+				blocks: [
+					{
+						type: 'list',
+						items: [
+							{
+								lead: 'Lakisääteinen velvoite',
+								text: '(GDPR 6 art. 1 c): yhdistyslain 11 § velvoittaa meitä pitämään luetteloa jäsenistämme. Kirjanpitolaki velvoittaa meitä säilyttämään jäsenmaksuihin liittyvät tositteet.',
+							},
+							{
+								lead: 'Jäsensuhde ja oikeutettu etu',
+								text: '(GDPR 6 art. 1 b ja f): jäsenhakemusten käsittely, jäsenmaksujen laskutus, jäsenviestintä sekä koulutusten, työpajojen ja tapahtumien järjestäminen.',
+							},
+							{
+								lead: 'Suostumus',
+								text: '(GDPR 6 art. 1 a): uutiskirjeiden lähettäminen muille kuin jäsenille, tämän verkkosivuston käytön mittaaminen Google Analyticsilla sekä mahdollinen valokuvien tai osallistujaluetteloiden julkaiseminen tapahtumien yhteydessä.',
+							},
+							{
+								lead: 'Vapaaehtoistoiminta',
+								text: '(suostumus, GDPR 6 art. 1 a): jos ilmoittaudut vapaaehtoiseksi, käytämme tietojasi kertoaksemme vapaaehtoistehtävistä ja tapahtumavuoroista, sopiaksemme tehtävistä, pitääksemme vapaaehtoispoolin ajan tasalla ja kirjoittaaksemme sinulle pyynnöstä vapaaehtoistodistuksen. Voit peruuttaa suostumuksesi milloin tahansa. Vapaaehtoistoiminnan ikäraja on 15 vuotta. Jos olet 15–17-vuotias, pyydämme huoltajan suostumuksen ennen ensimmäistä tehtävääsi.',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '4. Mitä tietoja säilytämme',
+				blocks: [
+					{
+						type: 'list',
+						items: [
+							{ lead: 'Henkilöjäsenet:', text: 'täydellinen nimi ja kotipaikka, joita yhdistyslaki edellyttää.' },
+							{
+								lead: 'Yritys- ja muut organisaatiojäsenet:',
+								text: 'organisaation virallinen nimi, kotipaikka ja Y-tunnus, joita yhdistyslaki edellyttää, sekä yhteyshenkilön nimi ja titteli.',
+							},
+							{ lead: 'Yhteystiedot:', text: 'sähköpostiosoite, puhelinnumero sekä laskutus- tai postiosoite.' },
+							{
+								lead: 'Jäsenyys ja toiminta:',
+								text: 'jäsenluokka, jäsenyyden alkamis- ja päättymispäivä, maksutiedot sekä osallistuminen tapahtumiimme.',
+							},
+							{ lead: 'Tapahtumaliput:', text: 'tiedot, jotka annat lipun hankkimisen yhteydessä.' },
+							{
+								lead: 'Vapaaehtoiset:',
+								text: '',
+								lines: [
+									'nimi ja sähköpostiosoite',
+									'miten haluat osallistua: aloittaa nyt, liittyä vapaaehtoispooliin tai molemmat',
+									'millaisista tehtävistä olet kiinnostunut ja kiinnostuksen kohteesi',
+									'kielitaito',
+									'vapaa kuvaus osaamisestasi',
+									'mistä kuulit meistä',
+									'jos olet alle 18-vuotias, ikäsi ja tieto huoltajan suostumuksesta',
+									'uutiskirjeen tilaus',
+									'muistiinpanot vapaaehtoistoiminnastasi, kuten sovitut tehtävät ja vuorot sekä yhteydenottojen päivämäärät',
+								],
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '5. Mistä tiedot saadaan',
+				blocks: [
+					{
+						type: 'p',
+						text: 'Sinulta itseltäsi tai organisaatiosi edustajalta: jäsenhakemuslomakkeen kautta, sähköpostitse tai kun hankit lipun tai ilmoittaudut tapahtumaan tai työpajaan.',
+					},
+					{
+						type: 'p',
+						text: 'Vapaaehtoisten tiedot saadaan vapaaehtoisilta itseltään: vapaaehtoislomakkeen kautta, sähköpostitse tai tapahtumissa. Alle 18-vuotiaiden vapaaehtoisten osalta huoltajan suostumus saadaan huoltajalta.',
+					},
+				],
+			},
+			{
+				title: '6. Käyttämämme palvelut ja tietojen siirto EU:n tai ETA:n ulkopuolelle',
+				blocks: [
+					{ type: 'p', text: 'Emme myy tietojasi emmekä luovuta niitä ulkopuolisille kaupallisiin tarkoituksiin.' },
+					{
+						type: 'p',
+						text: 'Käytämme hallinnossamme pilvipalveluita, kuten Google Workspacea, sekä taloushallinnon työkaluja. Jäsenhakemuslomakkeemme, vapaaehtoislomakkeemme ja Arctic AI Week 2028 -kiinnostuslomakkeemme ovat Google Forms -lomakkeita. Nämä palveluntarjoajat voivat käsitellä tietoja myös EU:n tai ETA:n ulkopuolella, esimerkiksi Yhdysvalloissa. Tällaiset siirrot perustuvat Euroopan komission hyväksymiin vakiolausekkeisiin tai EU:n ja Yhdysvaltojen väliseen tietosuojakehykseen (Data Privacy Framework).',
+					},
+					{
+						type: 'p',
+						text: 'Vapaaehtoislomakkeen vastaukset tallennetaan Google Workspaceen (Google Forms ja Google Sheets).',
+					},
+					{
+						type: 'p',
+						text: 'Tapahtumaliput myydään ja jäsenmaksut maksetaan Holvin kautta, joka käsittelee maksutapahtumat.',
+					},
+					{
+						type: 'p',
+						text: 'Liittyminen WhatsApp-yhteisöömme ja Discord-palvelimellemme on vapaaehtoista, ja liityt niihin oma-aloitteisesti jakamamme linkin kautta. WhatsApp-yhteisössä puhelinnumerosi näkyy muille jäsenille. Näissä palveluissa tietojasi käsittelevät palveluntarjoajat (WhatsApp / Meta ja Discord) omien ehtojensa mukaisesti. Emme siirrä tietoja näistä palveluista vapaaehtoisrekisteriin.',
+					},
+				],
+			},
+			{
+				title: '7. Evästeet, analytiikka ja palvelinlokit tällä verkkosivustolla',
+				blocks: [
+					{
+						type: 'list',
+						items: [
+							{
+								lead: 'Google Analytics, vain suostumuksellasi.',
+								text: 'Google Analytics on käytössä vain, jos hyväksyt sen evästebannerissa. Tällöin se asettaa evästeitä ja mittaa sivuston käyttöä. Jos et ole hyväksynyt sitä, evästeitä ei aseteta eikä mitään mitata. Voit muuttaa valintaasi milloin tahansa jokaisen sivun alalaidassa olevasta "Evästeasetukset"-linkistä.',
+							},
+							{
+								lead: 'Ei markkinointievästeitä.',
+								text: 'Google Analyticsin lisäksi sivusto ei käytä seuranta- tai markkinointievästeitä.',
+							},
+							{
+								lead: 'Palvelinlokit.',
+								text: 'Sivusto on julkaistu GitHub Pages -palvelussa. Palveluntarjoaja voi kerätä teknisiä palvelinlokeja, kuten IP-osoitteen, selaintyypin ja vierailun ajankohdan, palvelun toiminnan ja tietoturvan varmistamiseksi. Näitä lokeja ei yhdistetä jäsenrekisteriimme. Palveluntarjoaja päättää lokien säilytysajasta.',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '8. Kuinka kauan säilytämme tietoja',
+				blocks: [
+					{
+						type: 'list',
+						items: [
+							'Jäsentietoja säilytetään niin kauan kuin jäsenyys kestää. Jäsenyyden päätyttyä tiedot poistetaan jäsenrekisteristä viimeistään vuoden kuluessa.',
+							'Jos hallitus ei hyväksy jäsenhakemusta, hakijan tiedot poistetaan välittömästi päätöksen jälkeen.',
+							'Jäsenmaksuihin liittyviä laskutustietoja säilytetään kuusi vuotta sen kalenterivuoden lopusta, jonka aikana tilikausi on päättynyt, kirjanpitolain mukaisesti.',
+							'Vapaaehtoisten tiedot: tarkistamme vuosittain, haluatko edelleen olla mukana vapaaehtoispoolissa. Tiedot poistetaan pyynnöstäsi tai suostumuksesi peruuttaessasi, ja viimeistään 24 kuukauden kuluttua viimeisestä yhteydenotosta. Pyynnöstäsi vapaaehtoistodistukseen tarvittavat tiedot (nimi, tehtävät ja ajanjakso) voidaan säilyttää pidempään.',
+						],
+					},
+				],
+			},
+			{
+				title: '9. Miten tiedot suojataan',
+				blocks: [
+					{
+						type: 'p',
+						text: 'Rekisteriä käsitellään luottamuksellisesti. Sähköiset järjestelmät on suojattu henkilökohtaisilla käyttäjätunnuksilla, vahvoilla salasanoilla ja kaksivaiheisella tunnistautumisella. Pääsy tietoihin on rajattu vain niille hallituksen jäsenille ja toimihenkilöille, joiden tehtävät sitä edellyttävät, kuten jäsenhakemusten käsittelyyn ja laskutukseen. Vapaaehtoisrekisteriin on pääsy vain hallituksella ja nimetyllä vapaaehtoiskoordinaattorilla.',
+					},
+				],
+			},
+			{
+				title: '10. Tekoäly ja automaattinen päätöksenteko',
+				blocks: [
+					{
+						type: 'p',
+						text: 'Käytämme tekoälytyökaluja hallinnollisissa rutiineissamme ja viestinnässämme. Jäsenrekisterin henkilötietoja ei koskaan syötetä julkisten tekoälymallien koulutusdataksi. Henkilötietoja ei käytetä automaattiseen päätöksentekoon tai profilointiin, jolla olisi sinuun kohdistuvia oikeusvaikutuksia. Hallitus käsittelee ja hyväksyy jäsenhakemukset aina manuaalisesti.',
+					},
+				],
+			},
+			{
+				title: '11. Oikeutesi',
+				blocks: [
+					{ type: 'p', text: 'GDPR:n nojalla sinulla on oikeus:' },
+					{
+						type: 'list',
+						items: [
+							'Nähdä henkilötiedot, joita meillä on sinusta.',
+							'Pyytää meitä oikaisemaan tai poistamaan virheelliset, puutteelliset tai vanhentuneet tiedot.',
+							'Rajoittaa tietojesi käsittelyä tai vastustaa sitä.',
+							'Peruuttaa suostumus milloin tahansa, esimerkiksi uutiskirjeen tilauksen, vapaaehtoispoolissa mukanaolon tai Google Analyticsin osalta.',
+							'Tehdä valitus valvontaviranomaiselle, tietosuojavaltuutetun toimistolle (tietosuoja.fi), jos katsot, että henkilötietojesi käsittely rikkoo tietosuojalainsäädäntöä.',
+						],
+					},
+					{
+						type: 'p',
+						text: 'Lähetä henkilötietojasi koskevat pyynnöt kirjallisesti kohdassa 1 mainitulle yhteyshenkilölle.',
 					},
 				],
 			},

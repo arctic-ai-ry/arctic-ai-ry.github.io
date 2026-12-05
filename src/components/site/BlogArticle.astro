@@ -3,16 +3,18 @@
 import { render, type CollectionEntry } from 'astro:content';
 import Go from './Go.astro';
 import PostLabels from './PostLabels.astro';
-import { blog } from '../../i18n/site/blog';
+import { blogText } from '../../i18n/site/blog';
 import Site from '../../layouts/Site.astro';
 import { formatPostDate, postSlug } from '../../lib/blog';
+import { pageLocale } from '../../lib/site';
 
 interface Props {
 	post: CollectionEntry<'blogi'>;
 }
 
 const { post } = Astro.props;
-const t = blog.en;
+const locale = pageLocale(Astro);
+const t = blogText(locale);
 const { Content } = await render(post);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const author =
@@ -30,7 +32,7 @@ const author =
 				<PostLabels post={post} />
 				<span class="text-navy/72">
 					{t.published}{' '}
-					<time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate, 'en')}</time>
+					<time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate, locale)}</time>
 				</span>
 			</p>
 			<h1 class="mt-5 text-[clamp(2.2rem,5vw,3.5rem)] leading-[1.05] font-bold tracking-tight text-balance">
@@ -53,7 +55,7 @@ const author =
 			headline: post.data.title,
 			datePublished: post.data.pubDate.toISOString().slice(0, 10),
 			description: post.data.description,
-			inLanguage: 'en',
+			inLanguage: locale,
 			url: canonical,
 			mainEntityOfPage: canonical,
 			author,

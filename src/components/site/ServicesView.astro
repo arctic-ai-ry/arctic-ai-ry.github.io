@@ -7,8 +7,10 @@ import Title from './Title.astro';
 import { ui } from '../../i18n/ui';
 import Site from '../../layouts/Site.astro';
 import { palveluSummary, palvelutByKind } from '../../lib/palvelut';
+import { pageLocale } from '../../lib/site';
 
-const copy = ui.en;
+const locale = pageLocale(Astro);
+const copy = ui[locale];
 const headings = {
 	yritys: copy.directoryCompanies,
 	julkinen: copy.directoryPublic,
@@ -50,7 +52,7 @@ const groups = (await palvelutByKind())
 								<li>
 									<a class="linkbox" href={entry.data.url} target="_blank" rel="noopener">
 										<h3 class="h3">{entry.data.name}</h3>
-										<p>{palveluSummary(entry, 'en')}</p>
+										<p>{palveluSummary(entry, locale)}</p>
 										<span class="go">
 											{copy.directoryVisit}
 											<span class="sr-only"> {copy.opensInNewTab}</span>

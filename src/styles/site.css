@@ -221,27 +221,26 @@
 		gap: 0.4em;
 	}
 
+	/* The steps that are off are solid, so the green underneath does not show through them. */
 	.band .status i {
 		background:
-			linear-gradient(90deg, transparent calc(var(--v) * 20%), rgb(254 254 254 / 0.25) 0),
+			linear-gradient(90deg, transparent calc(var(--v) * 20%), color-mix(in srgb, var(--arcai-white) 25%, var(--arcai-navy)) 0),
 			linear-gradient(90deg, var(--arcai-teal), var(--arcai-flare));
 	}
 
+	/* The five status labels as one series. On a wide screen they stand in one row, which is wider
+	   than the text above it; on narrower screens they wrap, two to a row on a phone. */
 	.legend {
 		display: grid;
-		gap: var(--s3) var(--s5);
+		grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+		gap: var(--s3) var(--s4);
+		width: min(54rem, calc(100vw - 2 * var(--gutter)));
 	}
 
 	.legend > li {
 		display: grid;
 		gap: 0.35rem;
 		align-content: start;
-	}
-
-	@media (min-width: 48rem) {
-		.legend {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
 	}
 
 	/* ---------- header ---------- */
@@ -453,7 +452,8 @@
 	}
 
 	a.pane::before,
-	.rows a::before {
+	.rows a::before,
+	.lit::before {
 		content: "";
 		position: absolute;
 		inset: 0 0 auto;
@@ -467,7 +467,9 @@
 	a.pane:hover::before,
 	a.pane:focus-visible::before,
 	.rows a:hover::before,
-	.rows a:focus-visible::before {
+	.rows a:focus-visible::before,
+	.lit:hover::before,
+	.lit:has(:focus-visible)::before {
 		transform: scaleX(1);
 	}
 
@@ -476,9 +478,54 @@
 		align-self: flex-start;
 	}
 
-	.pane > p {
+	.pane > p,
+	.pane__text > p {
 		margin-top: var(--s2);
 		color: var(--arcai-text-quiet);
+	}
+
+	/* In a group of cards every card has the same rows (title, text, links), shared across the cards
+	   that sit side by side. So the text starts at the same height even when one title takes two lines,
+	   and the links line up at the bottom. A group where a card has a status label gets a row for it on top. */
+	.cards--even > .pane {
+		display: grid;
+		grid-row: span 3;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+	}
+
+	.cards--even > .pane > .ev-top {
+		grid-row: 1;
+		align-self: start;
+	}
+
+	.cards--even > .pane > .pane__text {
+		grid-row: 2;
+	}
+
+	.cards--even > .pane > .pane__foot {
+		grid-row: 3;
+	}
+
+	.cards--even:has(> .pane > .status) > .pane {
+		grid-row: span 4;
+	}
+
+	.cards--even:has(> .pane > .status) > .pane > .status {
+		grid-row: 1;
+		justify-self: start;
+	}
+
+	.cards--even:has(> .pane > .status) > .pane > .ev-top {
+		grid-row: 2;
+	}
+
+	.cards--even:has(> .pane > .status) > .pane > .pane__text {
+		grid-row: 3;
+	}
+
+	.cards--even:has(> .pane > .status) > .pane > .pane__foot {
+		grid-row: 4;
 	}
 
 	.pane__foot {
@@ -995,6 +1042,131 @@
 		}
 	}
 
+	/* ---------- the Alliance figure: a small graph around the logo ----------
+	   Lines are navy hairlines; the dots take the gradient line's colours. The dashed links run from the logo
+	   to the groups. A group that comes forward (.is-on) gets a solid link, a larger dot and full-strength words;
+	   the groups it is linked to (.is-near) answer a little. */
+
+	.net {
+		max-width: 30rem;
+		margin-inline: auto;
+		overflow: visible;
+		touch-action: pan-y;
+	}
+
+	.net line {
+		fill: none;
+		stroke: var(--arcai-navy);
+	}
+
+	.net__link {
+		stroke-width: 1.25;
+		stroke-dasharray: 3 5;
+		opacity: 0.6;
+	}
+
+	.net__twig,
+	.net__tie line {
+		stroke-width: 1;
+		opacity: 0.3;
+	}
+
+	.net__dot,
+	.net__bit {
+		fill: url("#net-ramp");
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+
+	.net__bit--open {
+		fill: var(--arcai-white);
+		stroke: var(--arcai-navy);
+		stroke-width: 1.25;
+	}
+
+	.net__label {
+		fill: var(--arcai-navy);
+		fill-opacity: 0.72;
+		font-size: 16px;
+		font-weight: 600;
+		letter-spacing: -0.005em;
+	}
+
+	/* On a phone the whole figure is drawn smaller, so its words are set a little larger to stay readable. */
+	@media (max-width: 30rem) {
+		.net__label {
+			font-size: 17.5px;
+		}
+	}
+
+	.net .is-on > .net__link {
+		stroke-width: 1.75;
+		stroke-dasharray: 8 0;
+		opacity: 1;
+	}
+
+	.net .is-near > .net__link {
+		opacity: 0.85;
+	}
+
+	.net .is-on > .net__dot {
+		transform: scale(1.2);
+	}
+
+	.net .is-near > .net__dot {
+		transform: scale(1.08);
+	}
+
+	.net .is-on > .net__label {
+		fill-opacity: 1;
+	}
+
+	.net .is-on > .net__twig,
+	.net .net__tie.is-on line {
+		opacity: 0.75;
+	}
+
+	.net .net__tie.is-on .net__bit {
+		transform: scale(1.2);
+	}
+
+	@keyframes arcai-settle {
+		from {
+			transform: translate(calc(var(--dx, 0) * 1px), calc(var(--dy, 0) * 1px));
+			opacity: 0;
+		}
+	}
+
+	@keyframes arcai-appear {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.net line,
+		.net circle,
+		.net__label {
+			transition:
+				opacity 300ms var(--arcai-ease-snap),
+				fill-opacity 300ms var(--arcai-ease-snap),
+				stroke-width 300ms var(--arcai-ease-snap),
+				stroke-dasharray 300ms var(--arcai-ease-snap),
+				transform 300ms var(--arcai-ease-snap);
+		}
+
+		/* After the page title: each group settles outward from the logo, lower left first, then the ties between them. */
+		.net__group {
+			animation: arcai-settle 500ms var(--arcai-ease-snap) both;
+			animation-delay: calc(var(--i, 0) * 80ms + 900ms);
+		}
+
+		.net__ties {
+			animation: arcai-appear 500ms var(--arcai-ease-snap) both;
+			animation-delay: 1600ms;
+		}
+	}
+
 	.week {
 		display: grid;
 		grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -1011,14 +1183,32 @@
 		padding: var(--s2) var(--s3);
 	}
 
-	.week__partner {
+	/* Partner events across the whole week, in a grid of half days (14 across, 2 high). The first one
+	   carries the name for all of them. */
+	.week > .week__top {
 		grid-column: 1 / -1;
+		display: grid;
+		grid-template-columns: repeat(14, minmax(0, 1fr));
+		grid-template-rows: repeat(2, minmax(0, 1fr));
+		align-items: stretch;
+		gap: 4px;
 		min-height: 3.5rem;
-		box-shadow: inset 0 0 0 2px var(--arcai-navy);
+		padding: 0;
 	}
 
+	.week__top > .week__partner {
+		grid-column: 1 / 5;
+		grid-row: 1 / 3;
+		display: flex;
+		align-items: flex-end;
+		padding: var(--s2) var(--s3);
+	}
+
+	/* The hackathon lies over the lower right part of the large event, in the same row; the large
+	   event's name sits at the top so the hackathon does not cover it. */
 	.week__main {
 		grid-column: 5 / -1;
+		align-items: flex-start;
 		min-height: 7rem;
 		background: linear-gradient(115deg, var(--arcai-navy) 55%, var(--arcai-blue) 135%);
 		color: var(--arcai-white);
@@ -1026,8 +1216,28 @@
 
 	.week__hack {
 		grid-column: 6 / -1;
+		align-self: end;
+		z-index: 1;
 		background: linear-gradient(90deg, var(--arcai-flare) 35%, var(--arcai-teal) 125%);
 		clip-path: polygon(0 0, 100% 0, calc(100% - 1.9rem) 100%, 0 100%);
+	}
+
+	/* The days before the main expo, filled with smaller partner events. Half-day columns with the same
+	   gap keep every second line on a day's edge. */
+	.week > .week__more {
+		grid-column: 1 / 5;
+		display: grid;
+		grid-template-columns: repeat(8, minmax(0, 1fr));
+		grid-template-rows: repeat(3, minmax(0, 1fr));
+		align-items: stretch;
+		gap: 4px;
+		min-height: 0;
+		padding: 0;
+	}
+
+	.week__top > *,
+	.week__more > * {
+		box-shadow: inset 0 0 0 2px var(--arcai-navy);
 	}
 
 	.week__day {
@@ -1217,12 +1427,357 @@
 @layer components {
 	/* On a phone the hackathon takes the same days as the large event, so its name fits. */
 	@media (max-width: 39.99rem) {
-		.week > * {
+		.week > *,
+		.week__top > .week__partner {
 			padding: var(--s1) var(--s2);
 		}
 
+		/* A lower hackathon leaves room for the main expo's name on two lines. */
 		.week__hack {
 			grid-column: 5 / -1;
+			min-height: 3.5rem;
 		}
+	}
+}
+
+@layer components {
+	/* ---------- Home opening: the title across the top, in the size it has on the other pages, and the
+	   whole opening exactly as wide as the title (--title-em is the title's width in type sizes).
+	   Under the title's left end hang the tagline, text and buttons; under its right end, the logo
+	   with the official name ---------- */
+
+	.hero--logo .hero__in {
+		max-width: calc(5.5rem * var(--title-em));
+	}
+
+	/* A little more air under the title than on the other pages, where the tagline is part of the title. */
+	.hero--logo .hero__text > .title-sub {
+		margin-top: 0.95em;
+	}
+
+	/* On a phone the text comes first and the logo after it, centred as on the Finnish page. */
+	.hero__brand {
+		container-type: inline-size;
+		width: 100%;
+		max-width: 16rem;
+		margin: var(--s6) auto 0;
+	}
+
+	.hero__logo {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	/* The name belongs to the wordmark in the logo: it starts under the wordmark's first letter and ends
+	   under its last (the wordmark runs from 11.64% to 93.75% of the logo's width), and it keeps the logo's
+	   clear space, the height of the wordmark's letters, between the two. */
+	.hero__name {
+		margin: 6.1cqw 0 0 11.64%;
+		font-size: 8.51cqw;
+		font-weight: 500;
+		line-height: 1;
+		letter-spacing: -0.01em;
+		white-space: nowrap;
+	}
+
+	/* From a tablet up the logo sits beside the text. Its tip ends under the tip of the title's check-mark.
+	   The two stand on one line: the name's baseline is level with the bottom of the button.
+	   The text is kept to a narrow column of three lines, and at just over a third of the width the logo
+	   is as tall as that column, so its tip is level with the top of the tagline's capitals. */
+	@media (min-width: 48rem) {
+		.hero--logo .hero__in {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 34.8%;
+			gap: calc(0.95 * clamp(1.5rem, 3.6vw, 2.5rem)) var(--s6);
+			align-items: end;
+		}
+
+		.hero--logo .title-box {
+			grid-column: 1 / -1;
+		}
+
+		.hero--logo .hero__text > .title-sub {
+			margin-top: 0;
+		}
+
+		.hero--logo .hero__body {
+			max-width: 28rem;
+		}
+
+		.hero--logo .hero__body .lead {
+			text-wrap: balance;
+		}
+
+		/* The logo file has a hair of empty room around the drawing; the drawing's tip goes on the edge. */
+		.hero--logo .hero__brand {
+			max-width: none;
+			margin: 0 -0.25% 0 0.25%;
+		}
+
+		/* The line's own room under the baseline is left out, so the box ends on the baseline. */
+		.hero--logo .hero__name {
+			margin-bottom: -0.85cqw;
+		}
+	}
+
+	/* ---------- the green band: more air after the opening, and its arrival ---------- */
+
+	.hero + .sect--green {
+		padding-top: calc(var(--sect) * 1.6);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* The band waits until the page title has finished arriving (the layout starts watching it only then).
+		   It slides in from the left, slanted end leading. Then its heading and text rise in,
+		   the link's line draws from left to right, and the link's arrow keeps nudging. */
+		/* The same speed as the green band on the Finnish pages: the band in 700 ms, its text 350 ms later in 400 ms. */
+		.js [data-inview-late] > .gband {
+			transform: translateX(-101%);
+			transition: transform 700ms var(--arcai-ease-snap);
+		}
+
+		.js [data-inview-late].is-in > .gband {
+			transform: none;
+		}
+
+		.js [data-inview-late] > .gband > * {
+			opacity: 0;
+			transform: translateY(0.4em);
+			transition:
+				opacity 400ms var(--arcai-ease-snap),
+				transform 400ms var(--arcai-ease-snap);
+			transition-delay: 350ms;
+		}
+
+		.js [data-inview-late].is-in > .gband > * {
+			opacity: 1;
+			transform: none;
+		}
+
+		.js [data-inview-late] .gband .go {
+			background-size: 0 2px;
+			transition: background-size 300ms var(--arcai-ease-snap) 750ms;
+		}
+
+		.js [data-inview-late].is-in .gband .go {
+			background-size: 100% 2px;
+		}
+
+		.gband .go::after {
+			animation: arcai-nudge 1.6s var(--ease-glide) infinite;
+		}
+
+		.gband a.go:hover::after,
+		.gband a.go:focus-visible::after {
+			animation-duration: 0.8s;
+		}
+	}
+
+	/* ---------- rows of links: on wide screens every row is as tall as the tallest ---------- */
+
+	@media (min-width: 48rem) {
+		.rows--even {
+			display: grid;
+			grid-auto-rows: 1fr;
+		}
+
+		.rows--even > li {
+			display: grid;
+		}
+
+		.rows--even > li > * {
+			align-content: center;
+		}
+	}
+
+	/* ---------- buttons: the green flood sweeps in from the left, like the arrow links' line ---------- */
+
+	.site .arcai-btn::before {
+		transform: scaleX(0);
+		transform-origin: 0 50%;
+	}
+
+	.site .arcai-btn:hover::before,
+	.site .arcai-btn.is-hover::before {
+		transform: scaleX(1);
+	}
+
+	/* ---------- the section row stays under the header, so a jump to a part of the page leaves room for both ---------- */
+
+	.site:has(.subnav) [id] {
+		scroll-margin-top: 11rem;
+	}
+
+	@media (min-width: 64rem) {
+		.site:has(.subnav) [id] {
+			scroll-margin-top: 8.5rem;
+		}
+	}
+
+	/* ---------- under the programme: the ticket button on the left, the networking label on the right ---------- */
+
+	.sched-foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--s4);
+		margin-top: var(--s5);
+	}
+
+	/* The label: one of our hairline frames around Kohtaa's horizontal logo, in Kohtaa's own ink and type.
+	   A plain frame with no motion: it is a reminder, not one of our cards.
+	   The logo's proportions follow kohtaa.com: a 26-unit square with a 10-unit radius, a 13-unit K,
+	   an 8-unit gap and an 18.4-unit name; here the square is 28 px. */
+	.nlabel {
+		--kohtaa-ink: #14172a;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-left: auto;
+		padding: 0.625rem 1rem;
+		background: var(--arcai-white);
+		box-shadow: inset 0 0 0 1px var(--arcai-rule);
+		color: var(--kohtaa-ink);
+		font-family: "Source Serif 4", Georgia, serif;
+		line-height: 1;
+		text-decoration: none;
+	}
+
+	.nlabel__by {
+		font-size: 1rem;
+		font-weight: 500;
+		opacity: 0.75;
+	}
+
+	.nlabel__logo {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.54rem;
+	}
+
+	.nlabel__mark {
+		display: grid;
+		place-items: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 0.67rem;
+		background: var(--kohtaa-ink);
+		color: #fff;
+		font: 900 0.875rem/1 Inter, "Helvetica Neue", Arial, sans-serif;
+		letter-spacing: -0.03em;
+	}
+
+	.nlabel__name {
+		font-size: 1.24rem;
+		font-weight: 600;
+	}
+}
+
+@layer components {
+	/* ---------- a navy band with an email address: the heading on one side, on the other the address
+	   in large type on the gradient line, and a button that copies it ---------- */
+	.mailblock {
+		display: grid;
+		justify-items: start;
+		gap: var(--s5);
+		min-width: 0;
+	}
+
+	.mailblock__addr {
+		max-width: 100%;
+		padding-bottom: 0.2em;
+		background: linear-gradient(90deg, var(--arcai-blue), var(--arcai-teal), var(--arcai-flare)) no-repeat 0 100% / 100% 4px;
+		color: inherit;
+		font-size: clamp(1.75rem, 4.4vw, 3.25rem);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		line-height: 1.1;
+		text-decoration: none;
+		overflow-wrap: anywhere;
+		transition: background-size 300ms var(--arcai-ease-snap);
+	}
+
+	.mailblock__addr:hover,
+	.mailblock__addr:focus-visible {
+		background-size: 100% 8px;
+	}
+
+	.mailblock__addr:focus-visible {
+		outline: 3px solid var(--arcai-flare);
+		outline-offset: 4px;
+	}
+
+	/* The copy icon sits where the button's arrow sits and stays put on hover. */
+	.mailblock__copy .mailblock__sheets {
+		left: 0.15em;
+		width: 1em;
+		height: 1em;
+		margin-top: -0.5em;
+	}
+
+	.mailblock__copy:hover .mailblock__sheets {
+		transform: none;
+	}
+
+	.mailblock__copy.is-done .mailblock__sheets {
+		transform: none;
+	}
+
+	/* Without scripts the button cannot copy, so it is not shown. */
+	html:not(.js) .mailblock__copy {
+		display: none;
+	}
+}
+
+@layer components {
+	/* ---------- text under a navy band's ticks: set apart by the gradient line, a little quieter ---------- */
+	.navy .navy__after {
+		max-width: 44rem;
+		margin-top: var(--s6);
+		padding-top: var(--s4);
+		background: linear-gradient(90deg, var(--arcai-blue), var(--arcai-teal), var(--arcai-flare)) no-repeat 0 0 / 3rem 3px;
+		color: rgb(254 254 254 / 0.85);
+	}
+
+	.navy__after strong {
+		color: var(--arcai-white);
+	}
+}
+
+@layer components {
+	/* A navy band with longer tick titles: the titles a size down, as large as the band's heading. */
+	.navy--small .tick-title {
+		font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+	}
+}
+
+@layer components {
+	/* What the blog labels mean: the tags in one column, their meanings lined up in the next. */
+	.labels-key {
+		display: grid;
+		grid-template-columns: max-content minmax(0, 1fr);
+		align-items: first baseline;
+		gap: var(--s3) var(--s3);
+		margin: 0;
+	}
+
+	.labels-key dd {
+		margin: 0;
+		line-height: 1.4;
+		text-wrap: pretty;
+	}
+}
+
+/* The Finnish menu words are longer than the English ones, so the full menu needs a wider screen:
+   up to that width the Finnish pages keep the folded menu. These rules are outside the layers
+   on purpose, so that they win over the utility classes on the header. English pages are not touched. */
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+	:root:lang(fi) header nav:has(> .hdr-nav) {
+		display: none;
+	}
+
+	:root:lang(fi) .site-menu {
+		display: block;
 	}
 }

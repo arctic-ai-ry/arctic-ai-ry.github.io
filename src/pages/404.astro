@@ -1,24 +1,9 @@
 ---
-/** Page not found. GitHub Pages shows this file for any address that does not exist. */
-import Go from '../components/site/Go.astro';
-import Title from '../components/site/Title.astro';
-import { site } from '../i18n/site/common';
-import Site from '../layouts/Site.astro';
-
-const t = site.en.notFound;
+/**
+ * Page not found. GitHub Pages shows this file for any address that does not exist.
+ * It is in Finnish, the site's own language; an address under /en/ is sent on to the English version.
+ */
+import NotFoundView from '../components/site/NotFoundView.astro';
 ---
 
-<Site title={t.browserTitle} description={t.text} noindex>
-	<section class="hero">
-		<div class="wrap">
-			<div class="hero__in">
-				<Title lines={t.title} />
-				<p class="lead hero__body">{t.text}</p>
-				<p class="golinks hero__links">
-					{t.links.map((link) => <Go link={link} />)}
-				</p>
-			</div>
-		</div>
-	</section>
-	<div class="sect"></div>
-</Site>
+<NotFoundView english="/en/404/" />

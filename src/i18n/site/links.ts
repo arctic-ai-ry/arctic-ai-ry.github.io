@@ -2,26 +2,40 @@ import { facebookUrl, githubUrl, linkedinUrl, ui, whatsappInviteUrl } from '../u
 import type { Link } from './types';
 
 /**
- * Addresses outside the site, in one place. The forms differ by language.
+ * Addresses that are the same on the English and the Finnish pages: give each one here, once.
  * An empty string is an address that does not exist yet: its button shows as switched off.
+ */
+const shared = {
+	/** Holvi ticket page for Arctic AI Night #1. */
+	night1Tickets: '',
+	/** Arctic AI Week 2028 interest form. */
+	week2028: '',
+	/** Arctic AI Pulse survey. */
+	pulse: '',
+};
+
+/**
+ * Addresses outside the site, in one place. The membership and volunteer forms differ by language.
+ * If one of the shared addresses gets a Finnish version of its own, give it under `fi` after `...shared`.
  */
 export const forms = {
 	en: {
 		membership: ui.en.membershipFormUrl,
 		volunteer: ui.en.volunteerFormUrl,
-		/** Holvi ticket page for Arctic AI Night #1. */
-		night1Tickets: '',
-		/** Arctic AI Week 2028 interest form. */
-		week2028: '',
-		/** Arctic AI Pulse survey. */
-		pulse: '',
+		...shared,
+	},
+	fi: {
+		membership: ui.fi.membershipFormUrl,
+		volunteer: ui.fi.volunteerFormUrl,
+		...shared,
 	},
 };
 
-export const mail = (address: string) => `mailto:${address}`;
-
 export const discord: Link = { label: 'Discord', href: ui.en.discordInviteUrl, icon: 'discord' };
 export const whatsapp: Link = { label: 'WhatsApp community', href: whatsappInviteUrl, icon: 'whatsapp' };
+/* The same two on the Finnish pages: the Finnish Discord invitation and the community's name in Finnish. */
+export const discordFi: Link = { label: 'Discord', href: ui.fi.discordInviteUrl, icon: 'discord' };
+export const whatsappFi: Link = { label: 'WhatsApp-yhteisö', href: whatsappInviteUrl, icon: 'whatsapp' };
 export const linkedin: Link = { label: 'LinkedIn', href: linkedinUrl, icon: 'linkedin' };
 export const facebook: Link = { label: 'Facebook', href: facebookUrl, icon: 'facebook' };
 export const github: Link = { label: 'GitHub', href: githubUrl, icon: 'github' };

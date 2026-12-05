@@ -1,0 +1,59 @@
+---
+/**
+ * An email address in large type with a button that copies it. Clicking the address opens the
+ * visitor's email program where there is one; the button works everywhere. After copying, the
+ * button's icon turns into the check-mark and its label says so.
+ */
+import { siteText } from '../../i18n/site/common';
+
+interface Props {
+	email: string;
+}
+
+const { email } = Astro.props;
+const t = siteText(Astro.currentLocale).copyMail;
+---
+
+<div class="mailblock">
+	<a class="mailblock__addr" href={`mailto:${email}`}>{email}</a>
+	<button type="button" class="arcai-btn mailblock__copy" data-copy={email} data-done={t.done}>
+		<span class="arcai-btn__label" aria-live="polite">{t.label}</span>
+		<span class="arcai-btn__icon" aria-hidden="true">
+			<svg class="arcai-btn__arrow mailblock__sheets" viewBox="0 0 24 24">
+				<path fill-rule="evenodd" d="M7 2h15v15h-2V4H7z M2 7h15v15H2z M4 9v11h11V9z" />
+			</svg>
+			<svg class="arcai-btn__check" viewBox="11 6 129 138">
+				<path d="M13 93L33 72L58 101L50 140Z" opacity=".72" />
+				<path d="M58 101L136 10L50 140Z" />
+			</svg>
+		</span>
+	</button>
+</div>
+
+<script>
+	for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+		const label = button.querySelector('.arcai-btn__label')!;
+		const rest = label.textContent;
+		let timer = 0;
+		button.addEventListener('click', async () => {
+			const email = button.dataset.copy!;
+			try {
+				await navigator.clipboard.writeText(email);
+			} catch {
+				/* No clipboard access: select the address and try the older copy command. If that fails
+				   too, the address stays selected so it can be copied by hand. */
+				const addr = button.parentElement?.querySelector('.mailblock__addr');
+				if (addr) getSelection()?.selectAllChildren(addr);
+				if (!document.execCommand('copy')) return;
+				getSelection()?.removeAllRanges();
+			}
+			button.classList.add('is-done');
+			label.textContent = button.dataset.done!;
+			clearTimeout(timer);
+			timer = window.setTimeout(() => {
+				button.classList.remove('is-done');
+				label.textContent = rest;
+			}, 2500);
+		});
+	}
+</script>

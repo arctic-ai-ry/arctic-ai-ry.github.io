@@ -84,7 +84,7 @@ const { bits, class: className } = Astro.props;
 								{bit.table.rows.map((row) => (
 									<tr>
 										{row.map((cell, index) =>
-											index === 0 ? <th scope="row">{cell}</th> : <td class:list={[/^€\d/.test(cell) && 'num']}>{cell}</td>,
+											index === 0 ? <th scope="row">{cell}</th> : <td class:list={[/^€\d|^\d[\d\s]*€$/.test(cell) && 'num']}>{cell}</td>,
 										)}
 									</tr>
 								))}
@@ -140,11 +140,9 @@ const { bits, class: className } = Astro.props;
 				);
 			if ('mail' in bit)
 				return (
-					<p>
+					<p class:list={[bit.big && 'lead']}>
 						{bit.mail[0]}{' '}
-						<a class="link link--inline" href={`mailto:${bit.mail[1]}`}>
-							{bit.mail[1]}
-						</a>
+						<a class="link link--inline" href={`mailto:${bit.mail[1]}`}>{bit.mail[1]}</a>{bit.mail[2]}
 					</p>
 				);
 		})

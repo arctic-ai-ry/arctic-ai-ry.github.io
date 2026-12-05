@@ -22,6 +22,7 @@ export default defineConfig({
     '/en/blogi/[slug]': '/en/blog/[slug]',
     // The media page became part of Contact and media.
     '/en/media': '/en/contact',
+    '/fi/medialle': '/fi/yhteystiedot',
   },
   i18n: {
     defaultLocale: 'fi',
@@ -33,5 +34,6 @@ export default defineConfig({
       redirectToDefaultLocale: false,
     },
   },
-  integrations: [mdx(), icon(), sitemap()]
+  // Page not found is not a page for search engines, in either language.
+  integrations: [mdx(), icon(), sitemap({ filter: (page) => !page.endsWith('/404/') })]
 });

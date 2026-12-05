@@ -3,22 +3,33 @@
  * The page title: Archivo 900 at width 125%, uppercase, ending in the check-mark.
  * Lines are broken by meaning, so the caller gives them one by one, and the size follows the longest line.
  * `sub` is the rest of a long title, set in Familjen Grotesk under it.
+ * `fill` makes the longest line exactly as wide as the space the title is given.
  */
+import { titleWidth } from './titleWidth';
+
 interface Props {
 	lines: string[];
 	sub?: string;
 	/** The whole title as one sentence, for screen readers. */
 	label?: string;
 	max?: string;
+	fill?: boolean;
+	/** The language of the title, when it is not the page's own. */
+	lang?: string;
 }
 
-const { lines, sub, label, max = '5.5rem' } = Astro.props;
-/* The check-mark takes about one letter's width on the last line. */
-const chars = Math.max(...lines.map((line, index) => line.length + (index === lines.length - 1 ? 1.1 : 0)), 6);
+const { lines, sub, label, max = '5.5rem', fill = false, lang } = Astro.props;
+
+/* --chars sets the size: the style sheet divides the space by 0.94 × this number.
+   Normally it is a count of letters (the check-mark takes about one letter's width on the last line);
+   with `fill` it is the measured width of the longest line. */
+const chars = fill
+	? titleWidth(lines) / 0.94
+	: Math.max(...lines.map((line, index) => line.length + (index === lines.length - 1 ? 1.1 : 0)), 6);
 ---
 
 <div class="title-box">
-	<h1 aria-label={label}>
+	<h1 aria-label={label} lang={lang}>
 		<span class="arcai-title title-fit block" style={`--chars:${chars};--title-max:${max};--lines:${lines.length}`}>
 			{
 				lines.map((line, index) => (

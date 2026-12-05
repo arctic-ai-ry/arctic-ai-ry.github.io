@@ -1,6 +1,6 @@
 import type { Page } from './types';
 
-export const about: { en: Page } = {
+export const about: { en: Page; fi: Page } = {
 	en: {
 		route: 'about',
 		title: 'About – Arctic AI Association',
@@ -84,7 +84,7 @@ export const about: { en: Page } = {
 							'Grants and public funding',
 							'Event tickets',
 							'Paid trainings',
-							'Store products',
+							'Webstore products',
 						],
 					},
 					'We do not seek profit. The income pays for our events, training and content, which we keep as open as possible.',
@@ -118,6 +118,123 @@ export const about: { en: Page } = {
 						],
 					},
 					{ links: [{ label: 'Rules', to: 'rules' }] },
+				],
+			},
+		],
+	},
+	fi: {
+		route: 'about',
+		title: 'Tietoa meistä – Arctic AI Association',
+		description:
+			'Riippumaton, voittoa tavoittelematon yhdistys, perustettu Oulussa lokakuussa 2026. Miksi olemme olemassa, miten toimimme, miten meidät rahoitetaan ja ketkä kuuluvat hallitukseen.',
+		sections: [
+			{
+				kind: 'hero',
+				title: ['Tietoa', 'Arctic AI:sta'],
+				body: [
+					{
+						lead: 'Arctic AI Association ry on riippumaton, voittoa tavoittelematon yhdistys, joka on perustettu Oulussa lokakuussa 2026. Tulemme revontulten alta.',
+					},
+					'Alkaen Pohjois-Suomesta autamme Pohjoismaiden ihmisiä oppimaan tekoälyä ja käyttämään sitä vastuullisesti niin työssä kuin arjessa.',
+				],
+			},
+			{
+				kind: 'block',
+				heading: 'Miksi olemme olemassa',
+				body: [
+					'Haluamme, että tekoälyn perustaidot ovat jokaisen kansalaistaito. Edistämme tekoälyyn liittyvää ymmärrystä, osaamista ja tutkimusta sekä sen vastuullista, turvallista ja eettistä käyttöä.',
+					'Olemme yhdistys ihmisille, emme suuryritysten klusteri. Kun ihmiset hyötyvät, heidän yrityksensä hyötyvät. Olemme täällä yrityksille, ikäihmisille, ammattilaisille, opiskelijoille, julkiselle sektorille ja jopa lapsille: kaikille, jotka ovat kiinnostuneita tekoälystä.',
+					{ sub: 'Visiomme' },
+					{ quote: 'Revontulten alla kaikki tekoälyihmiset kokoontuvat oppimaan, kasvamaan ja viihtymään.' },
+				],
+			},
+			{
+				kind: 'navy',
+				heading: 'Mitä tekoälylukutaito tarkoittaa',
+				body: [{ lead: 'Tekoälylukutaito on yksi tärkeimmistä asioista, joita pyrimme opettamaan. Se koostuu kolmesta osasta.' }],
+				ticks: [
+					['Ymmärrä, mitä tekoäly on ja mitä se ei ole.', 'Tiedä pääpiirteissään, miten se toimii, mihin se pystyy ja mihin ei.'],
+					['Käytä sitä hyvin.', 'Valitse oikea työkalu tehtävään ja osaa saada siitä hyödyllinen lopputulos.'],
+					[
+						'Säilytä kriittisyys sitä kohtaan.',
+						'Tekoäly voi olla väärässä ja silti kuulostaa varmalta. Tarkista sen antamat tiedot ja tee päätös itse.',
+					],
+				],
+			},
+			{
+				kind: 'block',
+				heading: 'Miten toimimme',
+				body: [
+					{
+						list: [
+							['Autamme toisiamme.', 'Tule kysymyksen kanssa, jaa oppimasi.'],
+							['Avoin kaikille.', 'Aloittelijat ja ammattilaiset ovat yhtä tervetulleita.'],
+							['Puolueeton maaperä.', 'Kumppanit saavat näkyvyyttä, eivät koskaan suositustamme.'],
+							['Teemme, mitä opetamme.', 'Käytämme tekoälyä omassa työssämme ja kerromme, miten.'],
+							[
+								'Teemme yhteistyötä muiden kanssa.',
+								'Pyrimme rakentamaan yhteyksiä alueen muihin tekoälyverkostoihin ja sidosryhmiin.',
+							],
+						],
+					},
+				],
+			},
+			{
+				kind: 'block',
+				heading: 'Mitä emme tee',
+				body: [
+					{
+						plain: true,
+						list: [
+							'Emme konsultoi emmekä suosittele kaupallisia toimittajia.',
+							'Emme koskaan luovuta yhteystietojasi kumppaneille.',
+							'Emme lupaa tällä hetkellä työpaikkoja, opintopisteitä tai rahoitusta – nämä voivat muuttua yhdistyksen kasvaessa.',
+						],
+					},
+				],
+			},
+			{
+				kind: 'block',
+				heading: 'Miten meidät rahoitetaan',
+				body: [
+					{
+						cols: 2,
+						list: [
+							'Jäsenmaksut',
+							'Kumppanuudet ja sponsoroinnit',
+							'Apurahat ja julkinen rahoitus',
+							'Tapahtumaliput',
+							'Maksulliset koulutukset',
+							'Verkkokaupan tuotteet',
+						],
+					},
+					'Emme tavoittele voittoa. Tuloilla katetaan tapahtumamme, koulutuksemme ja sisältömme, jotka pidämme mahdollisimman avoimina.',
+				],
+			},
+			{
+				kind: 'board',
+				id: 'hallitus',
+				heading: 'Hallitus',
+				people: [
+					{ name: 'Elina Heikkinen', role: 'puheenjohtaja' },
+					{ name: 'Janne Ikola', role: 'varapuheenjohtaja' },
+					{ name: 'Satu Nikula', role: 'sihteeri' },
+					{ name: 'Teuvo Virsu', role: 'rahastonhoitaja' },
+					{ name: 'Kari Vierimaa' },
+					{ name: 'Pekka Salo' },
+					{ name: 'Petteri Heikkinen', role: 'varajäsen' },
+				],
+			},
+			{
+				kind: 'block',
+				quiet: true,
+				heading: 'Yhdistyksen tiedot',
+				body: [
+					{
+						plain: true,
+						list: ['Arctic AI Association ry', 'Y-tunnus 3663885-8', 'Perustettu Oulussa 14.10.2026, rekisteröity 20.10.2026'],
+					},
+					{ links: [{ label: 'Säännöt', to: 'rules' }] },
 				],
 			},
 		],

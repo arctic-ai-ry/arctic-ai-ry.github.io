@@ -2,13 +2,14 @@
 /** The blog's front page: posts in three groups, newest first, and what the labels mean. */
 import PostLabels from './PostLabels.astro';
 import Title from './Title.astro';
-import { blog } from '../../i18n/site/blog';
+import { blogText } from '../../i18n/site/blog';
 import Site from '../../layouts/Site.astro';
 import { formatPostDate, postSlug, postsByLocale } from '../../lib/blog';
-import { postUrl } from '../../lib/site';
+import { pageLocale, postUrl } from '../../lib/site';
 
-const t = blog.en;
-const posts = await postsByLocale('en');
+const locale = pageLocale(Astro);
+const t = blogText(locale);
+const posts = await postsByLocale(locale);
 const kinds = ['association', 'partner', 'visitor'] as const;
 const groups = kinds
 	.map((kind) => ({ heading: t.groups[kind], posts: posts.filter((post) => post.data.kind === kind) }))
@@ -33,12 +34,12 @@ const groups = kinds
 						<ul class="rows rows--stack mt-6">
 							{group.posts.map((post) => (
 								<li>
-									<a class="linkbox" href={postUrl(postSlug(post))}>
+									<a class="linkbox" href={postUrl(postSlug(post), locale)}>
 										<p class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9375rem]">
 											<PostLabels post={post} />
 											<span>
 												{t.published}{' '}
-												<time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate, 'en')}</time>
+												<time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate, locale)}</time>
 											</span>
 										</p>
 										<h3 class="post-title">{post.data.title}</h3>
@@ -53,15 +54,18 @@ const groups = kinds
 		</div>
 		<aside class="pane self-start">
 			<h2 class="h3">{t.labelsHeading}</h2>
-			<ul class="mt-3 grid gap-2">
+			<dl class="labels-key mt-4">
 				{
-					t.labelsText.map(([label, text]) => (
-						<li>
-							<strong>{label}</strong> {text}
-						</li>
+					t.labelsText.map(([kind, text]) => (
+						<Fragment>
+							<dt>
+								<span class:list={['tag', kind === 'genai' && 'tag--quiet']}>{t.labels[kind]}</span>
+							</dt>
+							<dd>{text}</dd>
+						</Fragment>
 					))
 				}
-			</ul>
+			</dl>
 		</aside>
 	</div>
 	<div class="sect"></div>

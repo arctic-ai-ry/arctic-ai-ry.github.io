@@ -1,7 +1,6 @@
 ---
-import Rules from '../../components/Rules.astro';
+import Doc from '../../components/site/Doc.astro';
 import { rules } from '../../i18n/rules';
-import { ui } from '../../i18n/ui';
 ---
 
-<Rules copy={ui.fi} rules={rules.fi} />
+<Doc route="rules" browserTitle={`${rules.fi.title} – Arctic AI Association`} doc={rules.fi} />

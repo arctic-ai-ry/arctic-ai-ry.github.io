@@ -2,13 +2,14 @@
 /**
  * One item of a group, drawn as a card (pane), an open column or a row.
  * An item with exactly one link is itself the link; with several links, or none, it is a plain block.
+ * Cards and rows draw the gradient line on top on hover either way (`lit`), so a group answers the pointer alike.
  */
 import DateBox from './DateBox.astro';
 import Go from './Go.astro';
 import Status from './Status.astro';
 import { siteText } from '../../i18n/site/common';
 import type { Card } from '../../i18n/site/types';
-import { linkTarget } from '../../lib/site';
+import { linkTarget, pageLocale } from '../../lib/site';
 
 interface Props {
 	card: Card;
@@ -21,12 +22,12 @@ const { card, variant, dated = false } = Astro.props;
 const t = siteText(Astro.currentLocale);
 const extra = card.links ?? [];
 const all = card.link ? [card.link, ...extra] : extra;
-const target = card.link && extra.length === 0 ? linkTarget(card.link) : null;
+const target = card.link && extra.length === 0 ? linkTarget(card.link, pageLocale(Astro)) : null;
 const Tag = target ? 'a' : 'div';
 ---
 
 <Tag
-	class:list={[variant === 'pane' && 'pane', target && 'linkbox']}
+	class:list={[variant === 'pane' && 'pane', variant !== 'col' && 'lit', target && 'linkbox']}
 	id={card.id}
 	href={target?.href}
 	target={target?.external ? '_blank' : undefined}
@@ -50,6 +51,15 @@ const Tag = target ? 'a' : 'div';
 					<p>{paragraph}</p>
 				))}
 			</div>
+		) : variant === 'pane' ? (
+			/* One block for the text, so the cards of a group can line it up (see .cards--even). */
+			card.text && (
+				<div class="pane__text">
+					{card.text.map((paragraph) => (
+						<p>{paragraph}</p>
+					))}
+				</div>
+			)
 		) : (
 			card.text?.map((paragraph) => <p>{paragraph}</p>)
 		)

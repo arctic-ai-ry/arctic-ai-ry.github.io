@@ -1,9 +1,6 @@
-import { mail } from './links';
-import type { Link, Page } from './types';
+import type { Page } from './types';
 
-const become: Link = { label: 'Become a partner', href: mail('kumppanit@arcai.fi') };
-
-export const partners: { en: Page } = {
+export const partners: { en: Page; fi: Page } = {
 	en: {
 		route: 'partners',
 		title: 'Partners – Arctic AI Association',
@@ -17,7 +14,6 @@ export const partners: { en: Page } = {
 					{ lead: 'A partner supports our work for a year and gets visibility in return.' },
 					'We are looking for companies, venues and caterers, schools and universities, public sector bodies and regional developers, foundations and public funders, Nordic networks, media, and providers of tools and AI credits.',
 				],
-				actions: [become],
 			},
 			{
 				kind: 'levels',
@@ -58,7 +54,7 @@ export const partners: { en: Page } = {
 				],
 				after: [
 					'There are at most three Core partners.',
-					'Every partner gets a yearly one-page summary of our partnership income and how it was used. A yearly thank-you evening is planned to thank our partners and volunteers.',
+					'Every partner gets a yearly one-page summary of our partnership income and how it was used.',
 				],
 			},
 			{
@@ -77,7 +73,7 @@ export const partners: { en: Page } = {
 				kind: 'block',
 				heading: 'Events have their own partners',
 				body: [
-					'The annual partnerships support our long-term work and our small events. Bigger events, such as Arctic AI Week 2028, have their own partners and sponsors. You can also sponsor a single event or a programme.',
+					'The annual partnerships support our long-term work and our small events. Bigger events, such as Arctic AI Week 2028, have their own partners and sponsors. You can also sponsor a single event or a programme by contacting us at kumppanit@arcai.fi.',
 					{
 						links: [
 							{ label: 'Arctic AI Week 2028', to: 'week2028' },
@@ -108,16 +104,131 @@ export const partners: { en: Page } = {
 							'A partner gets visibility, but not our endorsement.',
 							'Talks at our events are content, not sales pitches.',
 							'The contact details of our members are not open to partners.',
-							'We work for people, and our partners get to help us with this goal; thus, partners have an equal say in our direction as our other members.',
+							'We work for people, and our partners get to help us with this goal; thus, partners have an equal say in our direction as our other members, no more.',
 						],
 					},
 				],
 			},
 			{
 				kind: 'navy',
-				heading: 'Start here',
-				body: [{ email: 'kumppanit@arcai.fi' }],
-				actions: [become],
+				heading: 'Interested? Email us:',
+				email: 'kumppanit@arcai.fi',
+			},
+		],
+	},
+	fi: {
+		route: 'partners',
+		title: 'Kumppanit – Arctic AI Association',
+		description:
+			'Tukekaa Arctic AI:ta vuoden ajan. Neljä kumppanitasoa vuonna 2027, ei-rahallisesta tuesta 5 000 euroon. Kirjoittakaa osoitteeseen kumppanit@arcai.fi.',
+		sections: [
+			{
+				kind: 'hero',
+				title: ['Ryhdy', 'kumppaniksi'],
+				body: [
+					{ lead: 'Kumppani tukee toimintaamme vuoden ajan ja saa vastineeksi näkyvyyttä.' },
+					'Etsimme yrityksiä, tapahtumatiloja ja pitopalveluita, kouluja ja korkeakouluja, julkisen sektorin toimijoita ja aluekehittäjiä, säätiöitä ja julkisia rahoittajia, pohjoismaisia verkostoja, medioita sekä työkalujen ja tekoälykrediittien tarjoajia.',
+				],
+			},
+			{
+				kind: 'levels',
+				id: 'tasot',
+				heading: 'Kumppanitasot ja hinnat 2027',
+				names: ['Yhteisökumppani', 'Node-kumppani', 'Hub-kumppani', 'Core-kumppani'],
+				rows: [
+					{
+						label: 'Hinta vuodelle 2027',
+						/* "Support in kind": given as something other than money. */
+						values: ['Ei-rahallinen tuki: tila, tarjoilut, työkalut tai työpanos', '500 €', '2 000 €', '5 000 €'],
+					},
+					{
+						label: 'Logo',
+						values: [
+							'Kumppanit-sivulla',
+							'Kumppanit-sivulla',
+							'Myös säännöllisten tapahtumiemme materiaaleissa',
+							'Näkyvin paikka',
+						],
+					},
+					{ label: 'Organisaatiojäsenyys', values: ['Kyllä', 'Kyllä', 'Kyllä', 'Kyllä'] },
+					{ label: 'Jäsenhinnat tapahtumiin', values: ['3 henkilöä', '10 henkilöä', '20 henkilöä', 'Koko henkilöstö'] },
+					{ label: 'Puheenvuoro tai tuotedemo', values: ['–', '–', 'Yksi vuodessa', 'Yksi vuodessa'] },
+					{
+						label: 'Kumppanitarina blogissamme ja esittely LinkedInissä',
+						values: ['–', '–', 'Kyllä', 'Kyllä'],
+					},
+					{ label: 'Ennakkotieto tapahtumista ja avoimista kumppanipaikoista', values: ['–', '–', 'Kyllä', 'Kyllä'] },
+					{ label: 'Nostettu paikka matchmakingissä, suunnitteilla vuodelle 2027', values: ['–', '–', 'Kyllä', 'Kyllä'] },
+					{
+						label: 'Arctic AI Night -tapahtuma suunniteltuna kumppanin tekoälyteeman ympärille',
+						values: ['–', '–', '–', 'Kerran vuodessa'],
+					},
+					{
+						label: 'Etuoikeus Arctic AI Week 2028:n ja muiden suurten tapahtumien kumppanipaketteihin',
+						values: ['–', '–', '–', 'Kyllä'],
+					},
+				],
+				after: [
+					'Core-kumppaneita voi olla enintään kolme.',
+					'Jokainen kumppani saa vuosittaisen yksisivuisen yhteenvedon kumppanuustuloistamme ja niiden käytöstä.',
+				],
+			},
+			{
+				kind: 'block',
+				heading: 'Mitä edut tarkoittavat',
+				body: [
+					{ b: 'Puheenvuoro tai demo.', t: 'Oman henkilönne pitämä esitys yhdessä tapahtumistamme. Hyväksymme aiheen etukäteen.' },
+					{
+						b: 'Arctic AI Night tekoälyteemanne ympärillä.',
+						t: 'Avoin kaikille. Te ehdotatte teeman, rakennamme ohjelman yhdessä, ja voitte tuoda oman puhujan.',
+					},
+					{ b: 'Jäsenhinnat.', t: 'Yhteyshenkilönne saa yhden koodin jaettavaksi henkilöstöllenne.' },
+				],
+			},
+			{
+				kind: 'block',
+				heading: 'Tapahtumilla on omat kumppaninsa',
+				body: [
+					'Vuosikumppanuudet tukevat pitkäjänteistä työtämme ja pienempiä tapahtumiamme. Suuremmilla tapahtumilla, kuten Arctic AI Week 2028:lla, on omat kumppaninsa ja sponsorinsa. Voitte sponsoroida myös yksittäistä tapahtumaa tai ohjelmaa ottamalla yhteyttä osoitteeseen kumppanit@arcai.fi.',
+					{
+						links: [
+							{ label: 'Arctic AI Week 2028', to: 'week2028' },
+							{ label: 'Arktista Älyä', to: 'intelligence' },
+						],
+					},
+				],
+			},
+			{
+				kind: 'block',
+				heading: 'Yhteisökumppanit',
+				body: ['Ensimmäiset yhteisökumppanimme ovat Kohtaa.com ja The56Lounge.', { logos: ['kohtaa', 'the56'] }],
+			},
+			{
+				kind: 'block',
+				heading: 'Ei kumppani, mutta mukana verkostossa?',
+				body: [
+					'Organisaatio, yhteisö tai verkosto, jolla on yleishyödyllistä tekoälyyn liittyvää tarjontaa, voi liittyä mukaamme allianssijäsenenä.',
+					{ links: [{ label: 'Arctic AI Alliance', to: 'alliance' }] },
+				],
+			},
+			{
+				kind: 'block',
+				heading: 'Miten toimimme kumppaneiden kanssa',
+				body: [
+					{
+						list: [
+							'Kumppani saa näkyvyyttä, mutta ei suositustamme.',
+							'Puheenvuorot tapahtumissamme ovat asiaa, eivät myyntipuheita.',
+							'Jäsentemme yhteystiedot eivät ole avoimia kumppaneille.',
+							'Työskentelemme ihmisten hyväksi, ja kumppanimme pääsevät auttamaan meitä tässä tavoitteessa; kumppaneilla on siis yhtäläinen sananvalta suuntaamme kuin muillakin jäsenillämme, ei enempää.',
+						],
+					},
+				],
+			},
+			{
+				kind: 'navy',
+				heading: 'Kiinnostuitteko? Lähettäkää meille sähköpostia:',
+				email: 'kumppanit@arcai.fi',
 			},
 		],
 	},
