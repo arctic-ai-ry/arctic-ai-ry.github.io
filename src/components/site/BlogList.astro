@@ -59,7 +59,7 @@ const groups = kinds
 					t.labelsText.map(([kind, text]) => (
 						<Fragment>
 							<dt>
-								<span class:list={['tag', kind === 'genai' && 'tag--quiet']}>{t.labels[kind]}</span>
+								<span class:list={['tag', kind === 'genai' && 'tag--quiet']} lang={locale === 'en' ? undefined : 'en'}>{t.labels[kind]}</span>
 							</dt>
 							<dd>{text}</dd>
 						</Fragment>

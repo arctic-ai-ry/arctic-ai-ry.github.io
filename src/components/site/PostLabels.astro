@@ -10,10 +10,12 @@ interface Props {
 const { post } = Astro.props;
 const t = blogText(Astro.currentLocale);
 const by = post.data.kind === 'partner' ? post.data.partner : post.data.kind === 'visitor' ? post.data.writer : '';
+/* The labels are English on the Finnish pages too, so screen readers read them as English there. */
+const lang = Astro.currentLocale === 'en' ? undefined : 'en';
 ---
 
 <span class="tags">
-	<span class="tag">{t.labels[post.data.kind]}</span>
-	{post.data.genai && <span class="tag tag--quiet">{t.labels.genai}</span>}
+	<span class="tag" lang={lang}>{t.labels[post.data.kind]}</span>
+	{post.data.genai && <span class="tag tag--quiet" lang={lang}>{t.labels.genai}</span>}
 	{by && <span class="font-semibold text-blue">{by}</span>}
 </span>

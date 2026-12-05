@@ -1,23 +1,26 @@
 import { ui } from '../ui';
 
+/** The labels on posts: the same English words in both languages. */
+const labels = {
+	association: 'Arctic AI',
+	partner: 'Associate',
+	visitor: 'Visiting writer',
+	genai: 'GenAI',
+};
+
 /** The text of the blog's front page and the labels on posts, in both languages. */
 export const blog = {
 	en: {
 		title: 'Blog – Arctic AI Association',
-		description: 'Writing from Arctic AI Association, its partners and visiting writers.',
+		description: 'Writing from Arctic AI Association, its network and visiting writers.',
 		heading: ['Blog'],
-		lead: 'Writing from the association, our partners and visiting writers.',
+		lead: 'Writing from the association, our network and visiting writers.',
 		groups: {
 			association: 'From the association',
-			partner: 'From partners',
+			partner: 'From our network',
 			visitor: 'From visiting writers',
 		},
-		labels: {
-			association: 'Arctic AI',
-			partner: 'Associate',
-			visitor: 'Visiting writer',
-			genai: 'GenAI',
-		},
+		labels,
 		labelsHeading: 'What the labels mean',
 		/* Each label, drawn as the tag the posts carry, and what it means. */
 		labelsText: [
@@ -31,25 +34,20 @@ export const blog = {
 	},
 	fi: {
 		title: 'Blogi – Arctic AI Association',
-		description: 'Kirjoituksia Arctic AI Associationilta, kumppaneiltamme ja vierailevilta kirjoittajilta.',
+		description: 'Kirjoituksia Arctic AI Associationilta, verkostoltamme ja vierailevilta kirjoittajilta.',
 		heading: ['Blogi'],
-		lead: 'Kirjoituksia yhdistykseltä, kumppaneiltamme ja vierailevilta kirjoittajilta.',
+		lead: 'Kirjoituksia yhdistykseltä, verkostoltamme ja vierailevilta kirjoittajilta.',
 		groups: {
 			association: 'Yhdistykseltä',
-			partner: 'Kumppaneilta',
+			partner: 'Verkostoltamme',
 			visitor: 'Vierailevilta kirjoittajilta',
 		},
-		labels: {
-			association: 'Arctic AI',
-			partner: 'Avustaja',
-			visitor: 'Vieraileva kirjoittaja',
-			genai: 'GenAI',
-		},
+		labels,
 		labelsHeading: 'Mitä tunnisteet tarkoittavat',
 		/* Each label, drawn as the tag the posts carry, and what it means. */
 		labelsText: [
 			['association', 'Meidän kirjoittamamme.'],
-			['partner', 'Vakituisen avustajan kirjoittama.'],
+			['partner', 'Verkostomme kirjoittama.'],
 			['visitor', 'Yhdistyksen ulkopuolisen vieraan kirjoittama.'],
 			['genai', 'Pääosin tekoälyn tuottamaa tekstiä.'],
 		] as ['association' | 'partner' | 'visitor' | 'genai', string][],
