@@ -298,8 +298,16 @@ const languageHref = { [locale]: route ? Astro.url.pathname : home, [other]: get
 			arriveOnce('[data-inview]', '0px');
 			arriveOnce('[data-inview-rows]', '0px 0px -15% 0px');
 
-			/* The green band takes its turn after the page title: it is watched only once the title has
-			   finished arriving and a short pause has passed. Without motion there is nothing to wait for. */
+			/* The green band takes its turn right after the page title. A band that shows on the screen when the
+			   title has finished arriving comes in at once; one further down arrives when it is scrolled well into view.
+			   Without motion there is nothing to wait for. */
+			const arriveLate = () => {
+				document.querySelectorAll('[data-inview-late]').forEach((item) => {
+					const { top, bottom } = item.getBoundingClientRect();
+					if (top < window.innerHeight && bottom > 0) item.classList.add('is-in');
+				});
+				arriveOnce('[data-inview-late]:not(.is-in)', '0px 0px -15% 0px');
+			};
 			const titleMotion = document.querySelector('.title-fit')?.getAnimations({ subtree: true }) ?? [];
 			Promise.race([
 				Promise.all(titleMotion.map((motion) => motion.finished)),
@@ -307,7 +315,7 @@ const languageHref = { [locale]: route ? Astro.url.pathname : home, [other]: get
 				new Promise((resolve) => setTimeout(resolve, 3000)),
 			])
 				.catch(() => undefined)
-				.then(() => setTimeout(() => arriveOnce('[data-inview-late]', '0px 0px -15% 0px'), titleMotion.length ? 500 : 0));
+				.then(arriveLate);
 
 			/* The green band's slanted end follows the band's own height. */
 			if ('ResizeObserver' in window) {
