@@ -60,6 +60,10 @@ export const privacy = {
 								lead: 'Volunteering',
 								text: "(consent, GDPR Article 6(1)(a)): if you sign up as a volunteer, we use your data to tell you about volunteer tasks and event shifts, to agree on tasks, to keep the volunteer pool up to date and, if you ask, to write you a volunteer certificate. You can withdraw your consent at any time. The minimum age for volunteering is 15. If you are 15–17, we ask for a guardian's approval before your first task.",
 							},
+							{
+								lead: 'Partners, Alliance associates and other stakeholders',
+								text: '(legitimate interest, GDPR Article 6(1)(f)): agreeing on and running our cooperation with organisations, and keeping in touch with their contact persons.',
+							},
 						],
 					},
 				],
@@ -96,6 +100,10 @@ export const privacy = {
 									'notes on your volunteering, such as agreed tasks and shifts and the dates of contacts',
 								],
 							},
+							{
+								lead: 'Contact persons of partners, Alliance associates and other stakeholders:',
+								text: 'name, title, organisation, email address and telephone number, and our correspondence.',
+							},
 						],
 					},
 				],
@@ -120,6 +128,10 @@ export const privacy = {
 					{
 						type: 'p',
 						text: 'We use cloud services in our administration, such as Google Workspace, and tools for financial administration. Our membership form, our volunteer form and the Arctic AI Week 2028 interest form are Google Forms. These service providers may also process data outside the EU or the EEA, for example in the United States. Such transfers rely on the standard contractual clauses approved by the European Commission or on the EU–US Data Privacy Framework.',
+					},
+					{
+						type: 'p',
+						text: 'The Arctic AI Pulse survey is also a Google Form. It is anonymous: it asks for no name or contact details, collects no email addresses and needs no sign-in. We ask you not to write names or other identifying details in your answers, and we remove any that appear. Only the board and the people whose role in the association needs them can see the answers. We use them to see what people need and where AI gets difficult. Twice a year we publish combined results and pass the message on to our Arctic AI Alliance and to decision-makers, always in a form where no one can be identified and never for a group of fewer than ten answers. Google, which runs the form, may process technical data such as IP addresses. We do not receive it.',
 					},
 					{
 						type: 'p',
@@ -167,6 +179,8 @@ export const privacy = {
 							"If the board does not accept a membership application, the applicant's data is deleted immediately after the decision.",
 							'Invoicing data relating to membership fees is kept for six years from the end of the calendar year in which the financial year ended, as the Accounting Act requires.',
 							"Volunteers' data: we check every year whether you still want to be in the volunteer pool. The data is deleted when you ask for it or withdraw your consent, and at the latest 24 months after the last contact. If you ask, the data needed for a volunteer certificate (name, tasks and period) may be kept longer.",
+							'The data of contact persons of partners, Alliance associates and other stakeholders is kept while the cooperation lasts, and deleted when we no longer need it to keep in touch.',
+							'Arctic AI Pulse answers are kept for as long as we need them to follow how views change over the years. After each half-year report we remove names and other identifying details from the open answers. We publish only combined results, in which no one can be recognised.',
 						],
 					},
 				],
@@ -259,6 +273,10 @@ export const privacy = {
 								lead: 'Vapaaehtoistoiminta',
 								text: '(suostumus, GDPR 6 art. 1 a): jos ilmoittaudut vapaaehtoiseksi, käytämme tietojasi kertoaksemme vapaaehtoistehtävistä ja tapahtumavuoroista, sopiaksemme tehtävistä, pitääksemme vapaaehtoispoolin ajan tasalla ja kirjoittaaksemme sinulle pyynnöstä vapaaehtoistodistuksen. Voit peruuttaa suostumuksesi milloin tahansa. Vapaaehtoistoiminnan ikäraja on 15 vuotta. Jos olet 15–17-vuotias, pyydämme huoltajan suostumuksen ennen ensimmäistä tehtävääsi.',
 							},
+							{
+								lead: 'Kumppanit, allianssijäsenet ja muut sidosryhmät',
+								text: '(oikeutettu etu, GDPR 6 art. 1 f): yhteistyöstä sopiminen ja sen toteuttaminen organisaatioiden kanssa sekä yhteydenpito niiden yhteyshenkilöihin.',
+							},
 						],
 					},
 				],
@@ -295,6 +313,10 @@ export const privacy = {
 									'muistiinpanot vapaaehtoistoiminnastasi, kuten sovitut tehtävät ja vuorot sekä yhteydenottojen päivämäärät',
 								],
 							},
+							{
+								lead: 'Kumppanien, allianssijäsenten ja muiden sidosryhmien yhteyshenkilöt:',
+								text: 'nimi, titteli, organisaatio, sähköpostiosoite ja puhelinnumero sekä keskinäinen kirjeenvaihtomme.',
+							},
 						],
 					},
 				],
@@ -319,6 +341,10 @@ export const privacy = {
 					{
 						type: 'p',
 						text: 'Käytämme hallinnossamme pilvipalveluita, kuten Google Workspacea, sekä taloushallinnon työkaluja. Jäsenhakemuslomakkeemme, vapaaehtoislomakkeemme ja Arctic AI Week 2028 -kiinnostuslomakkeemme ovat Google Forms -lomakkeita. Nämä palveluntarjoajat voivat käsitellä tietoja myös EU:n tai ETA:n ulkopuolella, esimerkiksi Yhdysvalloissa. Tällaiset siirrot perustuvat Euroopan komission hyväksymiin vakiolausekkeisiin tai EU:n ja Yhdysvaltojen väliseen tietosuojakehykseen (Data Privacy Framework).',
+					},
+					{
+						type: 'p',
+						text: 'Myös Arctic AI Pulse -kysely on Google Forms -lomake. Se on nimetön: se ei kysy nimeä eikä yhteystietoja, ei kerää sähköpostiosoitteita eikä vaadi kirjautumista. Pyydämme, ettet kirjoita vastauksiisi nimiä tai muita tunnistettavia tietoja, ja poistamme ne, jos niitä tulee. Vastaukset näkevät vain hallitus ja ne, joiden tehtävä yhdistyksessä sitä edellyttää. Käytämme vastauksia nähdäksemme, mitä ihmiset tarvitsevat ja missä tekoäly tuntuu vaikealta. Julkaisemme yhdistetyt tulokset kahdesti vuodessa ja viemme viestin eteenpäin Arctic AI Alliancellemme ja päättäjille, aina muodossa, josta ketään ei voi tunnistaa, emmekä koskaan ryhmästä, jossa on alle kymmenen vastausta. Lomaketta ylläpitävä Google voi käsitellä teknisiä tietoja, kuten IP-osoitteita. Me emme saa niitä.',
 					},
 					{
 						type: 'p',
@@ -366,6 +392,8 @@ export const privacy = {
 							'Jos hallitus ei hyväksy jäsenhakemusta, hakijan tiedot poistetaan välittömästi päätöksen jälkeen.',
 							'Jäsenmaksuihin liittyviä laskutustietoja säilytetään kuusi vuotta sen kalenterivuoden lopusta, jonka aikana tilikausi on päättynyt, kirjanpitolain mukaisesti.',
 							'Vapaaehtoisten tiedot: tarkistamme vuosittain, haluatko edelleen olla mukana vapaaehtoispoolissa. Tiedot poistetaan pyynnöstäsi tai suostumuksesi peruuttaessasi, ja viimeistään 24 kuukauden kuluttua viimeisestä yhteydenotosta. Pyynnöstäsi vapaaehtoistodistukseen tarvittavat tiedot (nimi, tehtävät ja ajanjakso) voidaan säilyttää pidempään.',
+							'Kumppanien, allianssijäsenten ja muiden sidosryhmien yhteyshenkilöiden tiedot säilytetään yhteistyön ajan, ja ne poistetaan, kun emme enää tarvitse niitä yhteydenpitoon.',
+							'Arctic AI Pulse -vastauksia säilytetään niin kauan kuin tarvitsemme niitä seurataksemme, miten näkemykset muuttuvat vuosien mittaan. Jokaisen puolivuotisraportin jälkeen poistamme avoimista vastauksista nimet ja muut tunnistettavat tiedot. Julkaisemme vain yhdistettyjä tuloksia, joista ketään ei voi tunnistaa.',
 						],
 					},
 				],
