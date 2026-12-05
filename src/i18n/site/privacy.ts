@@ -61,6 +61,10 @@ export const privacy = {
 								text: "(consent, GDPR Article 6(1)(a)): if you sign up as a volunteer, we use your data to tell you about volunteer tasks and event shifts, to agree on tasks, to keep the volunteer pool up to date and, if you ask, to write you a volunteer certificate. You can withdraw your consent at any time. The minimum age for volunteering is 15. If you are 15–17, we ask for a guardian's approval before your first task.",
 							},
 							{
+								lead: 'Arctic AI Week 2028 interest form',
+								text: '(legitimate interest, GDPR Article 6(1)(f)): we use your answers to get back to you and to plan the week, and we never hand your contact details to a partner.',
+							},
+							{
 								lead: 'Partners, Alliance associates and other stakeholders',
 								text: '(legitimate interest, GDPR Article 6(1)(f)): agreeing on and running our cooperation with organisations, and keeping in touch with their contact persons.',
 							},
@@ -101,6 +105,10 @@ export const privacy = {
 								],
 							},
 							{
+								lead: 'Arctic AI Week 2028 interest form:',
+								text: 'name and email address, how you would like to take part and how ready you would be to commit, and if you give them, your organisation and your role in it, city and country, phone number and your own description.',
+							},
+							{
 								lead: 'Contact persons of partners, Alliance associates and other stakeholders:',
 								text: 'name, title, organisation, email address and telephone number, and our correspondence.',
 							},
@@ -113,7 +121,7 @@ export const privacy = {
 				blocks: [
 					{
 						type: 'p',
-						text: 'From you, or from the representative of your organisation: through the membership form, by email, or when you get a ticket or register for an event or a workshop.',
+						text: 'From you, or from the representative of your organisation: through the membership form or the Arctic AI Week 2028 interest form, by email, or when you get a ticket or register for an event or a workshop.',
 					},
 					{
 						type: 'p',
@@ -135,7 +143,7 @@ export const privacy = {
 					},
 					{
 						type: 'p',
-						text: 'Volunteer form responses are stored in Google Workspace (Google Forms and Google Sheets).',
+						text: 'Volunteer form and Arctic AI Week 2028 interest form responses are stored in Google Workspace (Google Forms and Google Sheets).',
 					},
 					{
 						type: 'p',
@@ -179,6 +187,7 @@ export const privacy = {
 							"If the board does not accept a membership application, the applicant's data is deleted immediately after the decision.",
 							'Invoicing data relating to membership fees is kept for six years from the end of the calendar year in which the financial year ended, as the Accounting Act requires.',
 							"Volunteers' data: we check every year whether you still want to be in the volunteer pool. The data is deleted when you ask for it or withdraw your consent, and at the latest 24 months after the last contact. If you ask, the data needed for a volunteer certificate (name, tasks and period) may be kept longer.",
+							'Arctic AI Week 2028 interest form answers are deleted when you ask, and at the latest when we no longer need them to plan and hold the week.',
 							'The data of contact persons of partners, Alliance associates and other stakeholders is kept while the cooperation lasts, and deleted when we no longer need it to keep in touch.',
 							'Arctic AI Pulse answers are kept for as long as we need them to follow how views change over the years. After each half-year report we remove names and other identifying details from the open answers. We publish only combined results, in which no one can be recognised.',
 						],
@@ -274,6 +283,10 @@ export const privacy = {
 								text: '(suostumus, GDPR 6 art. 1 a): jos ilmoittaudut vapaaehtoiseksi, käytämme tietojasi kertoaksemme vapaaehtoistehtävistä ja tapahtumavuoroista, sopiaksemme tehtävistä, pitääksemme vapaaehtoispoolin ajan tasalla ja kirjoittaaksemme sinulle pyynnöstä vapaaehtoistodistuksen. Voit peruuttaa suostumuksesi milloin tahansa. Vapaaehtoistoiminnan ikäraja on 15 vuotta. Jos olet 15–17-vuotias, pyydämme huoltajan suostumuksen ennen ensimmäistä tehtävääsi.',
 							},
 							{
+								lead: 'Arctic AI Week 2028 -kiinnostuslomake',
+								text: '(oikeutettu etu, GDPR 6 art. 1 f): käytämme vastauksiasi yhteydenottoon ja viikon suunnitteluun, emmekä koskaan luovuta yhteystietojasi kumppaneille.',
+							},
+							{
 								lead: 'Kumppanit, allianssijäsenet ja muut sidosryhmät',
 								text: '(oikeutettu etu, GDPR 6 art. 1 f): yhteistyöstä sopiminen ja sen toteuttaminen organisaatioiden kanssa sekä yhteydenpito niiden yhteyshenkilöihin.',
 							},
@@ -314,6 +327,10 @@ export const privacy = {
 								],
 							},
 							{
+								lead: 'Arctic AI Week 2028 -kiinnostuslomake:',
+								text: 'nimi ja sähköpostiosoite, miten haluaisit osallistua ja kuinka valmis olisit sitoutumaan sekä, jos annat ne, organisaatiosi ja roolisi siinä, kaupunki ja maa, puhelinnumero ja oma kuvauksesi.',
+							},
+							{
 								lead: 'Kumppanien, allianssijäsenten ja muiden sidosryhmien yhteyshenkilöt:',
 								text: 'nimi, titteli, organisaatio, sähköpostiosoite ja puhelinnumero sekä keskinäinen kirjeenvaihtomme.',
 							},
@@ -326,7 +343,7 @@ export const privacy = {
 				blocks: [
 					{
 						type: 'p',
-						text: 'Sinulta itseltäsi tai organisaatiosi edustajalta: jäsenhakemuslomakkeen kautta, sähköpostitse tai kun hankit lipun tai ilmoittaudut tapahtumaan tai työpajaan.',
+						text: 'Sinulta itseltäsi tai organisaatiosi edustajalta: jäsenhakemuslomakkeen tai Arctic AI Week 2028 -kiinnostuslomakkeen kautta, sähköpostitse tai kun hankit lipun tai ilmoittaudut tapahtumaan tai työpajaan.',
 					},
 					{
 						type: 'p',
@@ -348,7 +365,7 @@ export const privacy = {
 					},
 					{
 						type: 'p',
-						text: 'Vapaaehtoislomakkeen vastaukset tallennetaan Google Workspaceen (Google Forms ja Google Sheets).',
+						text: 'Vapaaehtoislomakkeen ja Arctic AI Week 2028 -kiinnostuslomakkeen vastaukset tallennetaan Google Workspaceen (Google Forms ja Google Sheets).',
 					},
 					{
 						type: 'p',
@@ -392,6 +409,7 @@ export const privacy = {
 							'Jos hallitus ei hyväksy jäsenhakemusta, hakijan tiedot poistetaan välittömästi päätöksen jälkeen.',
 							'Jäsenmaksuihin liittyviä laskutustietoja säilytetään kuusi vuotta sen kalenterivuoden lopusta, jonka aikana tilikausi on päättynyt, kirjanpitolain mukaisesti.',
 							'Vapaaehtoisten tiedot: tarkistamme vuosittain, haluatko edelleen olla mukana vapaaehtoispoolissa. Tiedot poistetaan pyynnöstäsi tai suostumuksesi peruuttaessasi, ja viimeistään 24 kuukauden kuluttua viimeisestä yhteydenotosta. Pyynnöstäsi vapaaehtoistodistukseen tarvittavat tiedot (nimi, tehtävät ja ajanjakso) voidaan säilyttää pidempään.',
+							'Arctic AI Week 2028 -kiinnostuslomakkeen vastaukset poistetaan pyynnöstäsi ja viimeistään, kun emme enää tarvitse niitä viikon suunnitteluun ja järjestämiseen.',
 							'Kumppanien, allianssijäsenten ja muiden sidosryhmien yhteyshenkilöiden tiedot säilytetään yhteistyön ajan, ja ne poistetaan, kun emme enää tarvitse niitä yhteydenpitoon.',
 							'Arctic AI Pulse -vastauksia säilytetään niin kauan kuin tarvitsemme niitä seurataksemme, miten näkemykset muuttuvat vuosien mittaan. Jokaisen puolivuotisraportin jälkeen poistamme avoimista vastauksista nimet ja muut tunnistettavat tiedot. Julkaisemme vain yhdistettyjä tuloksia, joista ketään ei voi tunnistaa.',
 						],
