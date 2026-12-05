@@ -345,9 +345,13 @@ const initials = (name: string) => {
 							<ul class="board">
 								{s.people.map((person) => (
 									<li>
-										<div class="avatar" aria-hidden="true">
-											{initials(person.name)}
-										</div>
+										{person.photo ? (
+											<img class="avatar" src={person.photo} alt="" width="480" height="600" loading="lazy" decoding="async" />
+										) : (
+											<div class="avatar" aria-hidden="true">
+												{initials(person.name)}
+											</div>
+										)}
 										<b>{person.name}</b>
 										{person.role && <span class="note">{person.role}</span>}
 									</li>

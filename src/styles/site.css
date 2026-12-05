@@ -937,7 +937,7 @@
 		}
 	}
 
-	/* ---------- the board: initials in a facet-cut tile until photos arrive ---------- */
+	/* ---------- the board: a greyscale portrait in a facet-cut tile, initials for a person without one ---------- */
 
 	.board {
 		display: grid;
@@ -948,14 +948,21 @@
 	.avatar {
 		display: grid;
 		place-content: center;
-		aspect-ratio: 1;
+		width: 100%;
+		aspect-ratio: 4 / 5;
 		margin-bottom: var(--s2);
 		background: linear-gradient(115deg, var(--arcai-navy) 55%, var(--arcai-blue) 135%);
 		color: var(--arcai-white);
 		font-size: 2rem;
 		font-weight: 700;
 		letter-spacing: 0.02em;
-		clip-path: polygon(0 0, 68% 0, 100% 38%, 100% 100%, 0 100%);
+		/* The same corner as on a square tile: 38% of the width down the side, which is 30.4% of this height. */
+		clip-path: polygon(0 0, 68% 0, 100% 30.4%, 100% 100%, 0 100%);
+	}
+
+	img.avatar {
+		height: auto;
+		object-fit: cover;
 	}
 
 	.board b {

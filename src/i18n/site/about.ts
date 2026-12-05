@@ -1,5 +1,8 @@
 import type { Page } from './types';
 
+/** A board member's portrait in `public/board/`. The pictures are made by `scripts/board-photos.py`, so that all are framed alike. */
+const portrait = (file: string) => `/board/${file}.webp`;
+
 export const about: { en: Page; fi: Page } = {
 	en: {
 		route: 'about',
@@ -95,13 +98,13 @@ export const about: { en: Page; fi: Page } = {
 				id: 'board',
 				heading: 'The board',
 				people: [
-					{ name: 'Elina Heikkinen', role: 'chair' },
-					{ name: 'Janne Ikola', role: 'vice chair' },
-					{ name: 'Satu Nikula', role: 'secretary' },
-					{ name: 'Teuvo Virsu', role: 'treasurer' },
-					{ name: 'Kari Vierimaa' },
+					{ name: 'Elina Heikkinen', role: 'chair', photo: portrait('elina-heikkinen') },
+					{ name: 'Janne Ikola', role: 'vice chair', photo: portrait('janne-ikola') },
+					{ name: 'Satu Nikula', role: 'secretary', photo: portrait('satu-nikula') },
+					{ name: 'Teuvo Virsu', role: 'treasurer', photo: portrait('teuvo-virsu') },
+					{ name: 'Kari Vierimaa', photo: portrait('kari-vierimaa') },
 					{ name: 'Pekka Salo' },
-					{ name: 'Petteri Heikkinen', role: 'deputy member' },
+					{ name: 'Petteri Heikkinen', role: 'deputy member', photo: portrait('petteri-heikkinen') },
 				],
 			},
 			{
@@ -216,13 +219,13 @@ export const about: { en: Page; fi: Page } = {
 				id: 'hallitus',
 				heading: 'Hallitus',
 				people: [
-					{ name: 'Elina Heikkinen', role: 'puheenjohtaja' },
-					{ name: 'Janne Ikola', role: 'varapuheenjohtaja' },
-					{ name: 'Satu Nikula', role: 'sihteeri' },
-					{ name: 'Teuvo Virsu', role: 'rahastonhoitaja' },
-					{ name: 'Kari Vierimaa' },
+					{ name: 'Elina Heikkinen', role: 'puheenjohtaja', photo: portrait('elina-heikkinen') },
+					{ name: 'Janne Ikola', role: 'varapuheenjohtaja', photo: portrait('janne-ikola') },
+					{ name: 'Satu Nikula', role: 'sihteeri', photo: portrait('satu-nikula') },
+					{ name: 'Teuvo Virsu', role: 'rahastonhoitaja', photo: portrait('teuvo-virsu') },
+					{ name: 'Kari Vierimaa', photo: portrait('kari-vierimaa') },
 					{ name: 'Pekka Salo' },
-					{ name: 'Petteri Heikkinen', role: 'varajäsen' },
+					{ name: 'Petteri Heikkinen', role: 'varajäsen', photo: portrait('petteri-heikkinen') },
 				],
 			},
 			{

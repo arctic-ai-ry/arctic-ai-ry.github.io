@@ -124,7 +124,12 @@ export type Section = Base &
 				/** The words before Kohtaa's logo in the small label under the programme, such as "Networking by". */
 				networking?: string;
 		  }
-		| { kind: 'board'; heading: string; people: { name: string; role?: string }[] }
+		| {
+				kind: 'board';
+				heading: string;
+				/** `photo` is a portrait in `public/board/` (480 × 600, made by `scripts/board-photos.py`). Without one the person is shown with initials. */
+				people: { name: string; role?: string; photo?: string }[];
+		  }
 		| {
 				kind: 'contacts';
 				cards: { title: string; email: string }[];
