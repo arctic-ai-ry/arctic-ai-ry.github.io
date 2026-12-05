@@ -379,7 +379,7 @@ export const week2028: { en: Page; fi: Page } = {
 				body: [
 					{
 						mail: [
-							'Fill in our interest form as it opens shortly or contact',
+							'Fill in our interest form or contact',
 							'puheenjohtaja@arcai.fi',
 							', and we will get back to you!',
 						],
@@ -472,7 +472,7 @@ export const week2028: { en: Page; fi: Page } = {
 				body: [
 					{
 						mail: [
-							'Täytä kiinnostuslomakkeemme sen avautuessa pian tai ota yhteyttä osoitteeseen',
+							'Täytä kiinnostuslomakkeemme tai ota yhteyttä osoitteeseen',
 							'puheenjohtaja@arcai.fi',
 							', niin palaamme asiaan!',
 						],

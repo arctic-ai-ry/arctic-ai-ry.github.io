@@ -8,13 +8,11 @@ import type { Link } from './types';
 const shared = {
 	/** Holvi ticket page for Arctic AI Night #1. */
 	night1Tickets: 'https://holvi.com/shop/arcticai/product/26f5ae64a183cf4b47c4ee1eaa71f23a/',
-	/** Arctic AI Week 2028 interest form. */
-	week2028: '',
 };
 
 /**
- * Addresses outside the site, in one place. The membership and volunteer forms and the
- * Arctic AI Pulse survey differ by language.
+ * Addresses outside the site, in one place. The membership and volunteer forms, the
+ * Arctic AI Pulse survey and the Arctic AI Week 2028 interest form differ by language.
  * If one of the shared addresses gets a Finnish version of its own, give it under `fi` after `...shared`.
  */
 export const forms = {
@@ -23,6 +21,8 @@ export const forms = {
 		volunteer: ui.en.volunteerFormUrl,
 		/** Arctic AI Pulse survey, English form. */
 		pulse: 'https://forms.gle/DHx5REmsQDRxi1Zd9',
+		/** Arctic AI Week 2028 interest form, English form. */
+		week2028: 'https://forms.gle/8RezQDCtAkFaq4T39',
 		...shared,
 	},
 	fi: {
@@ -30,6 +30,8 @@ export const forms = {
 		volunteer: ui.fi.volunteerFormUrl,
 		/** Arctic AI Pulse survey, Finnish form. */
 		pulse: 'https://forms.gle/kLPpPFHrMAyECZ5UA',
+		/** Arctic AI Week 2028 interest form, Finnish form. */
+		week2028: 'https://forms.gle/z5dRvxp2W1dfmNPW8',
 		...shared,
 	},
 };
