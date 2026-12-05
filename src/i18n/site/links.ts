@@ -7,7 +7,7 @@ import type { Link } from './types';
  */
 const shared = {
 	/** Holvi ticket page for Arctic AI Night #1. */
-	night1Tickets: '',
+	night1Tickets: 'https://holvi.com/shop/arcticai/product/26f5ae64a183cf4b47c4ee1eaa71f23a/',
 	/** Arctic AI Week 2028 interest form. */
 	week2028: '',
 	/** Arctic AI Pulse survey. */
