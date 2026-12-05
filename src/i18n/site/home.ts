@@ -188,7 +188,7 @@ export const home: { en: Page; fi: Page } = {
 				heading: 'Kaikilla tulisi olla tekoälyn perustaidot',
 				body: [
 					{
-						lead: 'Tekoälyn perustaitojen tulisi olla jokaisen kansalaistaito. Kukaan ei huolehdi siitä tänä päivänä. Me haluamme täyttää tämän aukon.',
+						lead: 'Tekoälyn perustaitojen tulisi olla jokaisen kansalaistaito. Kukaan ei huolehdi siitä nykyään. Me haluamme täyttää tämän aukon.',
 					},
 					'Olemme yhdistys ihmisille. Tapaamme, autamme toisiamme ja opimme yhdessä.',
 					{ links: [{ label: 'Tietoa meistä', to: 'about' }] },

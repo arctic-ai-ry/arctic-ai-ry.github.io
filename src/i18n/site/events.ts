@@ -423,7 +423,7 @@ export const week2028: { en: Page; fi: Page } = {
 			},
 			{
 				kind: 'block',
-				heading: 'Ideoita pöydällä',
+				heading: 'Esillä olevia ideoita',
 				body: [
 					{
 						list: [
@@ -439,7 +439,7 @@ export const week2028: { en: Page; fi: Page } = {
 			},
 			{
 				kind: 'block',
-				heading: 'Missä mennään suunnittelussa',
+				heading: 'Suunnittelun tilanne',
 				body: [
 					/* "Luonnos" is the status label of this page (Blueprint). */
 					'Meillä on vasta luonnos. Lopullinen päätös tehdään, kun mukana on riittävästi järjestäjiä, rahoittajia ja sponsoreita. Tähtäämme kevääseen 2028; tarkkoja päivämääriä ja tapahtumapaikkaa ei ole vielä lyöty lukkoon.',

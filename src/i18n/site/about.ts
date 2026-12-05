@@ -169,7 +169,7 @@ export const about: { en: Page; fi: Page } = {
 						list: [
 							['Autamme toisiamme.', 'Tule kysymyksen kanssa, jaa oppimasi.'],
 							['Avoin kaikille.', 'Aloittelijat ja ammattilaiset ovat yhtä tervetulleita.'],
-							['Puolueeton maaperä.', 'Kumppanit saavat näkyvyyttä, eivät koskaan suositustamme.'],
+							['Puolueeton toimija.', 'Kumppanit saavat näkyvyyttä, eivät koskaan suositustamme.'],
 							['Teemme, mitä opetamme.', 'Käytämme tekoälyä omassa työssämme ja kerromme, miten.'],
 							[
 								'Teemme yhteistyötä muiden kanssa.',

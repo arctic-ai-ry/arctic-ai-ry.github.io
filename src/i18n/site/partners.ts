@@ -169,7 +169,7 @@ export const partners: { en: Page; fi: Page } = {
 						values: ['–', '–', 'Kyllä', 'Kyllä'],
 					},
 					{ label: 'Ennakkotieto tapahtumista ja avoimista kumppanipaikoista', values: ['–', '–', 'Kyllä', 'Kyllä'] },
-					{ label: 'Nostettu paikka matchmakingissä, suunnitteilla vuodelle 2027', values: ['–', '–', 'Kyllä', 'Kyllä'] },
+					{ label: 'Korostettu näkyvyys matchmakingissä, suunnitteilla vuodelle 2027', values: ['–', '–', 'Kyllä', 'Kyllä'] },
 					{
 						label: 'Arctic AI Night -tapahtuma suunniteltuna kumppanin tekoälyteeman ympärille',
 						values: ['–', '–', '–', 'Kerran vuodessa'],
@@ -231,7 +231,7 @@ export const partners: { en: Page; fi: Page } = {
 							'Kumppani saa näkyvyyttä, mutta ei suositustamme.',
 							'Puheenvuorot tapahtumissamme ovat asiaa, eivät myyntipuheita.',
 							'Jäsentemme yhteystiedot eivät ole avoimia kumppaneille.',
-							'Työskentelemme ihmisten hyväksi, ja kumppanimme pääsevät auttamaan meitä tässä tavoitteessa; kumppaneilla on siis yhtäläinen sananvalta suuntaamme kuin muillakin jäsenillämme, ei enempää.',
+							'Työskentelemme ihmisten hyväksi, ja kumppanimme pääsevät auttamaan meitä tässä tavoitteessa; kumppaneilla on siis yhtäläinen sananvalta toimintaamme kuin muillakin jäsenillämme, ei enempää.',
 						],
 					},
 				],
