@@ -35,6 +35,11 @@ export const partners: { en: Page; fi: Page } = {
 						],
 					},
 					{ label: 'Organisation membership', values: ['Yes', 'Yes', 'Yes', 'Yes'] },
+					/* The same title and last day as the green band on the Volunteer page. */
+					{
+						label: 'Founding Contributor title when you support us by 31 December 2027',
+						values: ['Yes', 'Yes', 'Yes', 'Yes'],
+					},
 					{ label: 'Member prices at events', values: ['3 people', '10 people', '20 people', 'All staff'] },
 					{ label: 'Give talk or demo a product', values: ['–', '–', 'One a year', 'One a year'] },
 					{
@@ -151,6 +156,12 @@ export const partners: { en: Page; fi: Page } = {
 						],
 					},
 					{ label: 'Organisaatiojäsenyys', values: ['Kyllä', 'Kyllä', 'Kyllä', 'Kyllä'] },
+					/* The title "Founding Contributor" stays in English on the Finnish pages.
+					   \u2060 (word joiner) keeps the hyphen on the same line as "titteli". */
+					{
+						label: 'Founding Contributor -\u2060titteli, kun tuette yhdistystä 31.12.2027 mennessä',
+						values: ['Kyllä', 'Kyllä', 'Kyllä', 'Kyllä'],
+					},
 					{ label: 'Jäsenhinnat tapahtumiin', values: ['3 henkilöä', '10 henkilöä', '20 henkilöä', 'Koko henkilöstö'] },
 					{ label: 'Puheenvuoro tai tuotedemo', values: ['–', '–', 'Yksi vuodessa', 'Yksi vuodessa'] },
 					{
