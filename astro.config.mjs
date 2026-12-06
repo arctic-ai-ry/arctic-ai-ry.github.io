@@ -35,5 +35,13 @@ export default defineConfig({
     },
   },
   // Page not found is not a page for search engines, in either language.
-  integrations: [mdx(), icon(), sitemap({ filter: (page) => !page.endsWith('/404/') })]
+  // The service directory is still only "Coming soon", so the sitemap leaves it out too.
+  integrations: [
+    mdx(),
+    icon(),
+    sitemap({
+      filter: (page) =>
+        !page.endsWith('/404/') && !page.endsWith('/fi/palvelut/') && !page.endsWith('/en/services/'),
+    }),
+  ]
 });
