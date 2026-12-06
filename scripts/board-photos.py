@@ -36,6 +36,7 @@ PEOPLE = {
     "satu-nikula":       dict(file="satu_nikula.jpeg",      eye=618,   cx=424,    u=202.4),
     "teuvo-virsu":       dict(file="Teuvo Virsu.jpg",       eye=1420,  cx=1143.5, u=589),
     "kari-vierimaa":     dict(file="kari.jpg",              eye=63,    cx=76.5,   u=25.2),
+    "pekka-salo":        dict(file="pekka-salo.jpg",        eye=427,   cx=525,    u=135),
     "petteri-heikkinen": dict(file="petteri_heikkinen.jpg", eye=770,   cx=860,    u=326),
 }
 
