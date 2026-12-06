@@ -45,6 +45,88 @@ const languageHref = { [locale]: route ? Astro.url.pathname : home, [other]: get
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
+		{
+			cookieBannerOn && (
+				<script is:inline>
+					/* Consent starts denied, and this script does not contact Google. Tag Manager loads only after a yes. */
+					window.dataLayer = window.dataLayer || [];
+					function gtag() {
+						window.dataLayer.push(arguments);
+					}
+					gtag('consent', 'default', {
+						analytics_storage: 'denied',
+						ad_storage: 'denied',
+						ad_user_data: 'denied',
+						ad_personalization: 'denied',
+					});
+
+					const gtmId = 'GTM-NP7G79HZ';
+					let gtmLoaded = false;
+
+					const readChoice = () => {
+						try {
+							return localStorage.getItem('arcai-consent');
+						} catch {
+							return null;
+						}
+					};
+
+					const setConsent = (granted) => {
+						gtag('consent', 'update', {
+							analytics_storage: granted ? 'granted' : 'denied',
+							ad_storage: granted ? 'granted' : 'denied',
+							ad_user_data: granted ? 'granted' : 'denied',
+							ad_personalization: 'denied',
+						});
+					};
+
+					/* Google sets these on the host and on the parent domain. Both have to be cleared. */
+					const clearGoogleCookies = () => {
+						const host = location.hostname;
+						const domains = [''];
+						if (host) domains.push(host);
+						if (host.includes('.')) domains.push('.' + host);
+						const parts = host.split('.');
+						if (parts.length > 2) domains.push('.' + parts.slice(-2).join('.'));
+						const secure = location.protocol === 'https:' ? '; Secure' : '';
+						for (const part of document.cookie.split(';')) {
+							const name = part.split('=')[0].trim();
+							if (!/^(_ga|_gid|_gat|_gcl_)/.test(name)) continue;
+							for (const domain of domains) {
+								const domainAttr = domain ? '; domain=' + domain : '';
+								document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + domainAttr + secure;
+							}
+						}
+					};
+
+					const loadGtm = () => {
+						setConsent(true);
+						if (gtmLoaded) return;
+						gtmLoaded = true;
+						(function (w, d, s, l, i) {
+							w[l] = w[l] || [];
+							w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+							var f = d.getElementsByTagName(s)[0],
+								j = d.createElement(s),
+								dl = l != 'dataLayer' ? '&l=' + l : '';
+							j.async = true;
+							j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+							f.parentNode.insertBefore(j, f);
+						})(window, document, 'script', 'dataLayer', gtmId);
+					};
+
+					if (readChoice() === 'yes') loadGtm();
+
+					document.addEventListener('arcai:consent', (event) => {
+						if (event.detail === 'yes') loadGtm();
+						else {
+							setConsent(false);
+							clearGoogleCookies();
+						}
+					});
+				</script>
+			)
+		}
 		<!-- "only light" asks browsers not to repaint the page dark on their own (forced dark mode). -->
 		<meta name="color-scheme" content="only light" />
 		<meta name="theme-color" content="#fefefe" />

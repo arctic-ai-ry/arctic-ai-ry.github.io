@@ -211,8 +211,8 @@ export const site = {
 	},
 };
 
-/** The cookie consent banner is built but stays off until Google Analytics is added. */
-export const cookieBannerOn = false;
+/** The cookie banner and Google Analytics go on together. The tag still loads only after a yes. */
+export const cookieBannerOn = true;
 
 export type SiteText = Omit<(typeof site)['en'], 'locale'> & { locale: 'en' | 'fi' };
 

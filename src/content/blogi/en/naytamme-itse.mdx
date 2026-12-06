@@ -1,6 +1,6 @@
 ---
 title: "How the first version of the Association’s website was built"
-description: "How we built the site without a publishing system and without cookies."
+description: "How we built the site without a publishing system. Google Analytics starts only if the visitor accepts cookies."
 pubDate: 2026-11-02
 locale: en
 kind: association
@@ -11,17 +11,17 @@ import PublishFlow from '../../../components/PublishFlow.astro';
 
 Arctic AI Association ry was founded in Oulu on 14 October 2026. The site at arcai.fi was the first thing we made ourselves.
 
-We wanted a page that loads quickly and works from the keyboard. We also wanted no cookies, because then there is no cookie banner to click away. Money was tight, and a publishing-system licence or a server of our own would have been wasted while there is still so little to publish. The texts are files in a git repository. If something goes wrong, the previous version is still there. There is no login, so there are no admin accounts either.
+We wanted a page that loads quickly and works from the keyboard. Money was tight, and a publishing-system licence or a server of our own would have been wasted while there is still so little to publish. The texts are files in a git repository. If something goes wrong, the previous version is still there. There is no login, so there are no admin accounts either.
 
 The page is ordinary HTML and CSS. The typeface Familjen Grotesk is bundled with the site, and the browser does not fetch it from anywhere else. Headings, the menu and the footer are marked so that a screen reader and the keyboard can find them. Focus is visible, and the language is set to Finnish or English. The aurora moves in the background. If a visitor has asked the browser for less motion, the animation does not start.
 
-There is no visitor tracking. GitHub Pages may still write the IP address and browser type into its own logs, so that the service stays up. Those logs are not combined with the member register. The detail is in the [privacy notice](/en/privacy).
+Visitor tracking is Google Analytics. It starts only if the visitor accepts cookies. Nothing is measured before that, and no cookies are set. The choice can be changed from Cookie settings at the bottom of every page. GitHub Pages may still write the IP address and browser type into its own logs, so that the service stays up. Those logs are not combined with the member register. The detail is in the [privacy notice](/en/privacy).
 
 ## How the page is built
 
 The generator is [Astro 7](https://astro.build/). The look comes from [Tailwind CSS](https://tailwindcss.com/) v4, with the colours and the typeface in one stylesheet. Finnish is the default, and English is at `/en/`. Opening arcai.fi on its own lands you on the Finnish home page. The menus, the rules and the privacy notice are written in TypeScript, so the two languages stay in the same order. This piece is a Markdown file in the same folder.
 
-Icons are drawn as SVG during the build, and the sitemap is produced then too. The only script in the browser is the aurora. It does not send anything to a server.
+Icons are drawn as SVG during the build, and the sitemap is produced then too. The aurora does not send anything to a server. Google Analytics is loaded only after the visitor accepts.
 
 Publishing happens on GitHub. The source is at [github.com/arctic-ai-ry/arctic-ai-ry.github.io](https://github.com/arctic-ai-ry/arctic-ai-ry.github.io). When a change reaches the `main` branch, Actions starts the workflow *Deploy to GitHub Pages*. The build runs on Node.js 24 and the result goes to GitHub Pages. The association’s code is not running on the server at the moment someone opens a page. The browser receives a finished page.
 
@@ -41,7 +41,7 @@ The code, the structure, the wording and the privacy notice were drafted with la
 
 The Finnish and English of the home page went through several drafts. Membership fees, the board, the founding date and the business ID were checked against the association’s own papers. On those points we did not trust the model’s suggestion.
 
-The privacy notice was published on 2 November 2026. It rests on the GDPR and the Finnish Associations Act. It covers the member list, accounting vouchers, the membership relationship, consent where it is needed, and the data subject’s rights. It also says that the site does not set cookies. The association is the controller, and the contact is the chair of the board. A smooth sentence does not help if the notice does not match what we actually do with the data.
+The privacy notice was published on 2 November 2026. It rests on the GDPR and the Finnish Associations Act. It covers the member list, accounting vouchers, the membership relationship, consent where it is needed, and the data subject’s rights. It also says that Google Analytics sets cookies only with consent. The association is the controller, and the contact is the chair of the board. A smooth sentence does not help if the notice does not match what we actually do with the data.
 
 ## We show our own work
 
