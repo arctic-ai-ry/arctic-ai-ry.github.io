@@ -17,7 +17,6 @@ export default defineConfig({
     '/en/vapaaehtoiset': '/en/volunteers',
     '/en/saannot': '/en/rules',
     '/en/tietosuoja': '/en/privacy',
-    '/en/palvelut': '/en/services',
     '/en/blogi': '/en/blog',
     '/en/blogi/[slug]': '/en/blog/[slug]',
     // The media page became part of Contact and media.
@@ -35,13 +34,11 @@ export default defineConfig({
     },
   },
   // Page not found is not a page for search engines, in either language.
-  // The service directory is still only "Coming soon", so the sitemap leaves it out too.
   integrations: [
     mdx(),
     icon(),
     sitemap({
-      filter: (page) =>
-        !page.endsWith('/404/') && !page.endsWith('/fi/palvelut/') && !page.endsWith('/en/services/'),
+      filter: (page) => !page.endsWith('/404/'),
     }),
   ]
 });

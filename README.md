@@ -2,7 +2,7 @@
 
 [Arctic AI Association ry](https://arcai.fi) – yhdistyksen verkkosivut ([arcai.fi](https://arcai.fi), julkaisu GitHub Pagesissa).
 
-Staattinen Astro-sivusto: etusivu, vapaaehtoiset, palveluluettelo, blogi, säännöt, tietosuoja ja sivukartta suomeksi ja englanniksi.
+Staattinen Astro-sivusto: etusivu, vapaaehtoiset, blogi, säännöt, tietosuoja ja sivukartta suomeksi ja englanniksi.
 
 ## Teknologia
 
@@ -40,14 +40,14 @@ Konfiguroitu `astro.config.mjs` → `integrations`:
 
 ```
 src/
-  components/     Landing, Volunteers, Palveluluettelo, BlogIndex, BlogPost, Rules, SiteMap
+  components/     Landing, Volunteers, BlogIndex, BlogPost, Rules, SiteMap
                   Button (brändin painike), PageTitle (Archivo-otsikko ja väkänen),
                   TickBand (tumma nauha ja rastitetut ruudut), CtaBand (vihreä toimintanauha),
                   AuroraBackground (revontulitausta)
   layouts/        Layout.astro (ylävalikko, alatunniste, sivukartta)
   i18n/           ui.ts (tekstit fi, en), pages.ts (sivujen osoitteet: fi/vapaaehtoiset ↔ en/volunteers)
-  lib/            sitemap.ts (ylävalikko ja sivukartta yhdestä paikasta), blog.ts, palvelut.ts
-  content/        blogi/, palvelut/ (palveluluettelon kortit, ohje OHJE.md)
+  lib/            sitemap.ts (ylävalikko ja sivukartta yhdestä paikasta), blog.ts
+  content/        blogi/
   pages/          index.astro → /fi/, fi/*.astro, en/*.astro
   styles/         global.css, arcai/ (design systemin tokens.css ja buttons.css muuttamattomina)
 public/
@@ -69,10 +69,6 @@ viisi väriä, Archivo 900 / 125 % sivuotsikoissa, Familjen Grotesk muussa tekst
 - Verkossa vihreä nauha on linkki. Tämä poikkeaa painotuotteista, joissa nauha vain osoittaa osoitteeseen.
 - Alatunnisteessa on fasettikulma, vaikka sivulla on myös revontulitausta. Design system erottaa nämä toisistaan; tässä ne ovat sivun eri päissä.
 - Fontit tulevat npm-paketeista (`@fontsource-variable/*`), ei Google Fontsista, jotta sivu ei tee pyyntöjä kolmansille osapuolille.
-
-## Palveluluettelo
-
-Jäsenyritysten, muiden yleishyödyllisten toimijoiden ja yhteistyökumppaneiden kortit ovat tiedostoja kansiossa `src/content/palvelut/`. Täyttöohje on samassa kansiossa: [`OHJE.md`](src/content/palvelut/OHJE.md).
 
 ## Kehitys
 

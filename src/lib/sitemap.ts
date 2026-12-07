@@ -27,7 +27,6 @@ export function mainMenu(copy: SiteCopy): SiteLink[] {
 	return [
 		{ label: copy.sections.activity.label, href: sectionUrl(copy, 'activity') },
 		{ label: copy.volunteerNav, href: pageUrl(copy, 'vapaaehtoiset'), page: 'vapaaehtoiset' },
-		{ label: copy.directoryNav, href: pageUrl(copy, 'palvelut'), page: 'palvelut' },
 		{ label: copy.blogLabel, href: pageUrl(copy, 'blogi'), page: 'blogi' },
 	];
 }
@@ -56,10 +55,7 @@ export function siteGroups(copy: SiteCopy): SiteGroup[] {
 		},
 		{
 			heading: groups.content,
-			links: [
-				{ label: copy.directoryNav, href: pageUrl(copy, 'palvelut'), page: 'palvelut' },
-				{ label: copy.blogLabel, href: pageUrl(copy, 'blogi'), page: 'blogi' },
-			],
+			links: [{ label: copy.blogLabel, href: pageUrl(copy, 'blogi'), page: 'blogi' }],
 		},
 		{
 			heading: groups.info,

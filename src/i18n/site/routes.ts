@@ -20,7 +20,6 @@ export const routes = {
 	rules: { en: 'rules', fi: 'saannot' },
 	privacy: { en: 'privacy', fi: 'tietosuoja' },
 	siteMap: { en: 'site-map', fi: 'sivukartta' },
-	services: { en: 'services', fi: 'palvelut' },
 } as const satisfies Record<string, { en: string; fi: string }>;
 
 export type RouteKey = keyof typeof routes;
