@@ -40,19 +40,18 @@ Konfiguroitu `astro.config.mjs` → `integrations`:
 
 ```
 src/
-  components/     site/ (sivujen osat: PageView, Sections, Hero, BlogList, BlogArticle ja muut),
-                  Button (brändin painike), AuroraBackground (revontulitausta),
-                  PublishFlow (blogikirjoituksen kaavio)
-  layouts/        Site.astro (ylävalikko ja alatunniste)
-  i18n/           site/ (sivujen tekstit ja osoitteet, fi ja en samassa tiedostossa),
-                  ui.ts (yhteiset lyhyet tekstit ja lomakkeiden osoitteet), rules.ts (säännöt)
-  lib/            site.ts (kieli ja osoitteet), blog.ts, mediaKit.ts
+  components/     Landing, Volunteers, BlogIndex, BlogPost, Rules, SiteMap
+                  Button (brändin painike), PageTitle (Archivo-otsikko ja väkänen),
+                  TickBand (tumma nauha ja rastitetut ruudut), CtaBand (vihreä toimintanauha),
+                  AuroraBackground (revontulitausta)
+  layouts/        Layout.astro (ylävalikko, alatunniste, sivukartta)
+  i18n/           ui.ts (tekstit fi, en), pages.ts (sivujen osoitteet: fi/vapaaehtoiset ↔ en/volunteers)
+  lib/            sitemap.ts (ylävalikko ja sivukartta yhdestä paikasta), blog.ts
   content/        blogi/
-  media-kit/      mediapaketin tiedostot design systemistä (scripts/sync-media-kit.mjs)
   pages/          index.astro → /fi/, fi/*.astro, en/*.astro
-  styles/         site.css, global.css, arcai/ (design systemin tokens.css ja buttons.css muuttamattomina)
+  styles/         global.css, arcai/ (design systemin tokens.css ja buttons.css muuttamattomina)
 public/
-  brand/          logot ja rastit SVG-tiedostoina (design systemistä)
+  brand/          logot, väkäset, nuoli ja fasetit SVG-tiedostoina (design systemistä)
   favicon.svg     logo (tunnus ja sanamerkki) neliönä
   logo.png, mark.png   vanhat rasterilogot, eivät enää käytössä sivuilla
 .github/workflows/deploy.yml
