@@ -1,0 +1,32 @@
+---
+/**
+ * A small flag that stands for a language: Finland's for Finnish, the United Kingdom's for English.
+ * Drawn here, because flag emoji do not show on Windows. It is decoration: the words beside it say the language.
+ * The Union Jack is simplified (its red diagonals run down the middle) and cut at the sides to the Finnish flag's shape,
+ * so the two are the same size side by side.
+ */
+import type { TalkLang } from '../../i18n/site/types';
+
+interface Props {
+	lang: TalkLang;
+}
+
+const { lang } = Astro.props;
+---
+
+{
+	lang === 'fi' ? (
+		<svg class="flag" viewBox="0 0 18 11" aria-hidden="true">
+			<path fill="#fff" d="M0 0h18v11H0z" />
+			<path fill="#002f6c" d="M5 0h3v4h10v3H8v4H5V7H0V4h5z" />
+		</svg>
+	) : (
+		<svg class="flag" viewBox="5.5 0 49 30" aria-hidden="true">
+			<path fill="#012169" d="M0 0h60v30H0z" />
+			<path stroke="#fff" stroke-width="6" d="m0 0 60 30M60 0 0 30" />
+			<path stroke="#c8102e" stroke-width="2" d="m0 0 60 30M60 0 0 30" />
+			<path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60" />
+			<path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60" />
+		</svg>
+	)
+}

@@ -3,9 +3,11 @@
  * Draws a page from its list of sections. Each kind of section is drawn the same way on every page,
  * which is what keeps the pages looking like one site.
  */
+import { siteText } from '../../i18n/site/common';
 import Bits from './Bits.astro';
 import Btn from './Btn.astro';
 import Entry from './Entry.astro';
+import Flag from './Flag.astro';
 import Go from './Go.astro';
 import Hero from './Hero.astro';
 import MailBlock from './MailBlock.astro';
@@ -19,6 +21,7 @@ interface Props {
 	sections: Section[];
 }
 
+const t = siteText(Astro.currentLocale);
 const sections = shownSections(Astro.props.sections);
 const last = sections[sections.length - 1];
 /* Partner events of different sizes in the week figure, each as [columns, rows] in a grid of half days.
@@ -320,7 +323,50 @@ const initials = (name: string) => {
 									{s.rows.map((row) => (
 										<li>
 											<time>{row.time}</time>
-											<p class:list={[row.who && 'is-talk']}>{row.who && <strong>{row.who}</strong>}{row.text}</p>
+											{row.talk ? (
+												<div class="talk">
+													{/* Every row answers "what happens at this time" first, so a talk opens with its title
+													    and the speaker comes under it. The whole programme is set in one size of type:
+													    the time and what happens in a talk slot are bold, everything else is regular.
+													    The tags stand on the speaker's line, after the name where they fit and under it where they do not.
+													    Each is a word and a flag; the sentence that explains it shows on hover, focus or a tap,
+													    and is what a screen reader reads. */}
+													<p class="talk__title">{row.talk.title}</p>
+													<div class="talk__head">
+														<p class="talk__by">
+															{row.whoHref ? (
+																<a class="talk__who" href={row.whoHref} target="_blank" rel="noopener">
+																	{row.who}
+																	<span class="sr-only"> LinkedIn {t.newTab}</span>
+																</a>
+															) : (
+																row.who
+															)}{row.text}
+														</p>
+														{s.talkTags && (
+															<ul class="talk__tags">
+																{([['spoken', row.talk.spoken], ['slides', row.talk.slides]] as const).map(([what, lang]) => (
+																	<li class="tag tag--quiet" tabindex="0" data-tip={s.talkTags![what].tip[lang]}>
+																		<span aria-hidden="true">{s.talkTags![what].label}</span>
+																		<Flag lang={lang} />
+																		<span class="sr-only">{s.talkTags![what].tip[lang]}</span>
+																	</li>
+																))}
+															</ul>
+														)}
+													</div>
+													{/* The description is the summary itself: one line when closed, all of it when open.
+													    So it opens without JavaScript, and the whole text is there for a screen reader and for a search of the page. */}
+													<details class="talk__more">
+														<summary>
+															<span class="talk__about">{row.talk.about}</span>
+															<i class="talk__plus" aria-hidden="true" />
+														</summary>
+													</details>
+												</div>
+											) : (
+												<p class:list={[row.who && 'is-talk']}>{row.who && <strong>{row.who}</strong>}{row.text}</p>
+											)}
 										</li>
 									))}
 								</ol>

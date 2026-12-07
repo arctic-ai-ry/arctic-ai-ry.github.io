@@ -890,8 +890,9 @@
 		font-variant-numeric: tabular-nums;
 	}
 
+	/* A talk slot without its details yet: bold like a talk's title, in the same size as the rest. */
 	.sched .is-talk {
-		font-size: var(--t-lead);
+		font-weight: 700;
 	}
 
 	/* ---------- a timeline with a few points ---------- */
@@ -1624,10 +1625,13 @@
 
 	/* ---------- under the programme: the ticket button on the left, the networking label on the right ---------- */
 
+	/* Side by side the two stand at the row's ends. Where the label does not fit beside the button
+	   it moves under it and starts from the left edge, like the button. */
 	.sched-foot {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
+		justify-content: space-between;
 		gap: var(--s4);
 		margin-top: var(--s5);
 	}
@@ -1641,7 +1645,6 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.75rem;
-		margin-left: auto;
 		padding: 0.625rem 1rem;
 		background: var(--arcai-white);
 		box-shadow: inset 0 0 0 1px var(--arcai-rule);
@@ -1773,6 +1776,184 @@
 		margin: 0;
 		line-height: 1.4;
 		text-wrap: pretty;
+	}
+}
+
+@layer components {
+	/* ---------- a talk in an event's programme: the speaker, the title in full, two language tags,
+	   and the description, which shows its first line and opens from the plus ---------- */
+	.talk {
+		display: grid;
+		gap: 0.25rem;
+		min-width: 0;
+		max-width: 44rem;
+	}
+
+	/* The speaker's name leads to their LinkedIn profile, so it is underlined. */
+	.talk__who {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1.5px;
+		text-underline-offset: 0.2em;
+	}
+
+	.talk__who:hover {
+		color: var(--arcai-blue);
+		text-decoration-thickness: 2px;
+	}
+
+	/* The speaker and the talk's tags: on one line where the tags fit after the name, the tags under it where they do not. */
+	.talk__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--s1) var(--s3);
+	}
+
+	/* The title is as large and as bold as the time beside it. */
+	.talk__title {
+		font-weight: 700;
+		text-wrap: balance;
+	}
+
+	.talk__more {
+		margin-top: 0.25rem;
+	}
+
+	.talk__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s1);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.talk__tags > .tag {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45em;
+		cursor: help;
+	}
+
+	/* What the tag means, shown under it on hover, on keyboard focus and on a tap. */
+	.talk__tags > .tag::after {
+		content: attr(data-tip);
+		position: absolute;
+		z-index: 5;
+		top: calc(100% + 0.4rem);
+		left: 0;
+		width: max-content;
+		max-width: 14rem;
+		padding: 0.35rem 0.6rem;
+		background: var(--arcai-navy);
+		color: var(--arcai-white);
+		font-weight: 500;
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+	}
+
+	.talk__tags > .tag:hover::after,
+	.talk__tags > .tag:focus::after {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	/* The last tag's text opens to the left, so it stays on a narrow screen. */
+	.talk__tags > .tag:last-child::after {
+		left: auto;
+		right: 0;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.talk__tags > .tag::after {
+			transition: opacity 150ms linear, visibility 150ms linear;
+		}
+	}
+
+	.flag {
+		flex: none;
+		width: 1.35em;
+		height: auto;
+		outline: 1px solid var(--rule2);
+	}
+
+	.talk__more > summary {
+		display: grid;
+		grid-template-columns: minmax(0, auto) auto;
+		justify-content: start;
+		align-items: start;
+		gap: var(--s2);
+		list-style: none;
+		cursor: pointer;
+	}
+
+	.talk__more > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.talk__about {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--arcai-text-quiet);
+	}
+
+	.talk__more[open] .talk__about {
+		white-space: normal;
+		text-wrap: pretty;
+	}
+
+	/* The plus: two bars in a framed square; the upright bar goes when the description is open. */
+	.talk__plus {
+		position: relative;
+		width: 1.5rem;
+		height: 1.5rem;
+		margin-top: 0.05rem;
+		box-shadow: inset 0 0 0 1.5px var(--arcai-navy);
+		color: var(--arcai-navy);
+	}
+
+	.talk__plus::before,
+	.talk__plus::after {
+		content: "";
+		position: absolute;
+		inset: 50% auto auto 50%;
+		width: 0.7rem;
+		height: 2px;
+		background: currentColor;
+		transform: translate(-50%, -50%);
+	}
+
+	.talk__plus::after {
+		transform: translate(-50%, -50%) rotate(90deg);
+	}
+
+	.talk__more[open] .talk__plus::after {
+		transform: translate(-50%, -50%) rotate(0deg);
+	}
+
+	.talk__more > summary:hover .talk__plus {
+		background: var(--arcai-navy);
+		color: var(--arcai-white);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.talk__plus::after {
+			transition: transform 300ms var(--arcai-ease-snap);
+		}
+	}
+
+	@media print {
+		.talk__about {
+			white-space: normal;
+		}
+
+		.talk__plus {
+			display: none;
+		}
 	}
 }
 

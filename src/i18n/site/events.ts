@@ -205,15 +205,55 @@ export const night1: { en: Page; fi: Page } = {
 				heading: 'Programme',
 				rows: [
 					{ time: '17:30', text: 'Doors open, networking' },
-					{ time: '18:00', who: 'Karoliina Kemppainen', text: ', Traficom. Title and description coming shortly.' },
-					{ time: '18:30', who: 'Sirkku Tahvanainen', text: '. Title and description coming shortly.' },
+					{
+						time: '18:00',
+						who: 'Karoliina Kemppainen',
+						whoHref: 'https://www.linkedin.com/in/karoliinakemppainen/',
+						text: ', Traficom',
+						talk: {
+							title: 'Securing the Age of AI: Models, Safety and Sovereignty',
+							about:
+								'As AI becomes a critical part of our digital infrastructure, ensuring its security, safety and sovereignty is increasingly important. This talk explores security challenges in AI models, emerging threats to AI systems, and the strategic importance of maintaining control, trust and independence in the AI ecosystem.',
+							spoken: 'fi',
+							slides: 'en',
+						},
+					},
+					{
+						time: '18:30',
+						who: 'Sirkku Tahvanainen',
+						whoHref: 'https://www.linkedin.com/in/sirkku-tahvanainen-735588113/',
+						text: '',
+						talk: {
+							title: 'AI Education in Finnish Schools',
+							about:
+								'This talk introduces Generation AI, a research project that explores how to teach students about AI’s possibilities, risks and impact on society. The project conducts research and develops free educational apps and learning materials. During the talk, we’ll try out some of the apps together.',
+							spoken: 'en',
+							slides: 'en',
+						},
+					},
 					{ time: '18:50', text: 'Short break' },
-					{ time: '19:00', who: 'Janne Ikola', text: ', Verstos. Title and description coming shortly.' },
+					{
+						time: '19:00',
+						who: 'Janne Ikola',
+						whoHref: 'https://www.linkedin.com/in/janneikola/',
+						text: ', Verstos',
+						talk: {
+							title: 'Programmable Organization',
+							about:
+								"In this talk, Janne explains how a programmable organization leverages AI through a company's shared knowledge base as well as team- and task-specific skill files. When skill files are developed collaboratively and lessons learned from projects are stored in a shared memory used by AI, organizational learning accelerates and accumulated expertise is immediately available for the next contributors and projects.",
+							spoken: 'fi',
+							slides: 'en',
+						},
+					},
 					{ time: '19:45', text: 'Short break' },
 					{ time: '20:00', who: 'To be confirmed', text: '' },
 					{ time: '20:30', text: 'Networking' },
 					{ time: '21:00', text: 'The evening ends' },
 				],
+				talkTags: {
+					spoken: { label: 'Talk', tip: { fi: 'The talk is given in Finnish', en: 'The talk is given in English' } },
+					slides: { label: 'Slides', tip: { fi: 'The slides are in Finnish', en: 'The slides are in English' } },
+				},
 				button: ticket,
 				networking: 'Networking by',
 			},
@@ -264,15 +304,55 @@ export const night1: { en: Page; fi: Page } = {
 				heading: 'Ohjelma',
 				rows: [
 					{ time: '17.30', text: 'Ovet aukeavat, verkostoitumista' },
-					{ time: '18.00', who: 'Karoliina Kemppainen', text: ', Traficom. Otsikko ja kuvaus julkaistaan pian.' },
-					{ time: '18.30', who: 'Sirkku Tahvanainen', text: '. Otsikko ja kuvaus julkaistaan pian.' },
+					{
+						time: '18.00',
+						who: 'Karoliina Kemppainen',
+						whoHref: 'https://www.linkedin.com/in/karoliinakemppainen/',
+						text: ', Traficom',
+						talk: {
+							title: 'Tekoälyn aikakauden turvaaminen: mallit, turvallisuus ja suvereniteetti',
+							about:
+								'Tekoälystä on tulossa kriittinen osa digitaalista infrastruktuuriamme, minkä vuoksi sen tietoturvan, turvallisuuden ja suvereniteetin varmistaminen on yhä tärkeämpää. Puheenvuorossa käsitellään tekoälymallien tietoturvahaasteita, tekoälyjärjestelmiin kohdistuvia uusia uhkia sekä hallinnan, luottamuksen ja riippumattomuuden ylläpitämisen strategista merkitystä tekoälyekosysteemissä.',
+							spoken: 'fi',
+							slides: 'en',
+						},
+					},
+					{
+						time: '18.30',
+						who: 'Sirkku Tahvanainen',
+						whoHref: 'https://www.linkedin.com/in/sirkku-tahvanainen-735588113/',
+						text: '',
+						talk: {
+							title: 'Tekoälykasvatus suomalaisissa kouluissa',
+							about:
+								'Puheenvuorossa esitellään Generation AI -tutkimushanke, jossa tutkitaan, miten oppilaille voidaan opettaa tekoälyn mahdollisuuksia, riskejä ja yhteiskunnallisia vaikutuksia. Hanke tekee tutkimusta sekä kehittää maksuttomia opetussovelluksia ja oppimateriaaleja. Puheenvuoron aikana kokeilemme muutamia sovelluksia yhdessä.',
+							spoken: 'en',
+							slides: 'en',
+						},
+					},
 					{ time: '18.50', text: 'Lyhyt tauko' },
-					{ time: '19.00', who: 'Janne Ikola', text: ', Verstos. Otsikko ja kuvaus julkaistaan pian.' },
+					{
+						time: '19.00',
+						who: 'Janne Ikola',
+						whoHref: 'https://www.linkedin.com/in/janneikola/',
+						text: ', Verstos',
+						talk: {
+							title: 'Ohjelmoitava organisaatio',
+							about:
+								'Puheenvuorossa Janne avaa, miten ohjelmoitava organisaatio hyödyntää tekoälyä yrityksen yhteisen tietopohjan sekä tiimi- ja tehtäväkohtaisten taitotiedostojen avulla. Kun taitotiedostoja kehitetään yhdessä ja projektien opit tallentuvat tekoälyn käyttämään yhteiseen muistiin, organisaation oppiminen nopeutuu ja kertynyt osaaminen on heti seuraavien tekijöiden ja projektien käytettävissä.',
+							spoken: 'fi',
+							slides: 'en',
+						},
+					},
 					{ time: '19.45', text: 'Lyhyt tauko' },
 					{ time: '20.00', who: 'Vahvistetaan myöhemmin', text: '' },
 					{ time: '20.30', text: 'Verkostoitumista' },
 					{ time: '21.00', text: 'Ilta päättyy' },
 				],
+				talkTags: {
+					spoken: { label: 'Puhe', tip: { fi: 'Puheenvuoro pidetään suomeksi', en: 'Puheenvuoro pidetään englanniksi' } },
+					slides: { label: 'Kalvot', tip: { fi: 'Kalvot ovat suomeksi', en: 'Kalvot ovat englanniksi' } },
+				},
 				button: ticketFi,
 				networking: 'Verkostoitumisen mahdollistaa',
 			},

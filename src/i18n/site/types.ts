@@ -58,6 +58,17 @@ export interface Card {
 	links?: Link[];
 }
 
+export type TalkLang = 'fi' | 'en';
+
+/** What a speaker talks about in an event's programme: the title is always shown, the description opens from a plus.
+    `spoken` is the language the talk is given in, `slides` the language of its material. */
+export interface Talk {
+	title: string;
+	about: string;
+	spoken: TalkLang;
+	slides: TalkLang;
+}
+
 interface Base {
 	id?: string;
 	/** Left out of the page until switched on. */
@@ -119,7 +130,11 @@ export type Section = Base &
 		| {
 				kind: 'schedule';
 				heading: string;
-				rows: { time: string; who?: string; text: string }[];
+				/** `whoHref`: the speaker's LinkedIn profile; the name becomes a link to it. */
+				rows: { time: string; who?: string; whoHref?: string; text: string; talk?: Talk }[];
+				/** The language tags of a talk: the word on the tag ("Talk", "Slides"), which a flag follows,
+				    and the sentence that explains it for each language ("The talk is given in Finnish"). */
+				talkTags?: Record<'spoken' | 'slides', { label: string; tip: Record<TalkLang, string> }>;
 				button?: Link;
 				/** The words before Kohtaa's logo in the small label under the programme, such as "Networking by". */
 				networking?: string;
