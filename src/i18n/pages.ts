@@ -9,6 +9,7 @@ export const englishPageNames = {
 	vapaaehtoiset: 'volunteers',
 	saannot: 'rules',
 	tietosuoja: 'privacy',
+	palvelut: 'services',
 	blogi: 'blog',
 	sivukartta: 'site-map',
 	medialle: 'media',

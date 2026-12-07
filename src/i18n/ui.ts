@@ -104,6 +104,18 @@ export interface SiteCopy {
 	blogPartnerHeading: string;
 	blogOwnLabel: string;
 	blogPartnerLabel: string;
+	directoryNav: string;
+	directoryTitle: string[];
+	directoryPageTitle: string;
+	directoryLead: string;
+	directoryDescription: string;
+	directoryCompanies: string;
+	directoryPublic: string;
+	directoryPartners: string;
+	directoryVisit: string;
+	directoryEmpty: string;
+	directoryHowTitle: string;
+	directoryHow: string;
 	volunteerNav: string;
 	volunteerBrief: string;
 	volunteerLink: string;
@@ -302,6 +314,21 @@ export const ui: Record<Locale, SiteCopy> = {
 		blogPartnerHeading: 'Kumppaneiden kirjoitukset',
 		blogOwnLabel: 'Yhdistys',
 		blogPartnerLabel: 'Kumppani',
+		directoryNav: 'Palvelut',
+		directoryTitle: ['Palvelut'],
+		directoryPageTitle: 'Palveluluettelo',
+		directoryLead:
+			'Palveluluettelo esittelee yhdistyksen yritys- ja yhteisöjäsenet, kumppanit sekä heidän palvelunsa.',
+		directoryDescription:
+			'Arctic AI Association ry:n palveluluettelo: yhdistyksen yritys- ja yhteisöjäsenet, kumppanit sekä heidän palvelunsa.',
+		directoryCompanies: 'Yritykset',
+		directoryPublic: 'Muut yleishyödylliset toimijat',
+		directoryPartners: 'Yhteistyökumppanit',
+		directoryVisit: 'Sivusto',
+		directoryEmpty: 'Tulossa pian!',
+		directoryHowTitle: 'Näin pääset luetteloon',
+		directoryHow:
+			'Tiedot kysyttiin jäsenhakemuslomakkeella. Jos haluat lisätä tietosi myöhemmin, ota yhteyttä hallitukseen.',
 		volunteerNav: 'Vapaaehtoiset',
 		volunteerBrief: 'Etsimme vapaaehtoisia tapahtumiin, tapaamisiin ja viestintään.',
 		volunteerLink: 'Tule vapaaehtoiseksi',
@@ -534,6 +561,21 @@ export const ui: Record<Locale, SiteCopy> = {
 		blogPartnerHeading: 'From partners',
 		blogOwnLabel: 'Association',
 		blogPartnerLabel: 'Partner',
+		directoryNav: 'Services',
+		directoryTitle: ['Services'],
+		directoryPageTitle: 'Service directory',
+		directoryLead:
+			'The service directory introduces the association’s corporate and organisational members, its partners, and their services.',
+		directoryDescription:
+			'Service directory of Arctic AI Association ry: the association’s corporate and organisational members, its partners, and their services.',
+		directoryCompanies: 'Companies',
+		directoryPublic: 'Other nonprofit organisations',
+		directoryPartners: 'Partners',
+		directoryVisit: 'Website',
+		directoryEmpty: 'Coming soon!',
+		directoryHowTitle: 'How to be listed',
+		directoryHow:
+			'This information was collected on the membership form. If you would like to add yours later, please contact the board.',
 		volunteerNav: 'Volunteer',
 		volunteerBrief: 'We are looking for volunteers for events, meetups and communication.',
 		volunteerLink: 'Become a volunteer',
