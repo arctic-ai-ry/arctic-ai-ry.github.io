@@ -2,7 +2,7 @@
 
 [Arctic AI Association ry](https://arcai.fi) – yhdistyksen verkkosivut ([arcai.fi](https://arcai.fi), julkaisu GitHub Pagesissa).
 
-Staattinen Astro-sivusto: etusivu, vapaaehtoiset, blogi, säännöt, tietosuoja ja sivukartta suomeksi ja englanniksi.
+Staattinen Astro-sivusto suomeksi (juuri `/`) ja englanniksi (`/en/`): mitä teemme, tapahtumat, allianssi, kumppanit, jäsenyys, vapaaehtoiset, tietoa meistä, yhteystiedot, mediapaketti, blogi, säännöt, tietosuoja ja sivukartta. Hakukoneille ja kielimalleille ovat `robots.txt`, `/llms.txt`, Schema.org-tiedot ja sivukartta.
 
 ## Teknologia
 
@@ -35,6 +35,7 @@ Konfiguroitu `astro.config.mjs` → `integrations`:
 |---|---|
 | [`@tailwindcss/typography`](https://github.com/tailwindlabs/tailwindcss-typography) | `prose`-luokat Markdown/MDX-tekstille (`global.css`) |
 | [`@iconify-json/lucide`](https://icon-sets.iconify.design/lucide/) | Lucide-ikonijoukko `astro-icon`-integraatiolle |
+| [`@iconify-json/simple-icons`](https://icon-sets.iconify.design/simple-icons/) | Kanavalogot (`src/components/site/icons.ts`) |
 
 ## Projektirakenne
 
