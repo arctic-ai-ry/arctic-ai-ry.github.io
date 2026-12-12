@@ -49,7 +49,7 @@ src/
   lib/            site.ts (kieli ja osoitteet), blog.ts, mediaKit.ts
   content/        blogi/
   media-kit/      mediapaketin tiedostot design systemistä (scripts/sync-media-kit.mjs)
-  pages/          index.astro → /fi/, fi/*.astro, en/*.astro
+  pages/          suomen sivut juuressa (index.astro ja muut), en/*.astro
   styles/         site.css, global.css, arcai/ (design systemin tokens.css ja buttons.css muuttamattomina)
 public/
   brand/          logot ja rastit SVG-tiedostoina (design systemistä)

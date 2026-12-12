@@ -1,6 +1,6 @@
 ---
 /**
- * The media kit as a page of the site, in the language of the address: /fi/mediapaketti/ and /en/media-kit/.
+ * The media kit as a page of the site, in the language of the address: /mediapaketti/ and /en/media-kit/.
  *
  * It is the same A4 document that makes the PDF, shown page by page. The document and its styles come from the
  * design system as copies in src/media-kit/ (scripts/sync-media-kit.mjs brings them), so this page does not use
@@ -50,6 +50,7 @@ const languages = ['fi', 'en'] as const;
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="canonical" href={canonical} />
 		{languages.map((code) => <link rel="alternate" hreflang={code} href={getAbsoluteLocaleUrl(code, routePath('mediaKit', code))} />)}
+		<link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl('fi', routePath('mediaKit', 'fi'))} />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={t.description} />
 		<meta property="og:type" content="website" />

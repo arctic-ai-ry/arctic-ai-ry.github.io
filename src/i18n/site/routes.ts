@@ -1,6 +1,6 @@
 /**
  * Every page of the site: its address in English and in Finnish.
- * The page files are under src/pages/en/ and src/pages/fi/ at these same addresses.
+ * Finnish page files are under src/pages/ at these addresses. English page files are under src/pages/en/.
  */
 export const routes = {
 	home: { en: '', fi: '' },

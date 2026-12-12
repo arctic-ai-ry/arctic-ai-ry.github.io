@@ -1,6 +1,6 @@
 ---
-import BlogArticle from '../../../components/site/BlogArticle.astro';
-import { postSlug, postsByLocale } from '../../../lib/blog';
+import BlogArticle from '../../components/site/BlogArticle.astro';
+import { postSlug, postsByLocale } from '../../lib/blog';
 
 export async function getStaticPaths() {
 	const posts = await postsByLocale('fi');

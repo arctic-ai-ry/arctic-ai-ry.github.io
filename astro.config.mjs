@@ -1,10 +1,25 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { routes } from './src/i18n/site/routes.ts';
 
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import icon from 'astro-icon';
 import sitemap from '@astrojs/sitemap';
+
+/**
+ * Finnish used to live under /fi/. Each old address redirects to the same page at the root.
+ * Status 301 makes the static meta refresh instant. Google treats that as a permanent redirect.
+ * @type {NonNullable<import('astro').AstroUserConfig['redirects']>}
+ */
+const finnishRedirects = {};
+for (const { fi } of Object.values(routes)) {
+  const from = fi ? `/fi/${fi}` : '/fi';
+  finnishRedirects[from] = { status: 301, destination: fi ? `/${fi}` : '/' };
+}
+finnishRedirects['/fi/blogi/[slug]'] = { status: 301, destination: '/blogi/[slug]' };
+// The media page became part of Contact and media.
+finnishRedirects['/fi/medialle'] = { status: 301, destination: '/yhteystiedot' };
 
 // https://astro.build/config
 export default defineConfig({
@@ -21,16 +36,14 @@ export default defineConfig({
     '/en/blogi/[slug]': '/en/blog/[slug]',
     // The media page became part of Contact and media.
     '/en/media': '/en/contact',
-    '/fi/medialle': '/fi/yhteystiedot',
+    ...finnishRedirects,
   },
   i18n: {
     defaultLocale: 'fi',
     locales: ['fi', 'en'],
     routing: {
-      prefixDefaultLocale: true,
-      // Astro's built-in root redirect is a meta refresh with a 2 second wait.
-      // src/pages/index.astro sends / to /fi/ immediately instead.
-      redirectToDefaultLocale: false,
+      // Finnish is the site's own language, so its addresses have no /fi/ prefix.
+      prefixDefaultLocale: false,
     },
   },
   // Page not found is not a page for search engines, in either language.
