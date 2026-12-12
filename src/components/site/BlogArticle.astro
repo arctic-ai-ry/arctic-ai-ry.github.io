@@ -6,7 +6,9 @@ import PostLabels from './PostLabels.astro';
 import { blogText } from '../../i18n/site/blog';
 import Site from '../../layouts/Site.astro';
 import { formatPostDate, postSlug } from '../../lib/blog';
+import { blogPostingLd } from '../../lib/jsonld';
 import { pageLocale } from '../../lib/site';
+import { absolutePageUrl } from '../../lib/urls';
 
 interface Props {
 	post: CollectionEntry<'blogi'>;
@@ -16,16 +18,11 @@ const { post } = Astro.props;
 const locale = pageLocale(Astro);
 const t = blogText(locale);
 const { Content } = await render(post);
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const author =
-	post.data.kind === 'partner'
-		? { '@type': 'Organization', name: post.data.partner, ...(post.data.partnerUrl ? { url: post.data.partnerUrl } : {}) }
-		: post.data.kind === 'visitor'
-			? { '@type': 'Person', name: post.data.writer }
-			: { '@type': 'Organization', name: 'Arctic AI Association ry', url: 'https://arcai.fi' };
+const canonical = absolutePageUrl(Astro.url.pathname, Astro.site).href;
 ---
 
 <Site title={`${post.data.title} – Arctic AI Association`} description={post.data.description} route="blog" rest={postSlug(post)}>
+	<script slot="head" type="application/ld+json" set:html={blogPostingLd(post, locale, canonical)} />
 	<article>
 		<div class="mx-auto max-w-3xl px-(--gutter) pt-14 pb-20 lg:pt-20 lg:pb-28">
 			<p class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9375rem]">
@@ -47,19 +44,4 @@ const author =
 			</p>
 		</div>
 	</article>
-	<script
-		type="application/ld+json"
-		set:html={JSON.stringify({
-			'@context': 'https://schema.org',
-			'@type': 'BlogPosting',
-			headline: post.data.title,
-			datePublished: post.data.pubDate.toISOString().slice(0, 10),
-			description: post.data.description,
-			inLanguage: locale,
-			url: canonical,
-			mainEntityOfPage: canonical,
-			author,
-			publisher: { '@type': 'Organization', name: 'Arctic AI Association ry', url: 'https://arcai.fi' },
-		})}
-	/>
 </Site>

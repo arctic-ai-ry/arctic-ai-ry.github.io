@@ -3,14 +3,18 @@
 import Sections from './Sections.astro';
 import type { Page } from '../../i18n/site/types';
 import Site from '../../layouts/Site.astro';
+import { eventGraphLd } from '../../lib/jsonld';
+import { pageLocale } from '../../lib/site';
 
 interface Props {
 	page: Page;
 }
 
 const { page } = Astro.props;
+const eventsLd = eventGraphLd(page.route, pageLocale(Astro));
 ---
 
 <Site title={page.title} description={page.description} route={page.route}>
+	{eventsLd && <script slot="head" type="application/ld+json" set:html={eventsLd} />}
 	<Sections sections={page.sections} />
 </Site>

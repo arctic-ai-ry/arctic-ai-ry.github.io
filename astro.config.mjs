@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { routes } from './src/i18n/site/routes.ts';
+import { withLanguageLinks } from './src/lib/sitemap.ts';
 
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
@@ -51,7 +52,10 @@ export default defineConfig({
     mdx(),
     icon(),
     sitemap({
-      filter: (page) => !page.endsWith('/404/'),
+      // Page-not-found and the language-model brief are not pages to list.
+      filter: (page) => !/\/404\/?$/.test(page) && !page.includes('/llms.txt'),
+      // Finnish and English slugs differ, so alternates are paired from the route table.
+      serialize: (item) => withLanguageLinks(item),
     }),
   ]
 });

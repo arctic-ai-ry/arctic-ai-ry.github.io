@@ -1,4 +1,32 @@
+# Arctic AI Association (https://arcai.fi)
+# Search engines and AI answer engines may crawl the whole public site.
+# A short brief for language models: https://arcai.fi/llms.txt
+
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 Sitemap: https://arcai.fi/sitemap-index.xml

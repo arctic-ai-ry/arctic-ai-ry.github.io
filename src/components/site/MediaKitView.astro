@@ -18,7 +18,9 @@ import file from '../../media-kit/templates/media-kit/media-kit.html?raw';
 import tokens from '../../media-kit/tokens/tokens.css?inline';
 import { mediaKit } from '../../i18n/site/media-kit';
 import { mediaKitParts } from '../../lib/mediaKit';
+import { jsonLd, organizationLd } from '../../lib/jsonld';
 import { pageLocale, routePath, routeUrl } from '../../lib/site';
+import { absolutePageUrl } from '../../lib/urls';
 
 /* The design system's pictures, each as a file of its own: their addresses are also written into a script. */
 const pictures = import.meta.glob<string>('../../media-kit/assets/**/*', {
@@ -33,7 +35,7 @@ const kit = mediaKitParts(file, locale, (path) => {
 	if (!url) throw new Error(`Media kit: assets/${path} is not in src/media-kit. Run scripts/sync-media-kit.mjs.`);
 	return url;
 });
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonical = absolutePageUrl(Astro.url.pathname, Astro.site).href;
 const languages = ['fi', 'en'] as const;
 ---
 
@@ -49,8 +51,13 @@ const languages = ['fi', 'en'] as const;
 		<link rel="icon" type="image/png" href="/favicon.png" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="canonical" href={canonical} />
-		{languages.map((code) => <link rel="alternate" hreflang={code} href={getAbsoluteLocaleUrl(code, routePath('mediaKit', code))} />)}
-		<link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl('fi', routePath('mediaKit', 'fi'))} />
+		<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+		<link rel="describedby" href="/llms.txt" type="text/markdown" />
+		{languages.map((code) => (
+			<link rel="alternate" hreflang={code} href={absolutePageUrl(getAbsoluteLocaleUrl(code, routePath('mediaKit', code))).href} />
+		))}
+		<link rel="alternate" hreflang="x-default" href={absolutePageUrl(getAbsoluteLocaleUrl('fi', routePath('mediaKit', 'fi'))).href} />
+		<script type="application/ld+json" set:html={jsonLd(organizationLd(locale))} />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={t.description} />
 		<meta property="og:type" content="website" />

@@ -21,7 +21,7 @@ Konfiguroitu `astro.config.mjs` → `integrations`:
 |---|---|
 | [`@astrojs/mdx`](https://docs.astro.build/en/guides/integrations-guide/mdx/) | MDX-sivut ja -sisältö |
 | [`astro-icon`](https://www.astroicon.dev/) | Iconify-kuvakkeet komponenteissa |
-| [`@astrojs/sitemap`](https://docs.astro.build/en/guides/integrations-guide/sitemap/) | `sitemap-index.xml` buildin yhteydessä |
+| [`@astrojs/sitemap`](https://docs.astro.build/en/guides/integrations-guide/sitemap/) | `sitemap-index.xml` buildin yhteydessä. Kieliparit tulevat `src/i18n/site/routes.ts`-taulusta (`src/lib/sitemap.ts`), koska suomen ja englannin osoitteet eroavat. |
 
 ## Muut Astro-/sisältöpaketit
 
@@ -46,17 +46,28 @@ src/
   layouts/        Site.astro (ylävalikko ja alatunniste)
   i18n/           site/ (sivujen tekstit ja osoitteet, fi ja en samassa tiedostossa),
                   ui.ts (yhteiset lyhyet tekstit ja lomakkeiden osoitteet), rules.ts (säännöt)
-  lib/            site.ts (kieli ja osoitteet), blog.ts, mediaKit.ts
-  content/        blogi/
+  lib/            site.ts (kieli ja osoitteet), urls.ts (kanoniset osoitteet),
+                  sitemap.ts (hreflang-parit), jsonld.ts (Schema.org), blog.ts, mediaKit.ts
+  content/        blogi/ (sama slug tiedostoissa fi/ ja en/)
   media-kit/      mediapaketin tiedostot design systemistä (scripts/sync-media-kit.mjs)
-  pages/          suomen sivut juuressa (index.astro ja muut), en/*.astro
+  pages/          suomen sivut juuressa (index.astro ja muut), en/*.astro,
+                  llms.txt.ts (kielimalleille tarkoitettu /llms.txt)
   styles/         site.css, global.css, arcai/ (design systemin tokens.css ja buttons.css muuttamattomina)
 public/
+  robots.txt      sallii hakukone- ja tekoälyhakubotit ja viittaa sivukarttaan
   brand/          logot ja rastit SVG-tiedostoina (design systemistä)
   favicon.svg     logo (tunnus ja sanamerkki) neliönä
   logo.png, mark.png   vanhat rasterilogot, eivät enää käytössä sivuilla
 .github/workflows/deploy.yml
 ```
+
+## Hakukoneet ja kielimallit
+
+Sisältö on staattista HTML:ää. Jokaisella sivulla on canonical-osoite (kauttaviiva lopussa), `hreflang` (`fi`, `en`, `x-default` = suomi) ja Organization-tiedot. Tapahtumasivuilla on Event-tiedot ja blogikirjoituksissa BlogPosting. `/llms.txt` tiivistää yhdistyksen, tapahtumat ja sivut.
+
+Kun tapahtuman aika, paikka tai hinta muuttuu, päivitä sama tieto kolmeen paikkaan: `src/i18n/site/events.ts`, `src/lib/jsonld.ts` ja `src/pages/llms.txt.ts` (kohta Upcoming events). JSON-LD saa kuvata vain sen sivun näkyvän sisällön. Puheohjelma merkitään vain tapahtuman omalle sivulle. Vahvistettu tapahtuma saa tilan `EventScheduled`. Luonnos, kuten Arctic AI Week 2028, ei saa keksittyä päivämäärää.
+
+Uusi sivu tarvitsee osoiteparin `routes.ts`-tiedostoon, sivun molemmilla kielillä ja rivin `llms.txt.ts`-tiedoston `pages`-listaan. Sivukartta ei sisällä 404-sivua eikä `/llms.txt`-osoitetta. Älä estä `robots.txt`-tiedostossa Googlebotia, Bingbotia, OAI-SearchBotia, ChatGPT-Useria, PerplexityBotia, ClaudeBotia, Claude-SearchBotia tai Claude-Useria.
 
 ## Ilme
 

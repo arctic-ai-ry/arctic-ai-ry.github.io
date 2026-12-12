@@ -11,8 +11,9 @@ import CookieBanner from '../components/site/CookieBanner.astro';
 import { iconNames } from '../components/site/icons';
 import { cookieBannerOn, siteText } from '../i18n/site/common';
 import { parentOf, type RouteKey } from '../i18n/site/routes';
-import { facebookUrl, githubUrl, linkedinUrl } from '../i18n/ui';
+import { jsonLd, organizationLd } from '../lib/jsonld';
 import { linkTarget, pageLocale, routePath, routeUrl } from '../lib/site';
+import { absolutePageUrl } from '../lib/urls';
 import '../styles/site.css';
 
 interface Props {
@@ -29,13 +30,14 @@ const { title, description, route, rest, noindex = false } = Astro.props;
 const locale = pageLocale(Astro);
 const other = locale === 'fi' ? 'en' : 'fi';
 const t = siteText(locale);
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonical = absolutePageUrl(Astro.url.pathname, Astro.site).href;
 const current = route ? (parentOf[route] ?? route) : undefined;
 /* The menu item the visitor is under, when it has sub-pages. */
 const section = t.menu.find((item) => item.to === current && item.sub);
 /* The same page in the other language. A page with no address of its own (page not found) leads to the front page. */
 const otherPath = (route && routePath(route, other, rest)) || undefined;
-const finnishHref = locale === 'fi' ? canonical : getAbsoluteLocaleUrl('fi', otherPath);
+const finnishHref = locale === 'fi' ? canonical : absolutePageUrl(getAbsoluteLocaleUrl('fi', otherPath)).href;
+const englishHref = locale === 'en' ? canonical : absolutePageUrl(getAbsoluteLocaleUrl('en', otherPath)).href;
 const home = routeUrl('home', locale);
 const joinUrl = routeUrl('membership', locale);
 const languageHref = { [locale]: route ? Astro.url.pathname : home, [other]: getRelativeLocaleUrl(other, otherPath) };
@@ -136,11 +138,13 @@ const languageHref = { [locale]: route ? Astro.url.pathname : home, [other]: get
 		<link rel="icon" type="image/png" href="/favicon.png" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="canonical" href={canonical} />
+		<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+		<link rel="describedby" href="/llms.txt" type="text/markdown" />
 		{noindex && <meta name="robots" content="noindex" />}
 		{
 			route && (
 				<>
-					<link rel="alternate" hreflang="en" href={locale === 'en' ? canonical : getAbsoluteLocaleUrl('en', otherPath)} />
+					<link rel="alternate" hreflang="en" href={englishHref} />
 					<link rel="alternate" hreflang="fi" href={finnishHref} />
 					<link rel="alternate" hreflang="x-default" href={finnishHref} />
 				</>
@@ -159,22 +163,7 @@ const languageHref = { [locale]: route ? Astro.url.pathname : home, [other]: get
 		<script is:inline>
 			document.documentElement.classList.add('js');
 		</script>
-		<script
-			type="application/ld+json"
-			set:html={JSON.stringify({
-				'@context': 'https://schema.org',
-				'@type': 'Organization',
-				name: t.name,
-				legalName: t.name,
-				url: 'https://arcai.fi',
-				logo: 'https://arcai.fi/brand/arctic-ai-logo.svg',
-				identifier: '3663885-8',
-				email: t.footer.email,
-				inLanguage: t.htmlLang,
-				address: { '@type': 'PostalAddress', addressLocality: 'Oulu', addressCountry: 'FI' },
-				sameAs: [githubUrl, linkedinUrl, facebookUrl],
-			})}
-		/>
+		<script type="application/ld+json" set:html={jsonLd(organizationLd(locale))} />
 	</head>
 	<body class="site">
 		<AuroraBackground />
